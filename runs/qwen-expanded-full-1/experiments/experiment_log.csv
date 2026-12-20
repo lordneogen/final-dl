@@ -57,3 +57,6 @@ qlora-s2026-test-predict,2026-12-20T09:19:32+00:00,qlora,32,2026,,,,,,,,,,,3679.
 qlora-r32-s2026-test,2026-12-20T09:19:33+00:00,qlora,,2026,,,,,0.731952,0.981283,,,,,,,8194.553,9863.052,Completed,,,predictions=predictions/qlora/seed2026-test.jsonl
 review-lora-r32-s42,2026-12-20T11:22:13+00:00,lora,32,42,,,,,,,,,,,5035.6,,,,Completed,,,inference predictions=/workspace/runs/qwen-expanded-full-1/predictions/review/lora-r32-seed42.jsonl
 review-lora-r32-s42,2026-12-20T11:24:00+00:00,lora,32,42,,,,,,,,,,,5035.6,,,,Completed,,,inference predictions=/workspace/runs/qwen-expanded-full-1/predictions/review/lora-r32-seed42.jsonl
+latency-b1-prompting,2026-12-20T14:54:48+00:00,prompting,,42,,,,,,,,,,,3042.9,,,,Completed,,,predictions=/workspace/runs/qwen-expanded-full-1/reports/latency_batch1/prompting.jsonl
+latency-b1-lora,2026-12-20T14:56:25+00:00,lora,32,42,,,,,,,,,,,3166.7,,,,Completed,,,inference predictions=/workspace/runs/qwen-expanded-full-1/reports/latency_batch1/lora.jsonl
+latency-b1-qlora,2026-12-20T14:58:48+00:00,qlora,32,42,,,,,,,,,,,1328.3,,,,Completed,,,inference predictions=/workspace/runs/qwen-expanded-full-1/reports/latency_batch1/qlora.jsonl
