@@ -33,3 +33,13 @@ logs/
 .tmp/
 
 .qwen/
+
+# Local IDE / editor files and already-applied patch
+.idea/
+.vscode/
+*.backup
+*.swp
+
+# Local environment overrides; keep the example tracked
+.env.*
+!.env.example
