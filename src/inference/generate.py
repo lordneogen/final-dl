@@ -1,3 +1,4 @@
+# Load pretrained models and adapters, run token generation, and collect GPU timing and memory measurements.
 from __future__ import annotations
 
 import time
@@ -22,6 +23,7 @@ class GenerationResult:
     batch_size: int = 1
 
 
+# Read peak CUDA allocation and reservation counters when a GPU is available.
 def memory_stats() -> dict[str, float]:
     if not torch.cuda.is_available():
         return {}
@@ -52,6 +54,7 @@ def reset_peak_memory() -> None:
         log.info("peak memory counters reset")
 
 
+# Convert the configured quantization options into a BitsAndBytes configuration.
 def build_quantization_config(quantization: dict[str, Any] | None):
     if not quantization:
         return None
@@ -65,6 +68,7 @@ def build_quantization_config(quantization: dict[str, Any] | None):
     )
 
 
+# Load the pinned tokenizer and base model on the requested inference device.
 def load_model(method: str, *, device_map: str = "cuda"):
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -94,6 +98,7 @@ def load_model(method: str, *, device_map: str = "cuda"):
     return model, tokenizer
 
 
+# Load the trained PEFT adapter on top of the base model.
 def attach_adapter(model, adapter_dir: str):
     from peft import PeftModel
 
@@ -101,6 +106,7 @@ def attach_adapter(model, adapter_dir: str):
     return PeftModel.from_pretrained(model, adapter_dir)
 
 
+# Read decoding controls from the active model configuration.
 def generation_kwargs() -> dict[str, Any]:
     model_cfg = load("model")["generation"]
     return {
@@ -112,6 +118,7 @@ def generation_kwargs() -> dict[str, Any]:
     }
 
 
+# Render and tokenize a batch, time generation and decode only the new tokens.
 def generate_batch(
     model,
     tokenizer,
@@ -129,11 +136,13 @@ def generate_batch(
     old_side = tokenizer.padding_side
     old_pad = tokenizer.pad_token
     try:
+        # Left-padding keeps the end of each prompt aligned for causal batched generation.
         tokenizer.padding_side = "left"
         if tokenizer.pad_token_id is None:
             tokenizer.pad_token = tokenizer.eos_token
         encoded = tokenizer(rendered, return_tensors="pt", padding=True,
                             truncation=True, max_length=max_input_tokens)
+        # Transfer token IDs and attention masks to the same device as the model.
         inputs = {key: value.to(model.device) for key, value in encoded.items()}
         widths = encoded["attention_mask"].sum(dim=1).tolist()
         prefix_width = int(encoded["input_ids"].shape[1])
@@ -143,12 +152,14 @@ def generate_batch(
         kwargs["use_cache"] = True
         if model.device.type == "cuda":
             torch.cuda.synchronize(model.device)
+        # GPU synchronization around generation makes the measured duration comparable.
         started = time.perf_counter()
         with torch.inference_mode():
             output = model.generate(**inputs, **kwargs)
         if model.device.type == "cuda":
             torch.cuda.synchronize(model.device)
         elapsed = (time.perf_counter() - started) * 1000
+        # Remove the padded input prefix; return generated continuation tokens only.
         generated = output[:, prefix_width:].cpu().tolist()
         eos = tokenizer.eos_token_id
         results = []
@@ -162,10 +173,12 @@ def generate_batch(
                                             elapsed, int(width), len(tokens), len(messages_batch)))
         return results
     finally:
+        # Restore tokenizer state even if generation raises an exception.
         tokenizer.padding_side = old_side
         tokenizer.pad_token = old_pad
 
 
+# Reuse the batched generation function for a single complaint.
 def generate_json(model, tokenizer, messages: list[dict[str, str]], *, tax: Taxonomy | None = None) -> GenerationResult:
     return generate_batch(model, tokenizer, [messages])[0]
 

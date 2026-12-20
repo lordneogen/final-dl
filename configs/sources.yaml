@@ -1,3 +1,4 @@
+# Source provider configuration. Preserve original app names, search terms and dataset column names.
 appstore:
   country: kz
   pages: 10

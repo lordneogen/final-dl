@@ -1,3 +1,4 @@
+# Compute field-level and strict-match metrics from saved predictions; no model training is performed.
 """Read-only post-hoc evaluation of saved runs; writes separate reports."""
 import argparse
 import csv
@@ -15,6 +16,7 @@ FIELDS = ("product", "problem_type", "customer_request", "language")
 SPECIAL = ("<invalid_json>", "<missing>", "<out_of_set>")
 
 
+# Index saved JSONL rows by unique ID so labels and predictions can be aligned.
 def read_index(path):
     rows = {}
     for line in path.read_text(encoding="utf-8-sig").splitlines():
@@ -43,6 +45,7 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+# Calculate field-level scores, all-fields matches and confusion-matrix counts using saved predictions.
 def measure(labels, predictions, allowed):
     if labels.keys() != predictions.keys():
         raise ValueError(f"IDs differ: missing={len(labels.keys()-predictions.keys())}, "

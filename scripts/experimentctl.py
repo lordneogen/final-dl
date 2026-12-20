@@ -1,3 +1,4 @@
+# Manage experiment IDs and Docker lifecycle without mixing run artifacts.
 from __future__ import annotations
 import argparse
 import os
@@ -10,12 +11,14 @@ from src.experiment_context import PROJECT_ROOT, validate_id, run_root, create_e
 def compose(*args, env=None, check=True):
     return subprocess.run(["docker","compose","--profile","demo","--profile","smoke",*args],cwd=PROJECT_ROOT,env=env,check=check)
 
+# Request a clean stop from the experiment, smoke-test and demo services.
 def stop():
     compose("stop","-t","120","experiments","smoke","demo")
 
 def generate_id():
     return datetime.now().strftime("exp-%Y%m%d-%H%M%S-")+uuid.uuid4().hex[:6]
 
+# Select the experiment directory and pass its ID to the Compose service.
 def launch(eid, *, demo=False, build=False):
     load_env()
     root=run_root(eid)

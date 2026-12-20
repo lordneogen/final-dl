@@ -1,3 +1,4 @@
+# Legacy PDF report and slide rendering utilities.
 from __future__ import annotations
 
 import logging

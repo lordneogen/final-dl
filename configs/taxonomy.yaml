@@ -1,3 +1,4 @@
+# Allowed JSON codes and language markers. Keep Russian and Kazakh lexical entries unchanged.
 products:
   - electronics
   - clothing

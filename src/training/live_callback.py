@@ -1,3 +1,4 @@
+# Report Trainer state to monitoring and request periodic or stop-time checkpoints.
 from transformers import TrainerCallback
 import torch
 

@@ -1,3 +1,4 @@
+# Stage planning and experiment execution configuration.
 input_files:
   train: data/processed/train.jsonl
   validation: data/processed/validation.jsonl

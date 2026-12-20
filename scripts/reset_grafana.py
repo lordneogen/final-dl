@@ -1,3 +1,4 @@
+# Reset monitoring history through the project reset workflow.
 """Reset monitoring view without touching model artifacts or experiment data."""
 import argparse
 import os

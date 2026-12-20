@@ -1,3 +1,4 @@
+# Serve the local demonstration, discover adapters and handle live inference requests.
 """Local browser inference, using the same production pipeline as demo/inference.py."""
 from __future__ import annotations
 
@@ -17,6 +18,7 @@ LOCK = threading.Lock()
 FIELDS = ("product", "problem_type", "customer_request", "language")
 
 
+# Discover model choices from the active run and available adapter artifacts.
 def available_models(root=ROOT):
     items = [{"id": "prompting", "method": "prompting", "label": "Few-shot · base model"}]
     for method in ("lora", "qlora"):
@@ -39,6 +41,7 @@ def available_models(root=ROOT):
     return items
 
 
+# Select saved validation cases where all four predicted fields already matched the reference.
 def verified_cases(model_id, root=ROOT, per_language=3):
     """Selected validation examples with four matching fields in saved predictions."""
     if model_id == "prompting":
@@ -76,6 +79,7 @@ def verified_cases(model_id, root=ROOT, per_language=3):
     return [case for cases in grouped.values() for case in cases]
 
 
+# Validate a request, load the selected model and score any user-provided reference fields.
 def run_inference(data):
     from src.config import taxonomy
     from src.pipeline import analyze, validate_input

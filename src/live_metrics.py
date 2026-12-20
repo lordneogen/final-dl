@@ -1,3 +1,4 @@
+# Persist live stage measurements for the monitoring exporter.
 """Local, append-only training telemetry. No external service or dependency."""
 from __future__ import annotations
 

@@ -1,3 +1,4 @@
+# Validate complaint fields, taxonomy membership and source provenance.
 from __future__ import annotations
 
 from typing import Any

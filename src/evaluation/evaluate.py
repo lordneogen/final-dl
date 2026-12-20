@@ -1,3 +1,4 @@
+# Align predictions with reference labels and write the evaluation results.
 from __future__ import annotations
 
 import argparse

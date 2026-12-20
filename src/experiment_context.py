@@ -1,3 +1,4 @@
+# Resolve experiment IDs, directories, metadata and isolated run snapshots.
 """Experiment directory isolation and immutable input snapshots; standard library only."""
 from __future__ import annotations
 

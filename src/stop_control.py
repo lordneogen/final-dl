@@ -1,3 +1,4 @@
+# Install signal handlers and expose a cooperative stop flag.
 """Cooperative process stop at a safe batch/optimizer boundary."""
 import signal
 from threading import Event

@@ -1,3 +1,4 @@
+# Identify exact and near-duplicate review text using normalized character n-grams.
 from __future__ import annotations
 
 import zlib
@@ -32,6 +33,7 @@ def _hashed_ngrams(text: str) -> set[int]:
     return {zlib.crc32(gram.encode("utf-8")) for gram in char_ngrams(text, NGRAM_SIZE)}
 
 
+# Keep the first record for each normalized-text key.
 def drop_exact_duplicates(records: Sequence[dict]) -> tuple[list[dict], int]:
     seen: set[str] = set()
     kept: list[dict] = []
@@ -47,6 +49,7 @@ def drop_exact_duplicates(records: Sequence[dict]) -> tuple[list[dict], int]:
     return kept, removed
 
 
+# Compare candidate text pairs and retain those above the Jaccard threshold.
 def find_near_duplicates(
     records: Sequence[dict],
     *,

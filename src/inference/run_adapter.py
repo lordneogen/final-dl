@@ -1,3 +1,4 @@
+# Command-line entry point for inference with a saved LoRA or QLoRA adapter.
 from __future__ import annotations
 
 import argparse

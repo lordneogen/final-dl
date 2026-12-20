@@ -1,3 +1,4 @@
+# Test evaluation-report aggregation and document rendering.
 from pathlib import Path
 from typing import Any
 

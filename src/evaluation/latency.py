@@ -1,3 +1,4 @@
+# Aggregate recorded generation times into latency summary statistics.
 from __future__ import annotations
 
 from collections.abc import Iterable

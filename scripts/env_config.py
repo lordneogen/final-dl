@@ -1,3 +1,4 @@
+# Read local environment settings and convert them into validated configuration values.
 """Local .env settings; no execution/interpolation, explicit environment wins."""
 from __future__ import annotations
 import os

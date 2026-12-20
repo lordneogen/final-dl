@@ -1,3 +1,4 @@
+# Evaluation rules, bootstrap settings and multilingual hallucination-screening vocabulary.
 test_complaints: data/test/complaints.jsonl
 test_labels: data/test/labels.jsonl
 predictions_dir: predictions

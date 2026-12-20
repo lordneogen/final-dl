@@ -1,3 +1,4 @@
+# Regression tests for schemas, parsing, metrics, language rules and data splitting.
 from __future__ import annotations
 
 import copy

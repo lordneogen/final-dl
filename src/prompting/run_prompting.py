@@ -1,3 +1,4 @@
+# Run and record the few-shot prompting baseline without training weights.
 from __future__ import annotations
 
 import argparse

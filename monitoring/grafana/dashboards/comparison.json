@@ -18,8 +18,8 @@
     {
       "id": 3,
       "type": "timeseries",
-      "title": "Validation — итоговая accuracy",
-      "description": "Полная validation, только завершённые оценки.",
+      "title": "Validation — final accuracy",
+      "description": "Full validation set; completed evaluations only.",
       "datasource": {
         "type": "prometheus",
         "uid": "final-dl-prometheus"
@@ -71,8 +71,8 @@
     {
       "id": 4,
       "type": "timeseries",
-      "title": "Validation — accuracy в процессе inference",
-      "description": "Оценка обработанного префикса, не финальный score.",
+      "title": "Validation — accuracy during inference",
+      "description": "Score for the processed prefix, not the final result.",
       "datasource": {
         "type": "prometheus",
         "uid": "final-dl-prometheus"
@@ -124,8 +124,8 @@
     {
       "id": 5,
       "type": "timeseries",
-      "title": "Accuracy на фиксированной validation mini-выборке по эпохам",
-      "description": "12 примеров; не сравнивать с полной validation.",
+      "title": "Accuracy on a fixed validation subset by epoch",
+      "description": "12 examples; do not compare directly with full validation.",
       "datasource": {
         "type": "prometheus",
         "uid": "final-dl-prometheus"
@@ -177,7 +177,7 @@
     {
       "id": 6,
       "type": "timeseries",
-      "title": "Valid JSON — итог validation",
+      "title": "Valid JSON — final validation",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -230,7 +230,7 @@
     {
       "id": 7,
       "type": "timeseries",
-      "title": "Accuracy по полям",
+      "title": "Accuracy by field",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -283,7 +283,7 @@
     {
       "id": 8,
       "type": "timeseries",
-      "title": "Accuracy по языкам",
+      "title": "Accuracy by language",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -841,8 +841,8 @@
     {
       "id": 19,
       "type": "timeseries",
-      "title": "Средняя validation accuracy по завершённым seed",
-      "description": "Среднее только по уже завершённым seed; состав может меняться.",
+      "title": "Mean validation accuracy over completed seeds",
+      "description": "Mean over completed seeds only; the set of seeds may change.",
       "datasource": {
         "type": "prometheus",
         "uid": "final-dl-prometheus"
@@ -887,8 +887,8 @@
     {
       "id": 20,
       "type": "timeseries",
-      "title": "Число завершённых seed",
-      "description": "Сравнивайте средние на одинаковом наборе seed.",
+      "title": "Number of completed seeds",
+      "description": "Compare means over the same set of seeds.",
       "datasource": {
         "type": "prometheus",
         "uid": "final-dl-prometheus"

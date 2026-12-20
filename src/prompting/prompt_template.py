@@ -1,3 +1,4 @@
+# Build the task instruction, optional few-shot examples and complaint chat messages.
 from __future__ import annotations
 
 import json
@@ -8,6 +9,7 @@ from src.config import Taxonomy, load, taxonomy
 MAX_FEW_SHOT = 5
 
 
+# Describe the required answer format and allowed taxonomy values.
 def instructions(tax: Taxonomy | None = None) -> str:
     tax = tax or taxonomy()
     return (
@@ -29,6 +31,7 @@ def instructions(tax: Taxonomy | None = None) -> str:
     )
 
 
+# Render labeled demonstrations as text for the few-shot baseline.
 def example_block(examples: list[dict[str, Any]]) -> str:
     if not examples:
         return ""
@@ -50,6 +53,7 @@ def load_examples(limit: int = MAX_FEW_SHOT) -> list[dict[str, Any]]:
     return examples[:limit]
 
 
+# Combine instructions, optional demonstrations and the current complaint into chat roles.
 def build_messages(
     complaint: str,
     *,

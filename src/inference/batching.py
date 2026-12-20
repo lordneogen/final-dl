@@ -1,3 +1,4 @@
+# Schedule inference batches and reduce their size when memory recovery is required.
 """Adaptive batching utilities (no GPU dependency for unit tests)."""
 from __future__ import annotations
 
@@ -12,6 +13,7 @@ def batch_size() -> int:
     return max(1, int(os.environ.get("DL_BATCH_SIZE", "32")))
 
 
+# Yield batches and recover from eligible memory-pressure errors using smaller batches.
 def adaptive_batches(items: list[T], size: int, generate: Callable[[list[T]], list[U]],
                      is_oom: Callable[[Exception], bool],
                      recover: Callable[[int], None]):

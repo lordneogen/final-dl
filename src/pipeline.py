@@ -1,3 +1,4 @@
+# Validate individual inputs, invoke a generator and normalize its parsed output for the demo.
 from __future__ import annotations
 
 import json

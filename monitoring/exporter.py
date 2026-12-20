@@ -1,3 +1,4 @@
+# Expose recorded experiment metrics in Prometheus format for Grafana.
 """Read atomic telemetry snapshots and completed evaluation JSON; serve Prometheus."""
 import json
 import math

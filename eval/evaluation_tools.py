@@ -1,3 +1,4 @@
+# Post-hoc evaluation helpers: preserve test evidence, inspect prompting, and manage hallucination reviews.
 import argparse
 import csv
 import hashlib
@@ -33,6 +34,7 @@ def experiment(eid):
         raise SystemExit(f"Experiment not found: {p}")
     return p
 
+# Prepare and record the holdout artifacts and their checksums.
 def freeze(r):
     from src.data.schema import assert_dataset
     from src.data.normalize import dedup_key, char_ngrams
@@ -118,6 +120,7 @@ def archive(r):
             shutil.move(str(p),folder/p.name)
     print("Archived old validation baseline only. Training weights untouched.")
 
+# Select review examples from saved test predictions.
 def cases(r, n):
     labelpath = r / "data/test/labels.jsonl"
     labels = {x["id"]:x for x in read(labelpath)}
@@ -152,6 +155,7 @@ def review(r,n):
     print(f"Review {len(rows)} rows: {p}")
     print("Fill hallucination with 0 or 1; explain 1 in reason. No reply = not_applicable.")
 
+# Validate the review CSV and attach the reviewed hallucination measurements to saved results.
 def apply(r):
     p = r/"reports/hallucination_review.csv"
     meta = json.loads(p.with_suffix(".meta.json").read_text())

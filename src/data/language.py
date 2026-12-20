@@ -1,3 +1,4 @@
+# Apply language-marker heuristics to identify Russian, Kazakh and mixed text.
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -32,6 +33,7 @@ def russian_marker_count(text: str, tax: Taxonomy | None = None) -> int:
     return len(set(tokenize(text)) & tax.russian_markers)
 
 
+# Use marker counts and Kazakh-specific letters to classify the text heuristically.
 def guess_language(text: str, tax: Taxonomy | None = None) -> LanguageGuess:
     tax = tax or taxonomy()
     kazakh_hits = sum(1 for char in text.casefold() if char in tax.kazakh_letters + tax.latin_kazakh_letters)

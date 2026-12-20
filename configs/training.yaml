@@ -1,3 +1,4 @@
+# Trainer hyperparameters, checkpoint cadence, seeds and validation diagnostics.
 train_file: data/processed/train.jsonl
 validation_file: data/processed/validation.jsonl
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Complaint Lab — DSSC5113</title>
@@ -9,31 +9,33 @@
 </style></head>
 <body>
 <header><strong>Complaint Lab <span class="hint"> / DSSC5113 · <span id="experiment-id">—</span></span></strong><a href="http://localhost:3000" target="_blank" rel="noopener">Grafana ↗</a></header>
-<main><h1>Проверка модели</h1><p>Введите жалобу на русском, казахском или смешанном языке и проверьте результат обученного адаптера.</p>
+<main><h1>Model testing</h1><p>Enter a complaint in Russian, Kazakh or mixed language to test the trained adapter.</p>
 <div class="cols">
-<section class="card"><h2>Входные данные</h2><label for="model">Модель <span class="count"><button type="button" id="refresh">Обновить</button></span></label><select id="model" disabled><option>Загрузка списка…</option></select><label for="complaint">Текст жалобы <span class="count" id="count">0 / 2000</span></label><textarea id="complaint" maxlength="2000" placeholder="Например: Мне прислали разбитый телефон, хочу вернуть деньги."></textarea>
-<div class="hint" style="margin-top:12px">Отобранные примеры из validation: ранее совпали все 4 поля. Не являются общей оценкой модели; текущий запрос выполняется заново.</div>
+<section class="card"><h2>Input</h2><label for="model">Model <span class="count"><button type="button" id="refresh">Refresh</button></span></label><select id="model" disabled><option>Loading models…</option></select><label for="complaint">Complaint text <span class="count" id="count">0 / 2000</span></label><textarea id="complaint" maxlength="2000" placeholder="Example: Мне прислали разбитый телефон, хочу вернуть деньги."></textarea>
+<div class="hint" style="margin-top:12px">Selected validation examples previously matched all four fields. They are not an overall accuracy estimate; each request runs live inference.</div>
 <div class="chips" id="verified-cases"></div><p class="hint" id="case-note"></p>
-<details><summary>Эталонные метки для ручной проверки (необязательно)</summary><div id="reference" class="ref"></div><p class="foot">Если указать метки, будет показана доля совпадений только для выбранных полей. Это не оценка всего Test.</p></details>
-<button id="submit" class="primary" disabled>Анализировать</button><div id="status" class="status" role="status"></div><p class="foot">Модель загружается на GPU на время запроса. Не запускайте демо одновременно с обучением.</p></section>
-<section class="card"><h2>Результат</h2><div id="empty" class="empty">Здесь появится результат анализа и JSON модели.</div><div id="output" hidden><div class="metrics"><div class="metric"><small>Валидность JSON</small><strong id="valid">—</strong></div><div class="metric"><small>Inference</small><strong id="latency">—</strong></div><div class="metric"><small>Совпадение с эталоном</small><strong id="score">—</strong></div></div><div class="fields" id="fields"></div><div class="reply"><b>Ответ клиенту</b><span id="reply"></span></div><p id="warnings" class="warn"></p><div class="hint" id="extra"></div><details open><summary>Исходный JSON / вывод модели</summary><pre id="raw"></pre><button id="copy">Копировать JSON</button></details></div></section>
+<details><summary>Reference labels for manual checking (optional)</summary><div id="reference" class="ref"></div><p class="foot">When reference labels are supplied, only the selected fields are scored. This is not an evaluation of the full test set.</p></details>
+<button id="submit" class="primary" disabled>Analyze</button><div id="status" class="status" role="status"></div><p class="foot">The model is loaded onto the GPU for each request. Do not run the demo and training at the same time.</p></section>
+<section class="card"><h2>Result</h2><div id="empty" class="empty">The analysis and model JSON will appear here.</div><div id="output" hidden><div class="metrics"><div class="metric"><small>JSON validity</small><strong id="valid">—</strong></div><div class="metric"><small>Inference</small><strong id="latency">—</strong></div><div class="metric"><small>Reference match</small><strong id="score">—</strong></div></div><div class="fields" id="fields"></div><div class="reply"><b>Customer reply</b><span id="reply"></span></div><p id="warnings" class="warn"></p><div class="hint" id="extra"></div><details open><summary>Raw JSON / model output</summary><pre id="raw"></pre><button id="copy">Copy JSON</button></details></div></section>
 </div></main>
 <script>
-const $=id=>document.getElementById(id), fields=['product','problem_type','customer_request','language'], names={product:'Категория',problem_type:'Проблема',customer_request:'Запрос',language:'Язык'};
+// Use the existing API field names and DOM IDs; only the display labels are localized.
+const $=id=>document.getElementById(id), fields=['product','problem_type','customer_request','language'], names={product:'Product',problem_type:'Problem type',customer_request:'Customer request',language:'Language'};
 let busy=false, modelList=[], selectedCase=null;
 function clearCase(){
   selectedCase=null;
   fields.forEach(f=>{const el=$('ref-'+f);if(el)el.value='';});
   $('case-note').textContent='';
 }
+// Populate examples using validation cases selected by the backend, not invented successes.
 function renderCases(){
   clearCase();
   const container=$('verified-cases');
   container.replaceChildren();
   const model=modelList.find(m=>m.id===$('model').value);
   const cases=model?.verified_cases||[];
-  if(!cases.length){$('case-note').textContent='Для этой модели нет сохранённых проверенных примеров.';return}
-  const counts={}, lang={ru:'Русский',kk:'Қазақша',mixed:'Смешанный'};
+  if(!cases.length){$('case-note').textContent='No saved verified examples are available for this model.';return}
+  const counts={}, lang={ru:'Russian',kk:'Kazakh',mixed:'Mixed'};
   cases.forEach(c=>{
     const l=c.expected.language;
     counts[l]=(counts[l]||0)+1;
@@ -47,18 +49,20 @@ function renderCases(){
       $('complaint').value=c.text;
       fields.forEach(f=>{$('ref-'+f).value=c.expected[f];});
       count();
-      $('case-note').textContent='Validation ID: '+c.id+' · ранее 4/4; нажмите «Анализировать» для живой проверки.';
+      $('case-note').textContent='Validation ID: '+c.id+' · previously 4/4; click Analyze to run live inference.';
     };
     container.append(b);
   });
 }
 function status(text,error=false){$('status').textContent=text;$('status').className='status '+(error?'error':'')}
 function count(){$('count').textContent=$('complaint').value.length+' / 2000'}
-async function models(){try{const previous=$('model').value;let r=await fetch('/api/models');if(!r.ok)throw Error('Не удалось получить модели');let d=await r.json();$('experiment-id').textContent=d.experiment_id||'legacy';$('model').replaceChildren();modelList=d.models;d.models.forEach(m=>$('model').add(new Option(m.label,m.id)));if(d.models.some(m=>m.id===previous))$('model').value=previous;if(!$('reference').children.length)fields.forEach(f=>{let w=document.createElement('div'),l=document.createElement('label'),s=document.createElement('select');l.textContent=names[f];l.htmlFor='ref-'+f;s.id=l.htmlFor;s.add(new Option('Не оценивать',''));d.taxonomy[f].forEach(v=>s.add(new Option(v,v)));w.append(l,s);$('reference').append(w)});renderCases();$('model').disabled=false;$('submit').disabled=false;status(d.models.length>1?'Адаптеры найдены: '+(d.models.length-1):'Пока доступна только базовая модель.')}catch(e){status(e.message,true)}}
+// Refresh available adapters and reference-label choices from the active experiment.
+async function models(){try{const previous=$('model').value;let r=await fetch('/api/models');if(!r.ok)throw Error('Could not load models');let d=await r.json();$('experiment-id').textContent=d.experiment_id||'legacy';$('model').replaceChildren();modelList=d.models;d.models.forEach(m=>$('model').add(new Option(m.label,m.id)));if(d.models.some(m=>m.id===previous))$('model').value=previous;if(!$('reference').children.length)fields.forEach(f=>{let w=document.createElement('div'),l=document.createElement('label'),s=document.createElement('select');l.textContent=names[f];l.htmlFor='ref-'+f;s.id=l.htmlFor;s.add(new Option('Do not score',''));d.taxonomy[f].forEach(v=>s.add(new Option(v,v)));w.append(l,s);$('reference').append(w)});renderCases();$('model').disabled=false;$('submit').disabled=false;status(d.models.length>1?'Adapters found: '+(d.models.length-1):'Only the base model is available.')}catch(e){status(e.message,true)}}
 $('refresh').onclick=models;$('model').onchange=renderCases;$('complaint').oninput=()=>{if(selectedCase!==null)clearCase();count()};
-$('submit').onclick=async()=>{if(busy)return;let text=$('complaint').value.trim();if(text.length<3){status('Введите жалобу.',true);return}busy=true;$('submit').disabled=true;$('model').disabled=true;$('refresh').disabled=true;$('output').hidden=true;$('empty').hidden=false;$('empty').textContent='Модель обрабатывает запрос…';status('Загрузка модели и генерация. Первый запуск может скачивать веса.');
-try{let expected={};fields.forEach(f=>{let v=$('ref-'+f).value;if(v)expected[f]=v});let response=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:$('model').value,text,expected})});let d=await response.json();if(!response.ok)throw Error(d.error||'Ошибка запроса');let r=d.result;$('valid').textContent=r.schema_valid?'Valid':'Invalid';$('valid').className=r.schema_valid?'ok':'error';$('latency').textContent=(r.latency_ms/1000).toFixed(2)+' s';$('score').textContent=d.reference_accuracy==null?'—':Math.round(d.reference_accuracy*100)+'%';$('fields').replaceChildren();fields.forEach(f=>{let box=document.createElement('div'),label=document.createElement('span'),value=document.createElement('strong');box.className='field';label.textContent=names[f];value.textContent=r[f]??'—';if(f in d.field_scores)value.className=d.field_scores[f]?'ok':'error';box.append(label,value);$('fields').append(box)});$('reply').textContent=r.reply||'Ответ не прошёл проверку схемы.';$('warnings').textContent=[r.parse_error,...(r.warnings||[])].filter(Boolean).join(' · ');$('extra').textContent='Модель: '+d.model.label+' · загрузка '+(d.load_ms/1000).toFixed(2)+' s · токены: '+d.prompt_tokens+' → '+d.output_tokens;$('raw').textContent=d.raw;$('empty').hidden=true;$('output').hidden=false;status('Анализ завершён.');}catch(e){$('empty').textContent='Не удалось выполнить анализ.';status(e.message,true)}finally{busy=false;$('submit').disabled=false;$('model').disabled=false;$('refresh').disabled=false}};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('raw').textContent);status('JSON скопирован.')}catch(e){status('Выделите и скопируйте JSON вручную.',true)}};
+// Send the complaint and optional reference fields to the live inference endpoint.
+$('submit').onclick=async()=>{if(busy)return;let text=$('complaint').value.trim();if(text.length<3){status('Enter a complaint.',true);return}busy=true;$('submit').disabled=true;$('model').disabled=true;$('refresh').disabled=true;$('output').hidden=true;$('empty').hidden=false;$('empty').textContent='The model is processing your request…';status('Loading the model and generating output. The first run may download weights.');
+try{let expected={};fields.forEach(f=>{let v=$('ref-'+f).value;if(v)expected[f]=v});let response=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:$('model').value,text,expected})});let d=await response.json();if(!response.ok)throw Error(d.error||'Request failed');let r=d.result;$('valid').textContent=r.schema_valid?'Valid':'Invalid';$('valid').className=r.schema_valid?'ok':'error';$('latency').textContent=(r.latency_ms/1000).toFixed(2)+' s';$('score').textContent=d.reference_accuracy==null?'—':Math.round(d.reference_accuracy*100)+'%';$('fields').replaceChildren();fields.forEach(f=>{let box=document.createElement('div'),label=document.createElement('span'),value=document.createElement('strong');box.className='field';label.textContent=names[f];value.textContent=r[f]??'—';if(f in d.field_scores)value.className=d.field_scores[f]?'ok':'error';box.append(label,value);$('fields').append(box)});$('reply').textContent=r.reply||'The reply did not pass schema validation.';$('warnings').textContent=[r.parse_error,...(r.warnings||[])].filter(Boolean).join(' · ');$('extra').textContent='Model: '+d.model.label+' · load time '+(d.load_ms/1000).toFixed(2)+' s · tokens: '+d.prompt_tokens+' → '+d.output_tokens;$('raw').textContent=d.raw;$('empty').hidden=true;$('output').hidden=false;status('Analysis completed.');}catch(e){$('empty').textContent='Analysis failed.';status(e.message,true)}finally{busy=false;$('submit').disabled=false;$('model').disabled=false;$('refresh').disabled=false}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('raw').textContent);status('JSON copied.')}catch(e){status('Select and copy the JSON manually.',true)}};
 models();
 </script>
 </body></html>

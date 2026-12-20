@@ -1,3 +1,4 @@
+# Validate and recover an existing prefix of a partial inference output.
 import json
 
 def read_prefix(path, complaints, method, seed, requested_batch_size):

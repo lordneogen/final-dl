@@ -1,3 +1,4 @@
+# Estimate paired confidence intervals by resampling complaint-level scores.
 from __future__ import annotations
 
 import random
@@ -35,6 +36,7 @@ def percentile(values: Sequence[float], quantile: float) -> float:
     return values[lower] * (1 - weight) + values[upper] * weight
 
 
+# Resample matched complaint-level scores to estimate the difference and confidence interval.
 def paired_bootstrap(
     scores_a: Mapping[str, float],
     scores_b: Mapping[str, float],

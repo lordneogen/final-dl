@@ -1,3 +1,4 @@
+# Split approved records while keeping each source group within one split.
 from __future__ import annotations
 
 import argparse

@@ -1,3 +1,4 @@
+# Configure consistent experiment log formatting and named loggers.
 from __future__ import annotations
 
 import logging

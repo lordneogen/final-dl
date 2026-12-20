@@ -1,3 +1,4 @@
+# Collect customer-review candidates with source metadata from configured providers.
 from __future__ import annotations
 
 import argparse

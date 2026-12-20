@@ -1,3 +1,4 @@
+# Classify prediction errors and export examples for manual inspection.
 from __future__ import annotations
 
 import argparse

@@ -1,3 +1,4 @@
+# Generate predictions in batches, save recovery state and record live progress.
 from __future__ import annotations
 
 import gc
@@ -20,6 +21,7 @@ from src.live_metrics import LiveRun
 log = get_logger("predict")
 
 
+# Coordinate batching, warmup, partial-file resume and JSONL prediction writing.
 def predict_dataset(
     model, tokenizer, complaints: Sequence[dict], *,
     examples: list[dict[str, Any]] | None, out_path: Path, method: str,

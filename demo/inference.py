@@ -1,3 +1,4 @@
+# Command-line demonstration: initialize a chosen model and analyze a complaint.
 from __future__ import annotations
 
 import argparse

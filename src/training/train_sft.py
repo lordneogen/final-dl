@@ -1,3 +1,4 @@
+# Prepare training examples, attach adapters and run supervised fine-tuning.
 from __future__ import annotations
 
 import json
@@ -21,20 +22,24 @@ log = get_logger("train")
 COMPLETION_FIELD_ORDER = ("product", "problem_type", "customer_request", "language", "reply")
 
 
+# Serialize the target response with a stable field order.
 def completion_text(record: dict[str, Any]) -> str:
     payload = {name: record[name] for name in COMPLETION_FIELD_ORDER}
     return json.dumps(payload, ensure_ascii=False)
 
 
+# Render the complaint and instruction content for the prompt/completion helper.
 def prompt_text(record: dict[str, Any]) -> str:
     messages = build_messages(str(record["text"]))
     return "\n\n".join(message["content"] for message in messages)
 
 
+# Convert reference records into separate instruction and completion strings.
 def to_prompt_completion(records: list[dict[str, Any]]) -> list[dict[str, str]]:
     return [{"prompt": prompt_text(record), "completion": completion_text(record)} for record in records]
 
 
+# Count trainable and total model parameters using requires_grad.
 def describe_parameters(model) -> dict[str, float]:
     trainable = sum(parameter.numel() for parameter in model.parameters() if parameter.requires_grad)
     total = sum(parameter.numel() for parameter in model.parameters())
@@ -47,6 +52,7 @@ def describe_parameters(model) -> dict[str, float]:
     }
 
 
+# Use the configured rank, alpha ratio, dropout and target projection modules.
 def lora_config(method: str, rank: int):
     from peft import LoraConfig
 
@@ -64,6 +70,7 @@ def lora_config(method: str, rank: int):
     )
 
 
+# Load the pinned base model and prepare quantized weights for QLoRA when configured.
 def load_base_model(method: str):
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -94,6 +101,7 @@ def load_base_model(method: str):
     return model, tokenizer
 
 
+# Map the experiment YAML settings to the TRL trainer arguments.
 def sft_config(method: str, seed: int, output_dir: Path, rank: int):
     from trl import SFTConfig
 
@@ -137,6 +145,7 @@ def sft_config(method: str, seed: int, output_dir: Path, rank: int):
     )
 
 
+# Load the designated datasets, initialize the adapter, run the Trainer and save results.
 def train(
     method: str,
     *,
@@ -175,6 +184,7 @@ def train(
     from src.experiment_context import read_metadata, run_root
     from src.training.checkpoints import latest_checkpoint
 
+    # Warm-starting loads adapter weights from another run; it does not by itself restore optimizer state.
     warm_id = read_metadata(paths().root).get("warm_start_from")
     adapter = None
 
@@ -194,6 +204,7 @@ def train(
         else:
             adapter = latest_checkpoint(source)
 
+    # Reuse a compatible saved adapter or initialize a new low-rank adapter.
     if adapter is not None:
         model = PeftModel.from_pretrained(
             model,
@@ -210,10 +221,12 @@ def train(
     parameters = describe_parameters(model)
     log.info("parameters: %s", parameters)
 
+    # Serialize the reference answer in the same chat format used for the model.
     def formatted(record):
         messages = build_messages(str(record["text"]))
         messages.append({"role": "assistant", "content": completion_text(record)})
         return {"text": tokenizer.apply_chat_template(messages, tokenize=False)}
+    # Validation records are held out of the training Dataset and passed separately.
     dataset = Dataset.from_list([formatted(r) for r in train_records])
     eval_dataset = Dataset.from_list([formatted(r) for r in validation_records])
 
@@ -221,6 +234,7 @@ def train(
     reset_peak_memory()
     started = time.perf_counter()
     live = LiveRun("training", method, rank, seed)
+    # This diagnostic is sampled only from validation, not the final test set.
     sample_count = min(len(validation_records), max(0, int(training.get("live_validation_samples", 12))))
     sample = random.Random(42).sample(validation_records, sample_count)
     try:
@@ -237,6 +251,7 @@ def train(
         checkpoint = None if os.getenv("DL_FORCE")=="1" else latest_checkpoint(model_out)
         if checkpoint:
             log.info("resuming training from %s", checkpoint)
+        # Resume a checkpoint of this run when one is available.
         history = trainer.train(resume_from_checkpoint=str(checkpoint) if checkpoint else None)
         if requested():
             log.info("paused: the latest checkpoint will be reused on resume")

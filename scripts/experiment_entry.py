@@ -1,3 +1,4 @@
+# Container entry point: initialize the selected experiment and launch the requested workflow.
 """Docker entry for an isolated experiment or original legacy project."""
 from __future__ import annotations
 import os

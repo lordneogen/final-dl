@@ -1,3 +1,4 @@
+# Screen generated replies for potential unsupported factual details.
 from __future__ import annotations
 
 from collections import Counter
@@ -45,6 +46,7 @@ def load_lexicons() -> dict[str, set[str]]:
     }
 
 
+# Flag candidate unsupported details using configured lexical and number checks.
 def screen_reply(
     record_id: str,
     method: str,

@@ -1,3 +1,4 @@
+# Filter raw data, construct labeling candidates and separate approved records by source group.
 """Build immutable unlabeled training candidates, independently of data/processed."""
 from __future__ import annotations
 import hashlib
@@ -26,6 +27,7 @@ def source_files(root, path):
 def file_hashes(files):
     return {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
 
+# Use a Jaccard prefix filter to avoid storing every possible candidate pair.
 def remove_near(rows, threshold=.8):
     # Exact Jaccard prefix filter: rare-first ordering avoids quadratic candidate memory.
     sets=[char_ngrams(r["text"],5) for r in rows]
@@ -50,6 +52,7 @@ def remove_near(rows, threshold=.8):
             for g in prefix:index[g].append(i)
     return kept
 
+# Filter records using provenance, normalization and selection settings before labeling.
 def candidates(root, path, *, redact, seed=42, limit=None, include_hf=False, include_positive=False):
     files=source_files(root,path)
     groups=defaultdict(list); seen=set(); counts=Counter()
@@ -94,6 +97,7 @@ def candidates(root, path, *, redact, seed=42, limit=None, include_hf=False, inc
         raise ValueError("Need at least three distinct source groups; increase --limit or collect more training sources.")
     return rows,dict(counts),file_hashes(files)
 
+# Allocate entire source groups rather than individual records across splits.
 def split_approved(records,seed=42):
     """Approximate 70/15/15 while never placing a source group in multiple splits."""
     assert_dataset(records,split="train")

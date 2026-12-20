@@ -1,3 +1,4 @@
+# Aggregate historical evaluation results and generate comparable result tables.
 from __future__ import annotations
 
 import csv

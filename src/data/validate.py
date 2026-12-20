@@ -1,3 +1,4 @@
+# Validate dataset files and compare their text and source-group overlap.
 from __future__ import annotations
 
 import argparse
@@ -48,6 +49,7 @@ def describe(records: list[dict], *, split: str) -> dict[str, object]:
     return summary
 
 
+# Check normalized text, near duplicates and shared source-group metadata across two datasets.
 def audit_leakage(left: list[dict], right: list[dict]) -> dict[str, object]:
     from src.data.normalize import dedup_key
 

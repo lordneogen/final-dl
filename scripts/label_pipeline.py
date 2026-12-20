@@ -1,3 +1,4 @@
+# Prepare training annotation drafts, retain progress, and start an isolated run from accepted examples.
 """Training-only draft labels, human review, and isolated experiment launch."""
 from __future__ import annotations
 import argparse
@@ -36,6 +37,7 @@ def work(eid):
         raise ValueError("Use a new experiment ID")
     return ROOT / "labeling" / eid
 
+# Generate rule-based draft labels for a smoke test; these are not human reference labels.
 def regex_label(text):
     lex = hints()
     fields = {}
@@ -49,12 +51,14 @@ def regex_label(text):
     fields["relevant"] = True  # smoke labels are only mechanical test data
     return fields
 
+# Mask selected email, number and order-ID patterns before annotation. This is not a complete PII detector.
 def redact(text):
     text = re.sub(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}", "[EMAIL]", text)
     text = re.sub(r"(?<!\w)(?:\+?\d[\d ()-]{8,}\d)(?!\w)", "[NUMBER]", text)
     text = re.sub(r"(?i)(?:заказ|order|тапсырыс)\s*[№#:]\s*\w+", "[ORDER]", text)
     return text
 
+# Normalize and validate the OpenAI-compatible chat-completions endpoint.
 def endpoint(base):
     base = base.rstrip("/")
     parsed = urlsplit(base)
@@ -62,6 +66,7 @@ def endpoint(base):
         raise ValueError("Expected a URL like http://localhost:8000/v1 or https://host/v1")
     return base if base.endswith("/chat/completions") else base + "/chat/completions"
 
+# Ask the annotation model for a taxonomy-constrained draft and validate the returned fields.
 def llm_label(text, url, model, key):
     tax = taxonomy()
     allowed = {name: list(tax.allowed(name)) for name in FIELDS[:4]}
@@ -144,6 +149,7 @@ def stats(folder, eid, mode, total, done, errors, reviewed=0, accepted=0, status
     atomic_json(folder / "status.json", {"experiment":eid, "mode":mode, "total":total,
         "drafted":done, "errors":errors, "reviewed":reviewed, "accepted":accepted, "status":status})
 
+# Build or resume a candidate-selection job and preserve completed labeling work.
 def prepare(args):
     folder = work(args.id)
     source = ROOT / args.input
@@ -301,6 +307,7 @@ def prepare(args):
         print(f"{failures} requests failed. Run the same prepare command to retry them.")
     print("Review:", draft, "| or run preview --id", args.id, "| then start --id", args.id, "--approve-all (LLM).")
 
+# Read review decisions and collect valid accepted records for the experiment.
 def approved_records(folder, *, quick=False, bulk=False):
     manifest = json.loads((folder/"manifest.json").read_text())
     if manifest.get("selection",{}).get("version")!=VERSION:
@@ -340,6 +347,7 @@ def approved_records(folder, *, quick=False, bulk=False):
     assert_dataset(approved, split="train")
     return manifest, approved
 
+# Print a bounded slice of labeling drafts for manual inspection.
 def preview(args):
     folder = work(args.id)
     rows = read_csv(folder/"review.csv")
@@ -354,6 +362,7 @@ def preview(args):
     print(f"Displayed {len(subset)} records from offset {args.offset}.")
     print("For full list use review.csv; after review use start --id", args.id, "--approve-all.")
     
+# Create an experiment from the accepted annotation data and launch its configured pipeline.
 def start(args):
     folder=work(args.id)
     draft_manifest=json.loads((folder/"manifest.json").read_text())

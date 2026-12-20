@@ -1,3 +1,4 @@
+# Append experiment metadata and measurements to the project CSV log.
 from __future__ import annotations
 
 import csv

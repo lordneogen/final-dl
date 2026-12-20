@@ -1,3 +1,4 @@
+# Load experiment-scoped YAML settings and expose the active taxonomy and file paths.
 from __future__ import annotations
 
 from dataclasses import dataclass

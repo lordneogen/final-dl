@@ -1,3 +1,4 @@
+# Locate a usable saved training checkpoint for continuation.
 from pathlib import Path
 import json
 

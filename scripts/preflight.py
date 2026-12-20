@@ -1,3 +1,4 @@
+# Collect environment, hardware, configuration and dataset availability checks before training.
 from __future__ import annotations
 
 import argparse

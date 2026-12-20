@@ -1,3 +1,4 @@
+# Summarize the collected dataset and source/language distributions.
 from __future__ import annotations
 
 import argparse

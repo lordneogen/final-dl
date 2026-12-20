@@ -1,3 +1,4 @@
+# Build labeling worksheets from candidate reviews and apply reviewed corrections.
 from __future__ import annotations
 
 import argparse

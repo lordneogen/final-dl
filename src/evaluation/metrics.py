@@ -1,3 +1,4 @@
+# Score each categorical field and aggregate predictions by language and field.
 from __future__ import annotations
 
 from collections.abc import Iterable, Sequence
@@ -21,6 +22,7 @@ class ItemScore:
         return sum(scores.values()) / len(scores) if scores else 0.0
 
 
+# Score parsed fields individually; an absent parsed object receives the configured zero/fallback score.
 def score_prediction(
     prediction: dict[str, Any],
     label: dict[str, Any],
@@ -51,6 +53,7 @@ def score_prediction(
     return item
 
 
+# Join predictions with their reference rows by ID, rejecting incomplete joins.
 def score_items(
     predictions: Iterable[dict[str, Any]],
     labels: Sequence[dict[str, Any]],
@@ -84,6 +87,7 @@ def mean(values: Sequence[float]) -> float:
     return sum(values) / len(values) if values else 0.0
 
 
+# Aggregate classification correctness and format validity overall, per field and per language.
 def aggregate(items: Sequence[ItemScore], *, tax: Taxonomy | None = None) -> dict[str, Any]:
     tax = tax or taxonomy()
     if not items:

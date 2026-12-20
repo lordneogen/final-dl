@@ -1,3 +1,4 @@
+# Extract JSON from generated text and validate its structure and taxonomy codes.
 from __future__ import annotations
 
 import json
@@ -21,6 +22,7 @@ class ParsedOutput:
         return self.payload is not None
 
 
+# Find a candidate JSON object in the generated text.
 def extract_json_object(text: str) -> dict[str, Any] | None:
     scanned = text[:MAX_SCAN]
     start = scanned.find("{")
@@ -57,6 +59,7 @@ def extract_json_object(text: str) -> dict[str, Any] | None:
     return None
 
 
+# Check required keys, value types and allowed category codes.
 def validate_payload(payload: dict[str, Any], tax: Taxonomy | None = None) -> str | None:
     tax = tax or taxonomy()
     for field in tax.required_fields:
@@ -77,6 +80,7 @@ def validate_payload(payload: dict[str, Any], tax: Taxonomy | None = None) -> st
     return None
 
 
+# Return both parsed content and validation status so malformed results remain observable.
 def parse_model_output(text: str, tax: Taxonomy | None = None) -> ParsedOutput:
     tax = tax or taxonomy()
     payload = extract_json_object(text)

@@ -1,3 +1,4 @@
+# Build and execute the experiment stage plan, select the LoRA rank, and assemble saved results.
 from __future__ import annotations
 
 import argparse
@@ -104,6 +105,7 @@ def _replace_config_line(path: Path, key: str, value: str) -> bool:
     return replaced
 
 
+# Pin or resolve the model revision used by this experiment.
 def ensure_revision() -> bool:
     config = load("model")
     if config.get("revision"):
@@ -131,6 +133,7 @@ def ensure_revision() -> bool:
     return True
 
 
+# Inspect whether the configured test artifacts are present and usable.
 def test_set_state(config: dict[str, Any]) -> tuple[bool, str]:
     inputs = config["input_files"]
     labels = paths().root / inputs["test_labels"]
@@ -163,6 +166,7 @@ def prepare_smoke(config: dict[str, Any]) -> dict[str, str]:
     return out
 
 
+# Build the stage list for the current experiment settings and input files.
 def stage_plan(*, smoke: bool) -> list[Stage]:
     config = load("pipeline")
     inputs = config["input_files"]
@@ -238,6 +242,7 @@ def stage_plan(*, smoke: bool) -> list[Stage]:
     return stages
 
 
+# Use the stored validation comparison to choose the adapter rank.
 def select_rank(*, dry_run: bool) -> int | None:
     study_seeds = set(load("pipeline")["seeds"]["rank_study"])
     study_rows = [r for r in load_results() if r.get("method") == "lora" and r.get("seed") in study_seeds]
@@ -272,6 +277,7 @@ def select_rank(*, dry_run: bool) -> int | None:
     return rank
 
 
+# Build the selected-rank follow-up stages for the final comparison.
 def final_stages(*, smoke: bool, rank: int, seeds: list[int]) -> list[Stage]:
     config = load("pipeline")
     inputs = config["input_files"]
@@ -380,6 +386,7 @@ def final_stages(*, smoke: bool, rank: int, seeds: list[int]) -> list[Stage]:
     return stages
 
 
+# Check existing outputs, execute a subprocess when needed and preserve its result.
 def run_stage(stage: Stage, *, logs_dir: Path, force: bool) -> dict[str, Any]:
     if STOP.is_set():
         return {"stage":stage.name,"status":"paused","seconds":0}
@@ -426,6 +433,7 @@ def run_stage(stage: Stage, *, logs_dir: Path, force: bool) -> dict[str, Any]:
 
 
 
+# Build numerical report sections from the saved comparison data.
 def report_sections(comparison: dict[str, Any], *, notes_file: Path, extra: list[str]) -> list[Any]:
     from src.reporting.pdf import Section
 
@@ -481,6 +489,7 @@ def build_slides(comparison: dict[str, Any], *, meta: Meta, extra: list[str], li
     ]
 
 
+# Resolve the run configuration and coordinate preflight, stages and reporting.
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Run the whole experiment chain and render the report")
     parser.add_argument("--smoke", action="store_true", help="tiny data subset, proves the environment in minutes")

@@ -1,3 +1,4 @@
+# Few-shot demonstrations; preserve the complaint and reply languages.
 examples:
   - input: "Мне пришёл повреждённый телефон, хочу вернуть деньги."
     output:

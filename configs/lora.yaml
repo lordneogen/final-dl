@@ -1,3 +1,4 @@
+# LoRA rank candidates and target modules for the validation ablation.
 ranks:
   - 8
   - 32

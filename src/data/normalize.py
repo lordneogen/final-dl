@@ -1,3 +1,4 @@
+# Normalize text and labels consistently, and read/write JSONL records.
 from __future__ import annotations
 
 import json

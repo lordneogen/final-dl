@@ -1,3 +1,4 @@
+# Test experiment directory isolation and identifier rules.
 import json
 import tempfile
 import unittest

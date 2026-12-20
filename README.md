@@ -52,7 +52,7 @@ The input is a multilingual customer complaint. The output is a JSON object cont
 }
 ```
 
-This is an illustrative output, not a claimed prediction from a test record.
+This is an illustrative output, not a claimed prediction from a test record. The Russian reply means: "We apologize for the delay. Please check the delivery status in the app." Complaint texts and generated replies remain in the task languages; interface labels and documentation are in English.
 
 | Field | Purpose |
 |---|---|
