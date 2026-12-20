@@ -1,0 +1,12 @@
+{
+  "id": "raw_1ae84cec8943e3b49d88b3e9",
+  "text": "Сервис вапше 0 сет ұстамайт",
+  "decision": "pending",
+  "error": "",
+  "product": "telecom",
+  "problem_type": "connection_issue",
+  "customer_request": "complaint",
+  "language": "mixed",
+  "reply": "Кешіріңіз, байланыс сапасындағы мәселе үшін. Мәселені шешу үшін сіздің нөміріңізді және аймағыңызды нақтылап бере аласыз ба? Біз тексеріп, көмектесуге тырысамыз.",
+  "relevant": true
+}

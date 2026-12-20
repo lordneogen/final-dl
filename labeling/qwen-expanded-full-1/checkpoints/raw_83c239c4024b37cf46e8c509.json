@@ -1,0 +1,12 @@
+{
+  "id": "raw_83c239c4024b37cf46e8c509",
+  "text": "Mamma Mia. Отличное заведение, вкусная еда. Хороший сервис.",
+  "decision": "reject",
+  "error": "",
+  "product": "food",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Спасибо за ваш отзыв! Рады, что вам понравилось.",
+  "relevant": false
+}

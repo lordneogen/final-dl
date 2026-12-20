@@ -1,0 +1,12 @@
+{
+  "id": "raw_59242e499a13e1d0e273f3ab",
+  "text": "Верните деньги! Give me my money back!. Без моего согласия подключили кучу разных подписок и списывали деньги прямо с банковской карты. Отменить подписки оператор (до которого ещё нужно добраться через бота) не может, надо самому найти эти запрятанные кнопки. Списанные деньги конечно же не вернули. Больше никогда ничего заказывать на ВБ не буду! К тому же, есть замечательные аналоги. Without my consent, they signed me up for a bunch of different subscriptions and charged money directly from my bank card. The operator (who you first have to get through to via a bot) can’t cancel the subscriptions—you have to find these hidden buttons yourself. Of course, the money that was charged was not refunded. I will never order anything from WB again! Besides, there are excellent alternatives.",
+  "decision": "pending",
+  "error": "",
+  "product": "marketplace",
+  "problem_type": "fraud",
+  "customer_request": "refund",
+  "language": "mixed",
+  "reply": "Здравствуйте! Сожалеем о ситуации с несанкционированными подписками и списаниями. Рекомендуем обратиться в поддержку Wildberries через раздел «Обращения» в личном кабинете, а также в ваш банк для оспаривания транзакций. Если подписки были подключены без вашего согласия, это повод для возврата средств.",
+  "relevant": true
+}

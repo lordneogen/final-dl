@@ -1,0 +1,12 @@
+{
+  "id": "raw_cfb7b217f6f926e695d96917",
+  "text": "Dzisiaj złożyłam zamówienie przez Glovo. Korzystając z tej aplikacji, oczekuję, że moje zamówienie dotrze kompletne, w nienaruszonym stanie i na czas, zgodnie z paragonem, bez żadnych problemów. Niestety, dzisiaj rzeczywistość okazała się zupełnie inna. Zamówienie dotarło niekompletne. Skontaktowanie się z Glovo okazało się niemożliwe, ponieważ aplikacja informuje, że nie ponosi odpowiedzialności za dostawę, gdyż realizuje ją restauracja Papa John's. Odzyskanie pieniędzy za brakujące produkty",
+  "decision": "pending",
+  "error": "",
+  "product": "delivery",
+  "problem_type": "missing_item",
+  "customer_request": "refund",
+  "language": "ru",
+  "reply": "Przepraszamy za niedogodności związane z niekompletnym zamówieniem. Prosimy o kontakt z działem obsługi klienta Glovo w celu rozwiązania problemu z brakującymi produktami i zwrotem środków.",
+  "relevant": true
+}

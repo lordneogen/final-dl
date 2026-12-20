@@ -1,0 +1,12 @@
+{
+  "id": "raw_8d747db2f69f4a758114bc02",
+  "text": "Зат бөліп төлуге алу қиын",
+  "decision": "pending",
+  "error": "",
+  "product": "other",
+  "problem_type": "payment_issue",
+  "customer_request": "information",
+  "language": "kk",
+  "reply": "Сәлеметсіз бе! Бөліп төлеуге алу мәселесі бойынша нақтырақ ақпарат бере аласыз ба? Қай дүкен немесе қызмет арқылы бөліп төлеуге тырыстыңыз? Біз сізге көмектесуге дайынбыз.",
+  "relevant": true
+}

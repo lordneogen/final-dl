@@ -1,0 +1,12 @@
+{
+  "id": "raw_d5bedafd17aea4fc5a4bece5",
+  "text": "не видно номер клиента и получателя",
+  "decision": "pending",
+  "error": "",
+  "product": "software",
+  "problem_type": "technical_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Спасибо за обращение. Уточните, пожалуйста, в каком приложении или сервисе вы не видите номер клиента и получателя? Это поможет нам быстрее разобраться в проблеме.",
+  "relevant": true
+}

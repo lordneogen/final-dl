@@ -1,0 +1,12 @@
+{
+  "id": "raw_c1bd3f0a03d67aa8ff5c8363",
+  "text": "очень и нтересый фильм хателось бы посмотреть детектив",
+  "decision": "reject",
+  "error": "",
+  "product": "other",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Здравствуйте! К сожалению, мы не занимаемся подбором фильмов. Если у вас есть вопросы по заказу или обслуживанию, будем рады помочь.",
+  "relevant": false
+}

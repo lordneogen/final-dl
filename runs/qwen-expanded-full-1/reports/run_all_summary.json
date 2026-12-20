@@ -1,0 +1,16 @@
+{
+  "started": "2026-12-20T12:03:24Z",
+  "stages": [],
+  "mode": "report-only",
+  "report": {
+    "path": "/workspace/runs/qwen-expanded-full-1/reports/report.pdf",
+    "pages": 2,
+    "over_budget": false
+  },
+  "slides": {
+    "path": "/workspace/runs/qwen-expanded-full-1/reports/slides.pdf",
+    "pages": 5,
+    "over_budget": false
+  },
+  "failed_stages": []
+}

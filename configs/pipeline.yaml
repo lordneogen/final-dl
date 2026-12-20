@@ -1,0 +1,40 @@
+input_files:
+  train: data/processed/train.jsonl
+  validation: data/processed/validation.jsonl
+  test_complaints: data/test/complaints.jsonl
+  test_labels: data/test/labels.jsonl
+  test_manifest: data/test/MANIFEST.json
+  annotations: data/annotations
+
+smoke:
+  enabled_by_default: false
+  train_records: 64
+  validation_records: 32
+  limit: 16
+
+arms:
+  prompting_examples: 5
+  adapter_examples: 0
+
+seeds:
+  rank_study:
+    - 42
+  final:
+    - 42
+    - 123
+    - 2026
+
+report:
+  title: "Few-shot prompting vs LoRA vs QLoRA for Kazakh and Russian customer complaints"
+  subtitle: "DSSC5113 Deep Learning - coursework, Option C"
+  base_model: "Qwen/Qwen2.5-1.5B-Instruct"
+  max_pages: 2
+  max_slides: 5
+  notes_file: reports/report_notes.md
+  fonts:
+    regular:
+      - /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+      - /usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf
+    bold:
+      - /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+      - /usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf

@@ -1,0 +1,18 @@
+ranks:
+  - 8
+  - 32
+selected_rank: 32
+alpha_ratio: 2
+lora_dropout: 0.05
+target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+bias: none
+modules_to_save: []
+compute_dtype: bfloat16
+quantization: null

@@ -1,0 +1,12 @@
+{
+  "id": "raw_056d6773584473beb83a4389",
+  "text": ".. Самый худший банк из которых когда либо пользовался!",
+  "decision": "pending",
+  "error": "",
+  "product": "banking",
+  "problem_type": "poor_service",
+  "customer_request": "complaint",
+  "language": "ru",
+  "reply": "Спасибо за ваш отзыв. Нам жаль, что вы столкнулись с негативным опытом. Если вы опишете конкретную проблему, мы постараемся помочь.",
+  "relevant": true
+}

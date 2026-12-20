@@ -1,0 +1,12 @@
+{
+  "id": "raw_4c378ad1dfc0a0fa15d88916",
+  "text": "fake skidka. скидка на первый заказ фуфло",
+  "decision": "pending",
+  "error": "",
+  "product": "marketplace",
+  "problem_type": "high_price",
+  "customer_request": "complaint",
+  "language": "ru",
+  "reply": "Здравствуйте! Благодарим за обратную связь. Мы передадим ваше замечание о скидке на первый заказ в соответствующий отдел для проверки. Приносим извинения за неудобства.",
+  "relevant": true
+}

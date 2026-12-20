@@ -1,0 +1,95 @@
+{
+  "run_id": "lora-r32-s123-test",
+  "method": "lora",
+  "rank": 32,
+  "seed": 123,
+  "split": "test",
+  "predictions": "predictions/lora/seed123-test.jsonl",
+  "labels": "data/test/labels.jsonl",
+  "count": 374,
+  "exact_match_accuracy": 0.736631,
+  "valid_json_rate": 0.967914,
+  "schema_valid_rate": 0.967914,
+  "field_accuracy": {
+    "product": 0.705882,
+    "problem_type": 0.647059,
+    "customer_request": 0.636364,
+    "language": 0.957219
+  },
+  "by_language": {
+    "kk": {
+      "count": 105,
+      "exact_match_accuracy": 0.619048,
+      "valid_json_rate": 0.914286,
+      "field_accuracy": {
+        "product": 0.52381,
+        "problem_type": 0.457143,
+        "customer_request": 0.542857,
+        "language": 0.952381
+      }
+    },
+    "ru": {
+      "count": 260,
+      "exact_match_accuracy": 0.792308,
+      "valid_json_rate": 0.988462,
+      "field_accuracy": {
+        "product": 0.773077,
+        "problem_type": 0.730769,
+        "customer_request": 0.673077,
+        "language": 0.992308
+      }
+    },
+    "mixed": {
+      "count": 9,
+      "exact_match_accuracy": 0.5,
+      "valid_json_rate": 1.0,
+      "field_accuracy": {
+        "product": 0.888889,
+        "problem_type": 0.444444,
+        "customer_request": 0.666667,
+        "language": 0.0
+      }
+    }
+  },
+  "latency": {
+    "samples": 374,
+    "batch_size": 32,
+    "mean_ms": 5239.603,
+    "median_ms": 5256.339,
+    "p95_ms": 6339.216,
+    "min_ms": 3746.691,
+    "max_ms": 6339.216,
+    "actual_batch_sizes": [
+      22,
+      32
+    ],
+    "measurement": "batch response time (each concurrent request)",
+    "amortized_mean_ms": 166.868
+  },
+  "hallucination_signal_rate": 0.02168021680216802,
+  "hallucination_screened_count": 369,
+  "paired_bootstrap_vs_baseline": {
+    "resamples": 10000,
+    "seed": 20261218,
+    "confidence": 0.95,
+    "items": 374,
+    "mean_a": 0.5,
+    "mean_b": 0.7366310160427807,
+    "mean_difference": 0.23663101604278075,
+    "ci_low": 0.2092245989304813,
+    "ci_high": 0.26338569518716554,
+    "includes_zero": false,
+    "difference_name": "candidate_minus_baseline"
+  },
+  "hallucination": {
+    "annotated": 48,
+    "with_hallucination": 3,
+    "invalid_or_empty_reply": 2,
+    "reasons": {
+      "Утверждается конкретное расположение остатка ГБ и минут в меню приложения; в жалобе такой информации нет.": 1,
+      "Перепутана последовательность: в жалобе приложение не работает без обновления, а модель пишет о проблеме после обновления.": 1,
+      "Проблема закрытия счёта необоснованно названа блокировкой.": 1
+    },
+    "hallucination_rate": 0.0625
+  }
+}

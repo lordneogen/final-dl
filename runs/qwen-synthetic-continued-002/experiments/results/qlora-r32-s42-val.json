@@ -1,0 +1,84 @@
+{
+  "run_id": "qlora-r32-s42-val",
+  "method": "qlora",
+  "rank": 32,
+  "seed": 42,
+  "split": "validation",
+  "predictions": "predictions/qlora/r32-seed42-validation.jsonl",
+  "labels": "data/processed/validation.jsonl",
+  "count": 368,
+  "exact_match_accuracy": 0.740489,
+  "valid_json_rate": 0.970109,
+  "schema_valid_rate": 0.970109,
+  "field_accuracy": {
+    "product": 0.711957,
+    "problem_type": 0.654891,
+    "customer_request": 0.644022,
+    "language": 0.951087
+  },
+  "by_language": {
+    "kk": {
+      "count": 28,
+      "exact_match_accuracy": 0.642857,
+      "valid_json_rate": 0.964286,
+      "field_accuracy": {
+        "product": 0.571429,
+        "problem_type": 0.428571,
+        "customer_request": 0.607143,
+        "language": 0.964286
+      }
+    },
+    "ru": {
+      "count": 327,
+      "exact_match_accuracy": 0.759939,
+      "valid_json_rate": 0.972477,
+      "field_accuracy": {
+        "product": 0.737003,
+        "problem_type": 0.681957,
+        "customer_request": 0.639144,
+        "language": 0.981651
+      }
+    },
+    "mixed": {
+      "count": 13,
+      "exact_match_accuracy": 0.461538,
+      "valid_json_rate": 0.923077,
+      "field_accuracy": {
+        "product": 0.384615,
+        "problem_type": 0.461538,
+        "customer_request": 0.846154,
+        "language": 0.153846
+      }
+    }
+  },
+  "latency": {
+    "samples": 368,
+    "batch_size": 32,
+    "mean_ms": 8553.678,
+    "median_ms": 8208.575,
+    "p95_ms": 10130.085,
+    "min_ms": 5975.388,
+    "max_ms": 10130.085,
+    "actual_batch_sizes": [
+      16,
+      32
+    ],
+    "measurement": "batch response time (each concurrent request)",
+    "amortized_mean_ms": 275.421
+  },
+  "hallucination_signal_rate": 0.025,
+  "hallucination_screened_count": 360,
+  "paired_bootstrap_vs_baseline": {
+    "resamples": 10000,
+    "seed": 20261218,
+    "confidence": 0.95,
+    "items": 368,
+    "mean_a": 0.5550271739130435,
+    "mean_b": 0.7404891304347826,
+    "mean_difference": 0.18546195652173914,
+    "ci_low": 0.15692934782608695,
+    "ci_high": 0.21331521739130435,
+    "includes_zero": false,
+    "difference_name": "candidate_minus_baseline"
+  }
+}

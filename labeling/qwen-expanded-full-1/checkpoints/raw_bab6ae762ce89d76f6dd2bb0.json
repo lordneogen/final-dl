@@ -1,0 +1,12 @@
+{
+  "id": "raw_bab6ae762ce89d76f6dd2bb0",
+  "text": "я не понял за что сняли деньги?!!!!1190",
+  "decision": "pending",
+  "error": "",
+  "product": "banking",
+  "problem_type": "payment_issue",
+  "customer_request": "information",
+  "language": "ru",
+  "reply": "Здравствуйте! Уточните, пожалуйста, номер карты или транзакции, чтобы мы могли разобраться, за что было списание.",
+  "relevant": true
+}

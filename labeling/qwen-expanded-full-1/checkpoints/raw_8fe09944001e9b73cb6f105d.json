@@ -1,0 +1,12 @@
+{
+  "id": "raw_8fe09944001e9b73cb6f105d",
+  "text": "быстро,чисто,безопасно.Водитель очень приятный молодой человек.Спасибо.",
+  "decision": "reject",
+  "error": "",
+  "product": "transport",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Спасибо за ваш отзыв! Рады, что поездка прошла комфортно. Приятного дня!",
+  "relevant": false
+}

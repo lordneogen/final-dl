@@ -1,0 +1,562 @@
+{
+  "experiment": "qwen-expanded-full-1",
+  "split": "test",
+  "items": 374,
+  "labels_sha256": "0c45ddcc07e2c7c10eb6766fa450d7a78de63c6a57f97cab3c4a42a3ead9d31b",
+  "skipped_noncanonical_results": [],
+  "groups": {
+    "lora-r32": {
+      "seeds": [
+        42,
+        123,
+        2026
+      ],
+      "summary": {
+        "field_mean": {
+          "mean": 0.7381907308377896,
+          "std_population": 0.0011361451679128426
+        },
+        "strict": {
+          "mean": 0.34581105169340465,
+          "std_population": 0.0033348105051461286
+        },
+        "strict_schema": {
+          "mean": 0.34581105169340465,
+          "std_population": 0.0033348105051461286
+        },
+        "valid_json": {
+          "mean": 0.9705882352941176,
+          "std_population": 0.0021831459383094367
+        },
+        "schema_valid": {
+          "mean": 0.9705882352941176,
+          "std_population": 0.0021831459383094367
+        },
+        "out_of_set_rate": {
+          "mean": 0.004010695187165776,
+          "std_population": 0.0005457864845773569
+        }
+      },
+      "runs": [
+        {
+          "seed": 123,
+          "run_id": "lora-r32-s123-test",
+          "predictions": "predictions/lora/seed123-test.jsonl",
+          "predictions_sha256": "48e632dad9a28e0e0380dd03dc6ace472feb0ea76f9bb48cc8e1cf7664bb7921",
+          "matches_stored_field_mean": true,
+          "latency": {
+            "samples": 374,
+            "batch_size": 32,
+            "mean_ms": 5239.603,
+            "median_ms": 5256.339,
+            "p95_ms": 6339.216,
+            "min_ms": 3746.691,
+            "max_ms": 6339.216,
+            "actual_batch_sizes": [
+              22,
+              32
+            ],
+            "measurement": "batch response time (each concurrent request)",
+            "amortized_mean_ms": 166.868
+          },
+          "items": 374,
+          "field_mean": 0.7366310160427807,
+          "strict": 0.3502673796791444,
+          "strict_schema": 0.3502673796791444,
+          "valid_json": 0.9679144385026738,
+          "schema_valid": 0.9679144385026738,
+          "field_accuracy": {
+            "product": 0.7058823529411765,
+            "problem_type": 0.6470588235294118,
+            "customer_request": 0.6363636363636364,
+            "language": 0.9572192513368984
+          },
+          "invalid_counts": {
+            "product": {
+              "<invalid_json>": 5,
+              "<missing>": 0,
+              "<out_of_set>": 5
+            },
+            "problem_type": {
+              "<invalid_json>": 5,
+              "<missing>": 0,
+              "<out_of_set>": 2
+            },
+            "customer_request": {
+              "<invalid_json>": 5,
+              "<missing>": 0,
+              "<out_of_set>": 0
+            },
+            "language": {
+              "<invalid_json>": 5,
+              "<missing>": 0,
+              "<out_of_set>": 0
+            }
+          },
+          "out_of_set_rate": 0.004679144385026738,
+          "out_of_set_items": 7
+        },
+        {
+          "seed": 2026,
+          "run_id": "lora-r32-s2026-test",
+          "predictions": "predictions/lora/seed2026-test.jsonl",
+          "predictions_sha256": "b41523221d3350df853e3335f77cda3dbbdfaf9129be3073ebe4235091ec3d36",
+          "matches_stored_field_mean": true,
+          "latency": {
+            "samples": 374,
+            "batch_size": 32,
+            "mean_ms": 5203.551,
+            "median_ms": 5373.102,
+            "p95_ms": 6381.553,
+            "min_ms": 3497.953,
+            "max_ms": 6381.553,
+            "actual_batch_sizes": [
+              22,
+              32
+            ],
+            "measurement": "batch response time (each concurrent request)",
+            "amortized_mean_ms": 165.534
+          },
+          "items": 374,
+          "field_mean": 0.7386363636363636,
+          "strict": 0.3449197860962567,
+          "strict_schema": 0.3449197860962567,
+          "valid_json": 0.9705882352941176,
+          "schema_valid": 0.9705882352941176,
+          "field_accuracy": {
+            "product": 0.7085561497326203,
+            "problem_type": 0.6470588235294118,
+            "customer_request": 0.6470588235294118,
+            "language": 0.9518716577540107
+          },
+          "invalid_counts": {
+            "product": {
+              "<invalid_json>": 6,
+              "<missing>": 0,
+              "<out_of_set>": 4
+            },
+            "problem_type": {
+              "<invalid_json>": 6,
+              "<missing>": 0,
+              "<out_of_set>": 1
+            },
+            "customer_request": {
+              "<invalid_json>": 6,
+              "<missing>": 0,
+              "<out_of_set>": 0
+            },
+            "language": {
+              "<invalid_json>": 6,
+              "<missing>": 0,
+              "<out_of_set>": 0
+            }
+          },
+          "out_of_set_rate": 0.0033422459893048127,
+          "out_of_set_items": 5
+        },
+        {
+          "seed": 42,
+          "run_id": "lora-r32-s42-test",
+          "predictions": "predictions/lora/seed42-test.jsonl",
+          "predictions_sha256": "acb9bbdcf0868205567ba2d075dd42d03f0091f5dfccb79581b436e863c5624b",
+          "matches_stored_field_mean": true,
+          "latency": {
+            "samples": 374,
+            "batch_size": 32,
+            "mean_ms": 5425.954,
+            "median_ms": 5495.523,
+            "p95_ms": 6576.259,
+            "min_ms": 3412.464,
+            "max_ms": 6576.259,
+            "actual_batch_sizes": [
+              22,
+              32
+            ],
+            "measurement": "batch response time (each concurrent request)",
+            "amortized_mean_ms": 172.412
+          },
+          "items": 374,
+          "field_mean": 0.7393048128342246,
+          "strict": 0.3422459893048128,
+          "strict_schema": 0.3422459893048128,
+          "valid_json": 0.9732620320855615,
+          "schema_valid": 0.9732620320855615,
+          "field_accuracy": {
+            "product": 0.7219251336898396,
+            "problem_type": 0.6363636363636364,
+            "customer_request": 0.6417112299465241,
+            "language": 0.9572192513368984
+          },
+          "invalid_counts": {
+            "product": {
+              "<invalid_json>": 4,
+              "<missing>": 0,
+              "<out_of_set>": 4
+            },
+            "problem_type": {
+              "<invalid_json>": 4,
+              "<missing>": 0,
+              "<out_of_set>": 2
+            },
+            "customer_request": {
+              "<invalid_json>": 4,
+              "<missing>": 0,
+              "<out_of_set>": 0
+            },
+            "language": {
+              "<invalid_json>": 4,
+              "<missing>": 0,
+              "<out_of_set>": 0
+            }
+          },
+          "out_of_set_rate": 0.004010695187165776,
+          "out_of_set_items": 6
+        }
+      ]
+    },
+    "prompting": {
+      "seeds": [
+        42
+      ],
+      "summary": {
+        "field_mean": {
+          "mean": 0.5,
+          "std_population": null
+        },
+        "strict": {
+          "mean": 0.08288770053475936,
+          "std_population": null
+        },
+        "strict_schema": {
+          "mean": 0.08288770053475936,
+          "std_population": null
+        },
+        "valid_json": {
+          "mean": 0.8235294117647058,
+          "std_population": null
+        },
+        "schema_valid": {
+          "mean": 0.8235294117647058,
+          "std_population": null
+        },
+        "out_of_set_rate": {
+          "mean": 0.04344919786096257,
+          "std_population": null
+        }
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "run_id": "prompting-test-s42",
+          "predictions": "predictions/prompting/test.jsonl",
+          "predictions_sha256": "b42f9786b8e126056192808bf61f4e9f9681880b165e7e2ad4fd94cd1e331922",
+          "matches_stored_field_mean": true,
+          "latency": {
+            "samples": 374,
+            "batch_size": 32,
+            "mean_ms": 5195.042,
+            "median_ms": 4315.92,
+            "p95_ms": 8169.423,
+            "min_ms": 2626.355,
+            "max_ms": 8169.423,
+            "actual_batch_sizes": [
+              22,
+              32
+            ],
+            "measurement": "batch response time (each concurrent request)",
+            "amortized_mean_ms": 164.54
+          },
+          "items": 374,
+          "field_mean": 0.5,
+          "strict": 0.08288770053475936,
+          "strict_schema": 0.08288770053475936,
+          "valid_json": 0.8235294117647058,
+          "schema_valid": 0.8235294117647058,
+          "field_accuracy": {
+            "product": 0.4893048128342246,
+            "problem_type": 0.4732620320855615,
+            "customer_request": 0.24331550802139038,
+            "language": 0.7941176470588235
+          },
+          "invalid_counts": {
+            "product": {
+              "<invalid_json>": 5,
+              "<missing>": 0,
+              "<out_of_set>": 32
+            },
+            "problem_type": {
+              "<invalid_json>": 5,
+              "<missing>": 0,
+              "<out_of_set>": 1
+            },
+            "customer_request": {
+              "<invalid_json>": 5,
+              "<missing>": 0,
+              "<out_of_set>": 29
+            },
+            "language": {
+              "<invalid_json>": 5,
+              "<missing>": 0,
+              "<out_of_set>": 3
+            }
+          },
+          "out_of_set_rate": 0.04344919786096257,
+          "out_of_set_items": 61
+        }
+      ]
+    },
+    "qlora-r32": {
+      "seeds": [
+        42,
+        123,
+        2026
+      ],
+      "summary": {
+        "field_mean": {
+          "mean": 0.7350713012477719,
+          "std_population": 0.002272290335825671
+        },
+        "strict": {
+          "mean": 0.3360071301247772,
+          "std_population": 0.0012604398951631913
+        },
+        "strict_schema": {
+          "mean": 0.3360071301247772,
+          "std_population": 0.0012604398951631913
+        },
+        "valid_json": {
+          "mean": 0.9812834224598931,
+          "std_population": 0.0021831459383094367
+        },
+        "schema_valid": {
+          "mean": 0.9812834224598931,
+          "std_population": 0.0021831459383094367
+        },
+        "out_of_set_rate": {
+          "mean": 0.0015597147950089127,
+          "std_population": 0.0003151099737907967
+        }
+      },
+      "runs": [
+        {
+          "seed": 123,
+          "run_id": "qlora-r32-s123-test",
+          "predictions": "predictions/qlora/seed123-test.jsonl",
+          "predictions_sha256": "41b895672dabdbbbf753e0a47999204999bcc2960771c756f3ab0acae9351f34",
+          "matches_stored_field_mean": true,
+          "latency": {
+            "samples": 374,
+            "batch_size": 32,
+            "mean_ms": 8215.979,
+            "median_ms": 8185.699,
+            "p95_ms": 10079.541,
+            "min_ms": 6138.414,
+            "max_ms": 10079.541,
+            "actual_batch_sizes": [
+              22,
+              32
+            ],
+            "measurement": "batch response time (each concurrent request)",
+            "amortized_mean_ms": 261.878
+          },
+          "items": 374,
+          "field_mean": 0.7359625668449198,
+          "strict": 0.33689839572192515,
+          "strict_schema": 0.33689839572192515,
+          "valid_json": 0.983957219251337,
+          "schema_valid": 0.983957219251337,
+          "field_accuracy": {
+            "product": 0.7112299465240641,
+            "problem_type": 0.6336898395721925,
+            "customer_request": 0.6390374331550802,
+            "language": 0.9598930481283422
+          },
+          "invalid_counts": {
+            "product": {
+              "<invalid_json>": 4,
+              "<missing>": 0,
+              "<out_of_set>": 2
+            },
+            "problem_type": {
+              "<invalid_json>": 4,
+              "<missing>": 0,
+              "<out_of_set>": 0
+            },
+            "customer_request": {
+              "<invalid_json>": 4,
+              "<missing>": 0,
+              "<out_of_set>": 0
+            },
+            "language": {
+              "<invalid_json>": 4,
+              "<missing>": 0,
+              "<out_of_set>": 0
+            }
+          },
+          "out_of_set_rate": 0.001336898395721925,
+          "out_of_set_items": 2
+        },
+        {
+          "seed": 2026,
+          "run_id": "qlora-r32-s2026-test",
+          "predictions": "predictions/qlora/seed2026-test.jsonl",
+          "predictions_sha256": "a2c32b22fba3cedcce326f84dd57c0b079cb1fdf24a91d00b7c58dbf82f4b7a4",
+          "matches_stored_field_mean": true,
+          "latency": {
+            "samples": 374,
+            "batch_size": 32,
+            "mean_ms": 8194.553,
+            "median_ms": 8115.506,
+            "p95_ms": 9863.052,
+            "min_ms": 6859.436,
+            "max_ms": 9863.052,
+            "actual_batch_sizes": [
+              22,
+              32
+            ],
+            "measurement": "batch response time (each concurrent request)",
+            "amortized_mean_ms": 262.074
+          },
+          "items": 374,
+          "field_mean": 0.731951871657754,
+          "strict": 0.3342245989304813,
+          "strict_schema": 0.3342245989304813,
+          "valid_json": 0.9812834224598931,
+          "schema_valid": 0.9812834224598931,
+          "field_accuracy": {
+            "product": 0.713903743315508,
+            "problem_type": 0.6229946524064172,
+            "customer_request": 0.6310160427807486,
+            "language": 0.9598930481283422
+          },
+          "invalid_counts": {
+            "product": {
+              "<invalid_json>": 4,
+              "<missing>": 0,
+              "<out_of_set>": 3
+            },
+            "problem_type": {
+              "<invalid_json>": 4,
+              "<missing>": 0,
+              "<out_of_set>": 0
+            },
+            "customer_request": {
+              "<invalid_json>": 4,
+              "<missing>": 0,
+              "<out_of_set>": 0
+            },
+            "language": {
+              "<invalid_json>": 4,
+              "<missing>": 0,
+              "<out_of_set>": 0
+            }
+          },
+          "out_of_set_rate": 0.002005347593582888,
+          "out_of_set_items": 3
+        },
+        {
+          "seed": 42,
+          "run_id": "qlora-r32-s42-test",
+          "predictions": "predictions/qlora/seed42-test.jsonl",
+          "predictions_sha256": "d9e73ccd372cb812c967528170310f485de6e7f6dc44cf424a254289d91a0a50",
+          "matches_stored_field_mean": true,
+          "latency": {
+            "samples": 374,
+            "batch_size": 32,
+            "mean_ms": 8331.779,
+            "median_ms": 8405.757,
+            "p95_ms": 10108.898,
+            "min_ms": 6225.844,
+            "max_ms": 10108.898,
+            "actual_batch_sizes": [
+              22,
+              32
+            ],
+            "measurement": "batch response time (each concurrent request)",
+            "amortized_mean_ms": 265.57
+          },
+          "items": 374,
+          "field_mean": 0.7372994652406417,
+          "strict": 0.33689839572192515,
+          "strict_schema": 0.33689839572192515,
+          "valid_json": 0.9786096256684492,
+          "schema_valid": 0.9786096256684492,
+          "field_accuracy": {
+            "product": 0.6978609625668449,
+            "problem_type": 0.6497326203208557,
+            "customer_request": 0.6470588235294118,
+            "language": 0.9545454545454546
+          },
+          "invalid_counts": {
+            "product": {
+              "<invalid_json>": 6,
+              "<missing>": 0,
+              "<out_of_set>": 2
+            },
+            "problem_type": {
+              "<invalid_json>": 6,
+              "<missing>": 0,
+              "<out_of_set>": 0
+            },
+            "customer_request": {
+              "<invalid_json>": 6,
+              "<missing>": 0,
+              "<out_of_set>": 0
+            },
+            "language": {
+              "<invalid_json>": 6,
+              "<missing>": 0,
+              "<out_of_set>": 0
+            }
+          },
+          "out_of_set_rate": 0.001336898395721925,
+          "out_of_set_items": 2
+        }
+      ]
+    }
+  },
+  "paired_bootstrap": [
+    {
+      "a": "lora-r32",
+      "b": "qlora-r32",
+      "metric": "field_mean",
+      "seeds": [
+        42,
+        123,
+        2026
+      ],
+      "resamples": 10000,
+      "seed": 20261218,
+      "confidence": 0.95,
+      "items": 374,
+      "mean_a": 0.7381907308377896,
+      "mean_b": 0.7350713012477719,
+      "mean_difference": -0.0031194295900178245,
+      "ci_low": -0.013814616755793227,
+      "ci_high": 0.007575757575757578,
+      "includes_zero": true,
+      "difference_name": "qlora_minus_lora"
+    },
+    {
+      "a": "lora-r32",
+      "b": "qlora-r32",
+      "metric": "strict",
+      "seeds": [
+        42,
+        123,
+        2026
+      ],
+      "resamples": 10000,
+      "seed": 20261218,
+      "confidence": 0.95,
+      "items": 374,
+      "mean_a": 0.34581105169340465,
+      "mean_b": 0.3360071301247772,
+      "mean_difference": -0.00980392156862745,
+      "ci_low": -0.03208556149732623,
+      "ci_high": 0.013368983957219263,
+      "includes_zero": true,
+      "difference_name": "qlora_minus_lora"
+    }
+  ]
+}

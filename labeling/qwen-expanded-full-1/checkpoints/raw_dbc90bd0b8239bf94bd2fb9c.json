@@ -1,0 +1,12 @@
+{
+  "id": "raw_dbc90bd0b8239bf94bd2fb9c",
+  "text": "что то связь последне время вообще плохая пропадает, дозвониться не могу,и мне не могут",
+  "decision": "pending",
+  "error": "",
+  "product": "telecom",
+  "problem_type": "connection_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Сожалеем, что вы столкнулись с проблемами связи. Пожалуйста, уточните ваш номер телефона и регион, чтобы мы могли проверить состояние сети и помочь вам.",
+  "relevant": true
+}

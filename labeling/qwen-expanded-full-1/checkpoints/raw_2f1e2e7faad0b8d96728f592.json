@@ -1,0 +1,12 @@
+{
+  "id": "raw_2f1e2e7faad0b8d96728f592",
+  "text": "Не смог получить свой заказ",
+  "decision": "pending",
+  "error": "",
+  "product": "other",
+  "problem_type": "late_delivery",
+  "customer_request": "information",
+  "language": "ru",
+  "reply": "Здравствуйте! Уточните, пожалуйста, номер заказа и дату, когда вы ожидали доставку. Мы проверим статус и поможем разобраться.",
+  "relevant": true
+}

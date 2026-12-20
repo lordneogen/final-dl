@@ -1,0 +1,12 @@
+{
+  "id": "raw_7918154ac44dac29f115a8df",
+  "text": "плохой интернет. ужасно, плохо работает ничего не грузит",
+  "decision": "pending",
+  "error": "",
+  "product": "telecom",
+  "problem_type": "connection_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Сожалеем, что вы столкнулись с проблемами работы интернета. Пожалуйста, уточните номер вашего договора или адрес, чтобы мы могли проверить состояние линии и помочь вам.",
+  "relevant": true
+}

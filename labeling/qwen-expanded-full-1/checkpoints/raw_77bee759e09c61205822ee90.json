@@ -1,0 +1,12 @@
+{
+  "id": "raw_77bee759e09c61205822ee90",
+  "text": "вежливый водитель,чистый,теплый салон",
+  "decision": "reject",
+  "error": "",
+  "product": "transport",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Спасибо за ваш отзыв! Рады, что поездка прошла комфортно.",
+  "relevant": false
+}

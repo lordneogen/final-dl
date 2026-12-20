@@ -1,0 +1,35 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.env
+
+# model weights stay out of git, download instructions live in PROJECT.md
+models/lora/*
+models/qlora/*
+!models/lora/.gitkeep
+!models/qlora/.gitkeep
+*.safetensors
+*.bin
+*.pt
+
+# bulk training candidates are re-fetchable with src/data/collect.py
+data/raw/train/*
+!data/raw/train/.gitkeep
+
+# test candidates are evidence for the defense and stay in git
+!data/raw/test_candidates/
+data/raw/test_candidates/*.tmp
+
+reports/*.tmp
+wandb/
+experiments/wandb/
+
+# container state: model weights, pip cache and per-stage logs stay out of git
+.cache/
+logs/
+.tmp/
+
+.qwen/

@@ -1,0 +1,12 @@
+{
+  "id": "raw_1600f76ca7e921cef7d24ad7",
+  "text": "wildberries мне очень нравится, можно выбрать товар, какой не попадается в магазине, спасибо за вашу работу.",
+  "decision": "reject",
+  "error": "",
+  "product": "marketplace",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Спасибо за ваш отзыв! Мы рады, что вам нравится наш сервис.",
+  "relevant": false
+}

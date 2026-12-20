@@ -1,0 +1,12 @@
+{
+  "id": "raw_9cda7b97f341f99a91423cb5",
+  "text": "Хорошее такси. Спасибо за поездку! Всё хорошо!",
+  "decision": "reject",
+  "error": "",
+  "product": "transport",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Спасибо за ваш отзыв! Рады, что поездка прошла хорошо.",
+  "relevant": false
+}

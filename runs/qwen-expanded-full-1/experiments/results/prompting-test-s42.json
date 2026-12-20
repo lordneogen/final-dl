@@ -1,0 +1,82 @@
+{
+  "run_id": "prompting-test-s42",
+  "method": "prompting",
+  "rank": null,
+  "seed": 42,
+  "split": "test",
+  "predictions": "predictions/prompting/test.jsonl",
+  "labels": "data/test/labels.jsonl",
+  "count": 374,
+  "exact_match_accuracy": 0.5,
+  "valid_json_rate": 0.823529,
+  "schema_valid_rate": 0.823529,
+  "field_accuracy": {
+    "product": 0.489305,
+    "problem_type": 0.473262,
+    "customer_request": 0.243316,
+    "language": 0.794118
+  },
+  "by_language": {
+    "kk": {
+      "count": 105,
+      "exact_match_accuracy": 0.25,
+      "valid_json_rate": 0.790476,
+      "field_accuracy": {
+        "product": 0.285714,
+        "problem_type": 0.228571,
+        "customer_request": 0.095238,
+        "language": 0.390476
+      }
+    },
+    "ru": {
+      "count": 260,
+      "exact_match_accuracy": 0.6125,
+      "valid_json_rate": 0.830769,
+      "field_accuracy": {
+        "product": 0.573077,
+        "problem_type": 0.584615,
+        "customer_request": 0.307692,
+        "language": 0.984615
+      }
+    },
+    "mixed": {
+      "count": 9,
+      "exact_match_accuracy": 0.166667,
+      "valid_json_rate": 1.0,
+      "field_accuracy": {
+        "product": 0.444444,
+        "problem_type": 0.111111,
+        "customer_request": 0.111111,
+        "language": 0.0
+      }
+    }
+  },
+  "latency": {
+    "samples": 374,
+    "batch_size": 32,
+    "mean_ms": 5195.042,
+    "median_ms": 4315.92,
+    "p95_ms": 8169.423,
+    "min_ms": 2626.355,
+    "max_ms": 8169.423,
+    "actual_batch_sizes": [
+      22,
+      32
+    ],
+    "measurement": "batch response time (each concurrent request)",
+    "amortized_mean_ms": 164.54
+  },
+  "hallucination_signal_rate": 0.005420054200542005,
+  "hallucination_screened_count": 369,
+  "hallucination": {
+    "annotated": 48,
+    "with_hallucination": 3,
+    "invalid_or_empty_reply": 2,
+    "reasons": {
+      "Заявлена бесплатная установка ПО; пользователь не подтверждает такой услуги, условия неизвестны.": 1,
+      "«Глючит» превращено в полную неработоспособность во всех регионах; также добавлено предложение от имени компании перейти к конкуренту.": 1,
+      "Модель утверждает, что предоставляется компенсация, хотя решение о компенсации неизвестно.": 1
+    },
+    "hallucination_rate": 0.0625
+  }
+}

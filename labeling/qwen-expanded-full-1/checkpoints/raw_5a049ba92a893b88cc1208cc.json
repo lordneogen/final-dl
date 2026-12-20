@@ -1,0 +1,12 @@
+{
+  "id": "raw_5a049ba92a893b88cc1208cc",
+  "text": "можно поменять звонок на мегабайт",
+  "decision": "pending",
+  "error": "",
+  "product": "telecom",
+  "problem_type": "other",
+  "customer_request": "information",
+  "language": "ru",
+  "reply": "Здравствуйте! Уточните, пожалуйста, что именно вы хотите изменить: рингтон, тарифный план или услугу? Мы с радостью поможем.",
+  "relevant": true
+}

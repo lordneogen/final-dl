@@ -1,0 +1,71 @@
+{
+  "run_id": "prompting-val",
+  "method": "prompting",
+  "rank": null,
+  "seed": 42,
+  "split": "validation",
+  "predictions": "predictions/prompting/validation.jsonl",
+  "labels": "data/processed/validation.jsonl",
+  "count": 368,
+  "exact_match_accuracy": 0.555027,
+  "valid_json_rate": 0.850543,
+  "schema_valid_rate": 0.850543,
+  "field_accuracy": {
+    "product": 0.491848,
+    "problem_type": 0.491848,
+    "customer_request": 0.361413,
+    "language": 0.875
+  },
+  "by_language": {
+    "kk": {
+      "count": 28,
+      "exact_match_accuracy": 0.276786,
+      "valid_json_rate": 0.785714,
+      "field_accuracy": {
+        "product": 0.464286,
+        "problem_type": 0.285714,
+        "customer_request": 0.214286,
+        "language": 0.142857
+      }
+    },
+    "ru": {
+      "count": 327,
+      "exact_match_accuracy": 0.58945,
+      "valid_json_rate": 0.859327,
+      "field_accuracy": {
+        "product": 0.495413,
+        "problem_type": 0.519878,
+        "customer_request": 0.370031,
+        "language": 0.972477
+      }
+    },
+    "mixed": {
+      "count": 13,
+      "exact_match_accuracy": 0.288462,
+      "valid_json_rate": 0.769231,
+      "field_accuracy": {
+        "product": 0.461538,
+        "problem_type": 0.230769,
+        "customer_request": 0.461538,
+        "language": 0.0
+      }
+    }
+  },
+  "latency": {
+    "samples": 368,
+    "batch_size": 32,
+    "mean_ms": 5433.867,
+    "median_ms": 5658.273,
+    "p95_ms": 7939.716,
+    "min_ms": 2207.015,
+    "max_ms": 7939.716,
+    "actual_batch_sizes": [
+      16,
+      32
+    ],
+    "measurement": "batch response time (each concurrent request)",
+    "amortized_mean_ms": 172.807
+  },
+  "hallucination_signal_rate": 0.0027397260273972603,
+  "hallucination_screened_count": 365
+}

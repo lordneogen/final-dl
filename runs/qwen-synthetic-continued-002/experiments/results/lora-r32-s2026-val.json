@@ -1,0 +1,84 @@
+{
+  "run_id": "lora-r32-s2026-val",
+  "method": "lora",
+  "rank": 32,
+  "seed": 2026,
+  "split": "validation",
+  "predictions": "predictions/lora/r32-seed2026-validation.jsonl",
+  "labels": "data/processed/validation.jsonl",
+  "count": 368,
+  "exact_match_accuracy": 0.743207,
+  "valid_json_rate": 0.972826,
+  "schema_valid_rate": 0.972826,
+  "field_accuracy": {
+    "product": 0.725543,
+    "problem_type": 0.657609,
+    "customer_request": 0.641304,
+    "language": 0.94837
+  },
+  "by_language": {
+    "kk": {
+      "count": 28,
+      "exact_match_accuracy": 0.598214,
+      "valid_json_rate": 0.964286,
+      "field_accuracy": {
+        "product": 0.642857,
+        "problem_type": 0.428571,
+        "customer_request": 0.535714,
+        "language": 0.785714
+      }
+    },
+    "ru": {
+      "count": 327,
+      "exact_match_accuracy": 0.766055,
+      "valid_json_rate": 0.975535,
+      "field_accuracy": {
+        "product": 0.740061,
+        "problem_type": 0.688073,
+        "customer_request": 0.648318,
+        "language": 0.987768
+      }
+    },
+    "mixed": {
+      "count": 13,
+      "exact_match_accuracy": 0.480769,
+      "valid_json_rate": 0.923077,
+      "field_accuracy": {
+        "product": 0.538462,
+        "problem_type": 0.384615,
+        "customer_request": 0.692308,
+        "language": 0.307692
+      }
+    }
+  },
+  "latency": {
+    "samples": 368,
+    "batch_size": 32,
+    "mean_ms": 5375.261,
+    "median_ms": 5351.829,
+    "p95_ms": 6390.686,
+    "min_ms": 3853.295,
+    "max_ms": 6390.686,
+    "actual_batch_sizes": [
+      16,
+      32
+    ],
+    "measurement": "batch response time (each concurrent request)",
+    "amortized_mean_ms": 173.212
+  },
+  "hallucination_signal_rate": 0.03867403314917127,
+  "hallucination_screened_count": 362,
+  "paired_bootstrap_vs_baseline": {
+    "resamples": 10000,
+    "seed": 20261218,
+    "confidence": 0.95,
+    "items": 368,
+    "mean_a": 0.5550271739130435,
+    "mean_b": 0.7432065217391305,
+    "mean_difference": 0.18817934782608695,
+    "ci_low": 0.16032608695652173,
+    "ci_high": 0.21535326086956522,
+    "includes_zero": false,
+    "difference_name": "candidate_minus_baseline"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "raw_a29bc3afd81cb80eda5e7717",
+  "text": "заблокирован халык не могу открыть",
+  "decision": "pending",
+  "error": "",
+  "product": "banking",
+  "problem_type": "account_issue",
+  "customer_request": "account_recovery",
+  "language": "ru",
+  "reply": "Здравствуйте! Для разблокировки вашего аккаунта в приложении Halyk Bank рекомендуем обратиться в службу поддержки банка по номеру 505 или через официальный сайт. Специалисты помогут восстановить доступ к вашему аккаунту.",
+  "relevant": true
+}

@@ -1,0 +1,12 @@
+{
+  "id": "raw_9b610d48e5bc1847524fcd7c",
+  "text": "Плохой интернет,глючит и лагает.невозможно",
+  "decision": "pending",
+  "error": "",
+  "product": "telecom",
+  "problem_type": "connection_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Сожалеем, что вы столкнулись с нестабильным интернетом. Пожалуйста, свяжитесь с нашей технической поддержкой для диагностики и решения проблемы.",
+  "relevant": true
+}

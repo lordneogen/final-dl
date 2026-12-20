@@ -1,0 +1,13 @@
+{
+  "resamples": 10000,
+  "seed": 20261218,
+  "confidence": 0.95,
+  "items": 150,
+  "mean_a": 0.5833333333333334,
+  "mean_b": 0.535,
+  "mean_difference": -0.04833333333333333,
+  "ci_low": -0.07333333333333333,
+  "ci_high": -0.023333333333333334,
+  "includes_zero": false,
+  "difference_name": "b_minus_a"
+}

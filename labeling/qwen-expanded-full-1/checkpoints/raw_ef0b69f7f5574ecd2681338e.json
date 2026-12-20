@@ -1,0 +1,12 @@
+{
+  "id": "raw_ef0b69f7f5574ecd2681338e",
+  "text": "Couriers steal orders, or deliver food that is cold or in poor condition. In the first case, you might get a refund, though not always, and it’s usually a major hassle, but for the second, they won’t refund your money at all. They simply don’t care about your time or the quality of what the couriers deliver. Just a couple of days ago, a courier was an hour late and the food arrived cold. Customer support offered an apology and a promise that it wouldn’t happen again, and that's all.",
+  "decision": "pending",
+  "error": "",
+  "product": "food",
+  "problem_type": "late_delivery",
+  "customer_request": "refund",
+  "language": "ru",
+  "reply": "Сожалеем, что доставка заняла больше времени, чем ожидалось, и еда пришла холодной. Понимаем ваше недовольство. Мы передадим вашу жалобу руководству для улучшения качества доставки. Если вы хотите оформить возврат, пожалуйста, свяжитесь с нами через чат приложения, и мы рассмотрим вашу ситуацию.",
+  "relevant": true
+}

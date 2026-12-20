@@ -1,0 +1,12 @@
+{
+  "id": "raw_ff63b61444583cd13f101f01",
+  "text": "Сеть қайда. Сеть неге устамайды",
+  "decision": "pending",
+  "error": "",
+  "product": "telecom",
+  "problem_type": "connection_issue",
+  "customer_request": "technical_support",
+  "language": "kk",
+  "reply": "Сіздің желі мәселесіне назар аударамыз. Желі қосылымының үзілуіне байланысты техникалық қолдау қызметіне хабарласыңыз, мәселені анықтап, шешуге көмектесеміз.",
+  "relevant": true
+}

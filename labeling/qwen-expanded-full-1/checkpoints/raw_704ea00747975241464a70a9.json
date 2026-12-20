@@ -1,0 +1,12 @@
+{
+  "id": "raw_704ea00747975241464a70a9",
+  "text": "Не могу установить валюту в тенге",
+  "decision": "pending",
+  "error": "",
+  "product": "banking",
+  "problem_type": "technical_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Уточните, пожалуйста, в каком приложении или сервисе вы пытаетесь установить валюту в тенге? Мы поможем разобраться с настройками.",
+  "relevant": true
+}

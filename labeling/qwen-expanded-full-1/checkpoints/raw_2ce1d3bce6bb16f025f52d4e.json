@@ -1,0 +1,12 @@
+{
+  "id": "raw_2ce1d3bce6bb16f025f52d4e",
+  "text": "Вольт пен глово платеж қосыңыздаршы",
+  "decision": "pending",
+  "error": "",
+  "product": "banking",
+  "problem_type": "payment_issue",
+  "customer_request": "information",
+  "language": "kk",
+  "reply": "Сәлеметсіз бе! Volt және Glovo төлемдерін қосу туралы сұранысыңызды қабылдадық. Қазіргі уақытта бұл қызметтердің төлем мүмкіндіктеріне қатысты нақты ақпаратты тексеру үшін қолдау қызметіне хабарласуды ұсынамыз.",
+  "relevant": true
+}

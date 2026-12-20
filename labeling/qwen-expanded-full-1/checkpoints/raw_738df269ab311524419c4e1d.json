@@ -1,0 +1,12 @@
+{
+  "id": "raw_738df269ab311524419c4e1d",
+  "text": "Очень приятная и вежливая девушка.Комфортно и чисто в машине.Благодарим за поездку",
+  "decision": "reject",
+  "error": "",
+  "product": "transport",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Спасибо за ваш отзыв! Мы рады, что поездка прошла комфортно.",
+  "relevant": false
+}

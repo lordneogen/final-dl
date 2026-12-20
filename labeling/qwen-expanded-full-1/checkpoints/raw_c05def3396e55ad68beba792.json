@@ -1,0 +1,12 @@
+{
+  "id": "raw_c05def3396e55ad68beba792",
+  "text": "сервис недоступен по паспорту РФ",
+  "decision": "pending",
+  "error": "",
+  "product": "other",
+  "problem_type": "account_issue",
+  "customer_request": "information",
+  "language": "ru",
+  "reply": "Здравствуйте! Уточните, пожалуйста, о каком именно сервисе идёт речь и что именно происходит при попытке доступа с паспортом РФ. Мы постараемся помочь разобраться в ситуации.",
+  "relevant": true
+}

@@ -1,0 +1,12 @@
+{
+  "id": "raw_c2f3d7aa8622c0785124bb32",
+  "text": "Приятный,аккуратный, вежливый водитель. Отлично управляет автомобилем. В салоне свежесть, чистота. Доехала с комфортом. Спасибо.",
+  "decision": "reject",
+  "error": "",
+  "product": "transport",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Спасибо за ваш отзыв! Рады, что поездка прошла комфортно.",
+  "relevant": false
+}

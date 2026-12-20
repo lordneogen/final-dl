@@ -1,0 +1,12 @@
+{
+  "id": "raw_32799c5bc9f5febdfe8dca04",
+  "text": "смс не приходят, невозможно зайти в приложение, день был испорчен",
+  "decision": "pending",
+  "error": "",
+  "product": "telecom",
+  "problem_type": "connection_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Сожалеем, что вы столкнулись с проблемой получения SMS и входа в приложение. Пожалуйста, уточните номер телефона и модель устройства — мы поможем разобраться с ситуацией.",
+  "relevant": true
+}

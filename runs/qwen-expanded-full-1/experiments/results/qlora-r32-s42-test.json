@@ -1,0 +1,96 @@
+{
+  "run_id": "qlora-r32-s42-test",
+  "method": "qlora",
+  "rank": 32,
+  "seed": 42,
+  "split": "test",
+  "predictions": "predictions/qlora/seed42-test.jsonl",
+  "labels": "data/test/labels.jsonl",
+  "count": 374,
+  "exact_match_accuracy": 0.737299,
+  "valid_json_rate": 0.97861,
+  "schema_valid_rate": 0.97861,
+  "field_accuracy": {
+    "product": 0.697861,
+    "problem_type": 0.649733,
+    "customer_request": 0.647059,
+    "language": 0.954545
+  },
+  "by_language": {
+    "kk": {
+      "count": 105,
+      "exact_match_accuracy": 0.619048,
+      "valid_json_rate": 0.933333,
+      "field_accuracy": {
+        "product": 0.466667,
+        "problem_type": 0.457143,
+        "customer_request": 0.6,
+        "language": 0.952381
+      }
+    },
+    "ru": {
+      "count": 260,
+      "exact_match_accuracy": 0.792308,
+      "valid_json_rate": 0.996154,
+      "field_accuracy": {
+        "product": 0.784615,
+        "problem_type": 0.730769,
+        "customer_request": 0.665385,
+        "language": 0.988462
+      }
+    },
+    "mixed": {
+      "count": 9,
+      "exact_match_accuracy": 0.527778,
+      "valid_json_rate": 1.0,
+      "field_accuracy": {
+        "product": 0.888889,
+        "problem_type": 0.555556,
+        "customer_request": 0.666667,
+        "language": 0.0
+      }
+    }
+  },
+  "latency": {
+    "samples": 374,
+    "batch_size": 32,
+    "mean_ms": 8331.779,
+    "median_ms": 8405.757,
+    "p95_ms": 10108.898,
+    "min_ms": 6225.844,
+    "max_ms": 10108.898,
+    "actual_batch_sizes": [
+      22,
+      32
+    ],
+    "measurement": "batch response time (each concurrent request)",
+    "amortized_mean_ms": 265.57
+  },
+  "hallucination_signal_rate": 0.024456521739130436,
+  "hallucination_screened_count": 368,
+  "paired_bootstrap_vs_baseline": {
+    "resamples": 10000,
+    "seed": 20261218,
+    "confidence": 0.95,
+    "items": 374,
+    "mean_a": 0.5,
+    "mean_b": 0.7372994652406417,
+    "mean_difference": 0.23729946524064172,
+    "ci_low": 0.20855614973262032,
+    "ci_high": 0.2647058823529412,
+    "includes_zero": false,
+    "difference_name": "candidate_minus_baseline"
+  },
+  "hallucination": {
+    "annotated": 49,
+    "with_hallucination": 4,
+    "invalid_or_empty_reply": 1,
+    "reasons": {
+      "Утверждается конкретное расположение остатка ГБ и минут в меню приложения; в жалобе такой информации нет.": 1,
+      "Утверждается, что проблема возникла после обновления; пользователь сообщил только об одном дне работы и дальнейшей загрузке.": 1,
+      "Перепутана последовательность: в жалобе приложение не работает без обновления, а модель пишет о проблеме после обновления.": 1,
+      "Kaspi ошибочно заменён на Kaspersky; это другая компания, которой нет в жалобе.": 1
+    },
+    "hallucination_rate": 0.081633
+  }
+}

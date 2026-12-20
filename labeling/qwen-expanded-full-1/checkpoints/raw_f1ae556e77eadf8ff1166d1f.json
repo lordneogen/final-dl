@@ -1,0 +1,12 @@
+{
+  "id": "raw_f1ae556e77eadf8ff1166d1f",
+  "text": "Самы вкусный хого в городе",
+  "decision": "reject",
+  "error": "",
+  "product": "food",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "mixed",
+  "reply": "Спасибо за отзыв! Рады, что вам понравилось.",
+  "relevant": false
+}

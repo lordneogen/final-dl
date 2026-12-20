@@ -1,0 +1,71 @@
+{
+  "run_id": "lora-r8-s42-val",
+  "method": "lora",
+  "rank": 8,
+  "seed": 42,
+  "split": "validation",
+  "predictions": "predictions/lora/r8-seed42-validation.jsonl",
+  "labels": "data/processed/validation.jsonl",
+  "count": 368,
+  "exact_match_accuracy": 0.710598,
+  "valid_json_rate": 0.964674,
+  "schema_valid_rate": 0.964674,
+  "field_accuracy": {
+    "product": 0.6875,
+    "problem_type": 0.605978,
+    "customer_request": 0.603261,
+    "language": 0.945652
+  },
+  "by_language": {
+    "kk": {
+      "count": 28,
+      "exact_match_accuracy": 0.580357,
+      "valid_json_rate": 0.964286,
+      "field_accuracy": {
+        "product": 0.607143,
+        "problem_type": 0.285714,
+        "customer_request": 0.5,
+        "language": 0.928571
+      }
+    },
+    "ru": {
+      "count": 327,
+      "exact_match_accuracy": 0.736239,
+      "valid_json_rate": 0.972477,
+      "field_accuracy": {
+        "product": 0.703364,
+        "problem_type": 0.64526,
+        "customer_request": 0.611621,
+        "language": 0.984709
+      }
+    },
+    "mixed": {
+      "count": 13,
+      "exact_match_accuracy": 0.346154,
+      "valid_json_rate": 0.769231,
+      "field_accuracy": {
+        "product": 0.461538,
+        "problem_type": 0.307692,
+        "customer_request": 0.615385,
+        "language": 0.0
+      }
+    }
+  },
+  "latency": {
+    "samples": 368,
+    "batch_size": 32,
+    "mean_ms": 5284.568,
+    "median_ms": 5469.665,
+    "p95_ms": 6251.601,
+    "min_ms": 4007.917,
+    "max_ms": 6251.601,
+    "actual_batch_sizes": [
+      16,
+      32
+    ],
+    "measurement": "batch response time (each concurrent request)",
+    "amortized_mean_ms": 170.997
+  },
+  "hallucination_signal_rate": 0.008333333333333333,
+  "hallucination_screened_count": 360
+}

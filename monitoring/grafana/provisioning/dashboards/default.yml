@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: final-dl
+    folder: Deep Learning
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

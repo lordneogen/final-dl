@@ -1,0 +1,12 @@
+{
+  "id": "raw_ff5acec0bbe7e21d4e284cbd",
+  "text": "Магазин в котором можно найти то чего нет нигде.",
+  "decision": "reject",
+  "error": "",
+  "product": "other",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Спасибо за ваш отзыв! Рады, что вы нашли у нас то, чего нет в других магазинах.",
+  "relevant": false
+}

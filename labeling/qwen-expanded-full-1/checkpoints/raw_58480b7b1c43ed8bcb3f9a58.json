@@ -1,0 +1,12 @@
+{
+  "id": "raw_58480b7b1c43ed8bcb3f9a58",
+  "text": "Limited functionality of the app on iPadOS 14.4.2. Не работает функция увеличения и уменьшения шрифта. Не работает функция Share (поделиться) новостью/статьёй . Пожалуйста тестируйте свое приложение. Работает не стабильно.",
+  "decision": "pending",
+  "error": "",
+  "product": "software",
+  "problem_type": "technical_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Спасибо за обратную связь. Мы передадим информацию о проблемах с масштабированием шрифта и функцией Share на iPadOS 14.4.2 нашей команде разработки для проверки и исправления. Приносим извинения за неудобства.",
+  "relevant": true
+}

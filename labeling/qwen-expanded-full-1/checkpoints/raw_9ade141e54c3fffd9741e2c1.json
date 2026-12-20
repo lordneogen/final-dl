@@ -1,0 +1,12 @@
+{
+  "id": "raw_9ade141e54c3fffd9741e2c1",
+  "text": "Это Jusan Bank. Это Jusan Banr",
+  "decision": "reject",
+  "error": "",
+  "product": "banking",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Здравствуйте! Если у вас есть вопрос или обращение по поводу услуг Jusan Bank, пожалуйста, опишите вашу ситуацию подробнее, и мы постараемся помочь.",
+  "relevant": false
+}

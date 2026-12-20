@@ -1,0 +1,12 @@
+{
+  "id": "raw_c8566ba86e6c095adf988fa3",
+  "text": "Невозможно зайти в приложение, что за айтишники там у вас?",
+  "decision": "pending",
+  "error": "",
+  "product": "software",
+  "problem_type": "technical_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Приносим извинения за неудобства. Пожалуйста, уточните, какая именно ошибка появляется при попытке входа, и мы постараемся помочь вам решить проблему.",
+  "relevant": true
+}

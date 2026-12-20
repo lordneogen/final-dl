@@ -1,0 +1,958 @@
+{
+  "uid": "final-dl-comparison",
+  "title": "Final DL — Model comparison",
+  "tags": [
+    "DSSC5113",
+    "LoRA",
+    "QLoRA"
+  ],
+  "schemaVersion": 39,
+  "version": 2,
+  "editable": true,
+  "refresh": "5s",
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Validation — итоговая accuracy",
+      "description": "Полная validation, только завершённые оценки.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_eval_exact_match_accuracy{experiment=~\"$experiment\",split=\"validation\"}",
+          "legendFormat": "{{experiment}} · {{method}} r{{rank}} s{{seed}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          },
+          "min": 0,
+          "max": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Validation — accuracy в процессе inference",
+      "description": "Оценка обработанного префикса, не финальный score.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_validation_prefix_accuracy{experiment=~\"$experiment\"}",
+          "legendFormat": "{{experiment}} · {{method}} r{{rank}} s{{seed}} {{run}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          },
+          "min": 0,
+          "max": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Accuracy на фиксированной validation mini-выборке по эпохам",
+      "description": "12 примеров; не сравнивать с полной validation.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_validation_sample_accuracy{experiment=~\"$experiment\"}",
+          "legendFormat": "{{experiment}} · {{method}} r{{rank}} s{{seed}} {{run}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          },
+          "min": 0,
+          "max": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Valid JSON — итог validation",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_eval_valid_json_rate{experiment=~\"$experiment\",split=\"validation\"}",
+          "legendFormat": "{{experiment}} · {{method}} r{{rank}} s{{seed}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          },
+          "min": 0,
+          "max": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Accuracy по полям",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_eval_field_accuracy{experiment=~\"$experiment\",split=\"validation\"}",
+          "legendFormat": "{{experiment}} · {{method}} r{{rank}} s{{seed}} {{field}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          },
+          "min": 0,
+          "max": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Accuracy по языкам",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_eval_language_accuracy{experiment=~\"$experiment\",split=\"validation\"}",
+          "legendFormat": "{{experiment}} · {{method}} r{{rank}} s{{seed}} {{language}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          },
+          "min": 0,
+          "max": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "Train / validation loss",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_loss{experiment=~\"$experiment\",kind=\"training\"}",
+          "legendFormat": "{{experiment}} · {{method}} r{{rank}} s{{seed}} train",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        },
+        {
+          "refId": "B",
+          "expr": "dl_eval_loss{experiment=~\"$experiment\",kind=\"training\"}",
+          "legendFormat": "{{experiment}} · {{method}} r{{rank}} s{{seed}} validation",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "Training progress",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_progress{experiment=~\"$experiment\",kind=\"training\"}",
+          "legendFormat": "{{experiment}} · {{method}} r{{rank}} s{{seed}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          },
+          "min": 0,
+          "max": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 11,
+      "type": "timeseries",
+      "title": "Inference latency / request",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_eval_latency_mean_ms{experiment=~\"$experiment\",split=\"validation\"}",
+          "legendFormat": "{{experiment}} · {{method}} r{{rank}} s{{seed}} mean",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        },
+        {
+          "refId": "B",
+          "expr": "dl_eval_latency_p95_ms{experiment=~\"$experiment\",split=\"validation\"}",
+          "legendFormat": "{{experiment}} · {{method}} r{{rank}} s{{seed}} p95",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 12,
+      "type": "timeseries",
+      "title": "Peak GPU memory, MiB",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_result_peak_train_memory_mb{experiment=~\"$experiment\"}",
+          "legendFormat": "{{experiment}} · {{method}} r{{rank}} s{{seed}} train",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        },
+        {
+          "refId": "B",
+          "expr": "dl_gpu_peak_mb{experiment=~\"$experiment\",kind=\"prediction\"}",
+          "legendFormat": "{{experiment}} · {{method}} r{{rank}} s{{seed}} inference",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 13,
+      "type": "timeseries",
+      "title": "Training duration",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 40,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_result_training_time_s{experiment=~\"$experiment\"}",
+          "legendFormat": "{{experiment}} · {{method}} r{{rank}} s{{seed}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 14,
+      "type": "timeseries",
+      "title": "Paired bootstrap — difference vs prompting (validation)",
+      "description": "Diagnostic only, not test CI.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 40,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_eval_bootstrap_mean_difference{experiment=~\"$experiment\",split=\"validation\"}",
+          "legendFormat": "{{experiment}} · {{method}} r{{rank}} s{{seed}} Δ",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        },
+        {
+          "refId": "B",
+          "expr": "dl_eval_bootstrap_ci_low{experiment=~\"$experiment\",split=\"validation\"}",
+          "legendFormat": "{{experiment}} · {{method}} r{{rank}} s{{seed}} CI lower",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        },
+        {
+          "refId": "C",
+          "expr": "dl_eval_bootstrap_ci_high{experiment=~\"$experiment\",split=\"validation\"}",
+          "legendFormat": "{{experiment}} · {{method}} r{{rank}} s{{seed}} CI upper",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 15,
+      "type": "timeseries",
+      "title": "Hallucination — only annotated evaluations",
+      "description": "No manual annotations = no data, not zero.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 48,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_eval_hallucination_rate{experiment=~\"$experiment\",split=\"validation\"}",
+          "legendFormat": "{{experiment}} · {{method}} r{{rank}} s{{seed}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          },
+          "min": 0,
+          "max": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 16,
+      "type": "timeseries",
+      "title": "Throughput, requests/s",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 48,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_throughput_rps{experiment=~\"$experiment\"}",
+          "legendFormat": "{{experiment}} · {{method}} r{{rank}} s{{seed}} {{run}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 17,
+      "type": "timeseries",
+      "title": "Possible hallucinations — rule-based signals",
+      "description": "Heuristic flag rate among parseable replies; NOT human-annotated hallucination rate.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 56,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_eval_hallucination_signal_rate{experiment=~\"$experiment\",split=\"validation\"}",
+          "legendFormat": "{{experiment}} · {{method}} r{{rank}} s{{seed}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0,
+          "max": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 19,
+      "type": "timeseries",
+      "title": "Средняя validation accuracy по завершённым seed",
+      "description": "Среднее только по уже завершённым seed; состав может меняться.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 56,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "avg by (experiment,method,rank) (dl_eval_exact_match_accuracy{experiment=~\"$experiment\",split=\"validation\"})",
+          "legendFormat": "{{experiment}} · {{method}} r{{rank}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 20,
+      "type": "timeseries",
+      "title": "Число завершённых seed",
+      "description": "Сравнивайте средние на одинаковом наборе seed.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 64,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "count by (experiment,method,rank) (dl_eval_exact_match_accuracy{experiment=~\"$experiment\",split=\"validation\"})",
+          "legendFormat": "{{experiment}} · {{method}} r{{rank}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "experiment",
+        "label": "Experiment ID",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "final-dl-prometheus"
+        },
+        "query": "label_values(dl_experiment_info, experiment)",
+        "definition": "label_values(dl_experiment_info, experiment)",
+        "refresh": 2,
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".*",
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "options": []
+      }
+    ]
+  }
+}

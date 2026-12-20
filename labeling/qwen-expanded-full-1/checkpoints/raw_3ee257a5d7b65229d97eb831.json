@@ -1,0 +1,12 @@
+{
+  "id": "raw_3ee257a5d7b65229d97eb831",
+  "text": "интернет жақсы болсада көрсетпей тұр",
+  "decision": "pending",
+  "error": "",
+  "product": "telecom",
+  "problem_type": "connection_issue",
+  "customer_request": "technical_support",
+  "language": "kk",
+  "reply": "Сіздің мәселені түсіндім. Интернет байланысы жақсы болса да, көрсетпей тұрған мәселе бойынша техникалық қолдау қызметіне хабарласыңыз. Біз мәселені анықтап, шешуге көмектесеміз.",
+  "relevant": true
+}

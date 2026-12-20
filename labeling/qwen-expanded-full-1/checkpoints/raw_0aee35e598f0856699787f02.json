@@ -1,0 +1,12 @@
+{
+  "id": "raw_0aee35e598f0856699787f02",
+  "text": "\"Kurier ma przystanek przed dostawą\" i przez to jedzenie zawsze przyjeżdża zimne. Za priorytet trzeba dopłacać, a nie da się ogarnąć, żeby jeden kurier brał tylko jedno zamówienie z lokalu. Masakra i dramat.",
+  "decision": "pending",
+  "error": "",
+  "product": "delivery",
+  "problem_type": "late_delivery",
+  "customer_request": "complaint",
+  "language": "ru",
+  "reply": "Спасибо за ваш отзыв. Мы понимаем ваше недовольство качеством доставки и температурой еды. Ваш комментарий передан в отдел логистики для рассмотрения. Приносим извинения за неудобства.",
+  "relevant": true
+}

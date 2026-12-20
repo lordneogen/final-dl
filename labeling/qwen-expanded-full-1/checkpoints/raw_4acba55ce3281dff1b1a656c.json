@@ -1,0 +1,12 @@
+{
+  "id": "raw_4acba55ce3281dff1b1a656c",
+  "text": "Сто раз скачиваю но он не открывается и телефон от него виснит",
+  "decision": "pending",
+  "error": "",
+  "product": "software",
+  "problem_type": "technical_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Сожалеем, что приложение не открывается и вызывает зависание телефона. Пожалуйста, уточните название приложения и модель устройства — мы постараемся помочь с решением.",
+  "relevant": true
+}

@@ -1,0 +1,12 @@
+{
+  "id": "raw_fc8d402535505f13bc943d5c",
+  "text": "Не работает. Не получается войти в приложение",
+  "decision": "pending",
+  "error": "",
+  "product": "software",
+  "problem_type": "account_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Сожалеем, что у вас возникли трудности со входом в приложение. Пожалуйста, уточните, какая именно ошибка появляется при попытке входа, чтобы мы могли помочь вам решить проблему.",
+  "relevant": true
+}

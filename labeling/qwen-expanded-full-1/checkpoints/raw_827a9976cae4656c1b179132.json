@@ -1,0 +1,12 @@
+{
+  "id": "raw_827a9976cae4656c1b179132",
+  "text": "Truly a shame. Authorization is not working, cant see my accounts…",
+  "decision": "pending",
+  "error": "",
+  "product": "banking",
+  "problem_type": "account_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Сожалеем, что у вас возникли проблемы с авторизацией. Пожалуйста, попробуйте сбросить пароль или обратитесь в нашу службу поддержки для восстановления доступа к аккаунту.",
+  "relevant": true
+}

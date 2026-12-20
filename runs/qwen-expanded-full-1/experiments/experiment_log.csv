@@ -1,0 +1,59 @@
+run_id,timestamp,method,rank,seed,epochs,train_loss,val_loss,val_exact_match,test_exact_match,valid_json_rate,trainable_parameters,total_parameters,trainable_percent,peak_train_memory_mb,peak_inference_memory_mb,training_time_s,mean_latency_ms,p95_latency_ms,status,error,config_hash,notes
+prompting-val,2026-12-20T02:20:46+00:00,prompting,,42,,,,,,,,,,,4441.0,,,,Completed,,,predictions=/workspace/runs/qwen-expanded-full-1/predictions/prompting/validation.jsonl
+prompting-val,2026-12-20T02:20:46+00:00,prompting,,42,,,,,0.0,0.0,,,,,,,932.014,967.688,Completed,,,predictions=predictions/prompting/validation.jsonl
+lora-r8-s42,2026-12-20T02:31:19+00:00,lora,8,42,3,0.7524774961265517,0.5857107639312744,,,,9232384,1552946688,0.5945,16106.1,,629.6,,,Completed,,,
+lora-r8-s42-val-predict,2026-12-20T02:32:49+00:00,lora,8,42,,,,,,,,,,,5428.3,,,,Completed,,,inference predictions=/workspace/runs/qwen-expanded-full-1/predictions/lora/r8-seed42-validation.jsonl
+lora-r8-s42-val,2026-12-20T02:32:50+00:00,lora,,42,,,,,0.710598,0.964674,,,,,,,5284.568,6251.601,Completed,,,predictions=predictions/lora/r8-seed42-validation.jsonl
+lora-r32-s42,2026-12-20T02:43:18+00:00,lora,32,42,3,0.6366534871451649,0.5642305612564087,,,,36929536,1580643840,2.3364,16475.9,,625.1,,,Completed,,,
+lora-r32-s42-val-predict,2026-12-20T02:44:46+00:00,lora,32,42,,,,,,,,,,,5533.9,,,,Completed,,,inference predictions=/workspace/runs/qwen-expanded-full-1/predictions/lora/r32-seed42-validation.jsonl
+lora-r32-s42-val,2026-12-20T02:44:46+00:00,lora,,42,,,,,0.748641,0.975543,,,,,,,5082.346,5784.432,Completed,,,predictions=predictions/lora/r32-seed42-validation.jsonl
+rank-selection,2026-12-20T02:44:47+00:00,lora,32,,,,,,,,,,,,,,,,Completed,,,"validation exact match {'lora-8': 0.710598, 'lora-32': 0.748641}; selected rank 32 (ties break to the smaller rank)"
+qlora-r32-s42,2026-12-20T02:58:47+00:00,qlora,32,42,3,0.6421841403216492,0.5742917656898499,,,,36929536,925545984,3.99,16043.7,,836.2,,,Completed,,,
+lora-r32-s123,2026-12-20T03:09:37+00:00,lora,32,123,3,0.6372985359695222,0.5640995502471924,,,,36929536,1580643840,2.3364,16475.9,,626.1,,,Completed,,,
+qlora-r32-s123,2026-12-20T03:24:00+00:00,qlora,32,123,3,0.6424052016234693,0.5744598507881165,,,,36929536,925545984,3.99,16043.7,,838.7,,,Completed,,,
+lora-r32-s2026,2026-12-20T03:34:50+00:00,lora,32,2026,3,0.6365972012281418,0.5648311376571655,,,,36929536,1580643840,2.3364,16475.9,,625.2,,,Completed,,,
+qlora-r32-s2026,2026-12-20T03:49:14+00:00,qlora,32,2026,3,0.642466597718957,0.575043797492981,,,,36929536,925545984,3.99,16043.7,,839.3,,,Completed,,,
+lora-r32-s123-val-predict,2026-12-20T03:50:45+00:00,lora,32,123,,,,,,,,,,,5533.9,,,,Completed,,,inference predictions=/workspace/runs/qwen-expanded-full-1/predictions/lora/r32-seed123-validation.jsonl
+lora-r32-s123-val,2026-12-20T03:50:46+00:00,lora,,123,,,,,0.740489,0.970109,,,,,,,5353.094,6375.653,Completed,,,predictions=predictions/lora/r32-seed123-validation.jsonl
+lora-r32-s2026-val-predict,2026-12-20T03:51:57+00:00,lora,32,2026,,,,,,,,,,,5533.9,,,,Completed,,,inference predictions=/workspace/runs/qwen-expanded-full-1/predictions/lora/r32-seed2026-validation.jsonl
+lora-r32-s2026-val,2026-12-20T03:51:58+00:00,lora,,2026,,,,,0.745924,0.964674,,,,,,,5424.668,6385.606,Completed,,,predictions=predictions/lora/r32-seed2026-validation.jsonl
+qlora-r32-s42-val-predict,2026-12-20T03:53:46+00:00,qlora,32,42,,,,,,,,,,,3679.8,,,,Completed,,,inference predictions=/workspace/runs/qwen-expanded-full-1/predictions/qlora/r32-seed42-validation.jsonl
+qlora-r32-s42-val,2026-12-20T03:53:47+00:00,qlora,,42,,,,,0.745245,0.970109,,,,,,,8164.462,9880.265,Completed,,,predictions=predictions/qlora/r32-seed42-validation.jsonl
+qlora-r32-s123-val-predict,2026-12-20T03:55:36+00:00,qlora,32,123,,,,,,,,,,,3679.8,,,,Completed,,,inference predictions=/workspace/runs/qwen-expanded-full-1/predictions/qlora/r32-seed123-validation.jsonl
+qlora-r32-s123-val,2026-12-20T03:55:37+00:00,qlora,,123,,,,,0.743207,0.983696,,,,,,,8310.755,9894.338,Completed,,,predictions=predictions/qlora/r32-seed123-validation.jsonl
+qlora-r32-s2026-val-predict,2026-12-20T03:57:23+00:00,qlora,32,2026,,,,,,,,,,,3679.8,,,,Completed,,,inference predictions=/workspace/runs/qwen-expanded-full-1/predictions/qlora/r32-seed2026-validation.jsonl
+qlora-r32-s2026-val,2026-12-20T03:57:24+00:00,qlora,,2026,,,,,0.72962,0.972826,,,,,,,8082.836,9868.901,Completed,,,predictions=predictions/qlora/r32-seed2026-validation.jsonl
+prompting-val,2026-12-20T08:59:12+00:00,prompting,,42,,,,,,,,,,,6081.5,,,,Completed,,,predictions=/workspace/runs/qwen-expanded-full-1/predictions/prompting/validation.jsonl
+prompting-val,2026-12-20T08:59:13+00:00,prompting,,42,,,,,0.555027,0.850543,,,,,,,5419.424,7918.593,Completed,,,predictions=predictions/prompting/validation.jsonl
+rank-selection,2026-12-20T08:59:13+00:00,lora,32,,,,,,,,,,,,,,,,Completed,,,"validation exact match {'lora-8': 0.710598, 'lora-32': 0.748641}; selected rank 32 (ties break to the smaller rank)"
+lora-r32-s42-val,2026-12-20T08:59:13+00:00,lora,,42,,,,,0.748641,0.975543,,,,,,,5082.346,5784.432,Completed,,,predictions=predictions/lora/r32-seed42-validation.jsonl
+lora-r32-s123-val,2026-12-20T08:59:13+00:00,lora,,123,,,,,0.740489,0.970109,,,,,,,5353.094,6375.653,Completed,,,predictions=predictions/lora/r32-seed123-validation.jsonl
+lora-r32-s2026-val,2026-12-20T08:59:13+00:00,lora,,2026,,,,,0.745924,0.964674,,,,,,,5424.668,6385.606,Completed,,,predictions=predictions/lora/r32-seed2026-validation.jsonl
+qlora-r32-s42-val,2026-12-20T08:59:14+00:00,qlora,,42,,,,,0.745245,0.970109,,,,,,,8164.462,9880.265,Completed,,,predictions=predictions/qlora/r32-seed42-validation.jsonl
+qlora-r32-s123-val,2026-12-20T08:59:14+00:00,qlora,,123,,,,,0.743207,0.983696,,,,,,,8310.755,9894.338,Completed,,,predictions=predictions/qlora/r32-seed123-validation.jsonl
+qlora-r32-s2026-val,2026-12-20T08:59:14+00:00,qlora,,2026,,,,,0.72962,0.972826,,,,,,,8082.836,9868.901,Completed,,,predictions=predictions/qlora/r32-seed2026-validation.jsonl
+prompting-test,2026-12-20T09:00:21+00:00,prompting,,42,,,,,,,,,,,6257.8,,,,Completed,,,predictions=/workspace/runs/qwen-expanded-full-1/predictions/prompting/test.jsonl
+prompting-test-s42,2026-12-20T09:00:21+00:00,prompting,,42,,,,,0.5,0.823529,,,,,,,5195.042,8169.423,Completed,,,predictions=predictions/prompting/test.jsonl
+lora-s42-test-predict,2026-12-20T09:01:34+00:00,lora,32,42,,,,,,,,,,,5533.9,,,,Completed,,,inference predictions=/workspace/runs/qwen-expanded-full-1/predictions/lora/seed42-test.jsonl
+lora-r32-s42-test,2026-12-20T09:01:35+00:00,lora,,42,,,,,0.739305,0.973262,,,,,,,5425.954,6576.259,Completed,,,predictions=predictions/lora/seed42-test.jsonl
+prompting-val,2026-12-20T09:11:29+00:00,prompting,,42,,,,,,,,,,,6081.5,,,,Completed,,,predictions=/workspace/runs/qwen-expanded-full-1/predictions/prompting/validation.jsonl
+prompting-val,2026-12-20T09:11:59+00:00,prompting,,42,,,,,0.555027,0.850543,,,,,,,5305.837,7764.376,Completed,,,predictions=predictions/prompting/validation.jsonl
+rank-selection,2026-12-20T09:11:59+00:00,lora,32,,,,,,,,,,,,,,,,Completed,,,"validation exact match {'lora-8': 0.710598, 'lora-32': 0.748641}; selected rank 32 (ties break to the smaller rank)"
+lora-r32-s42-val,2026-12-20T09:12:00+00:00,lora,,42,,,,,0.748641,0.975543,,,,,,,5082.346,5784.432,Completed,,,predictions=predictions/lora/r32-seed42-validation.jsonl
+lora-r32-s2026-val,2026-12-20T09:12:00+00:00,lora,,2026,,,,,0.745924,0.964674,,,,,,,5424.668,6385.606,Completed,,,predictions=predictions/lora/r32-seed2026-validation.jsonl
+lora-r32-s123-val,2026-12-20T09:12:00+00:00,lora,,123,,,,,0.740489,0.970109,,,,,,,5353.094,6375.653,Completed,,,predictions=predictions/lora/r32-seed123-validation.jsonl
+qlora-r32-s123-val,2026-12-20T09:12:00+00:00,qlora,,123,,,,,0.743207,0.983696,,,,,,,8310.755,9894.338,Completed,,,predictions=predictions/qlora/r32-seed123-validation.jsonl
+qlora-r32-s42-val,2026-12-20T09:12:00+00:00,qlora,,42,,,,,0.745245,0.970109,,,,,,,8164.462,9880.265,Completed,,,predictions=predictions/qlora/r32-seed42-validation.jsonl
+qlora-r32-s2026-val,2026-12-20T09:12:00+00:00,qlora,,2026,,,,,0.72962,0.972826,,,,,,,8082.836,9868.901,Completed,,,predictions=predictions/qlora/r32-seed2026-validation.jsonl
+lora-s123-test-predict,2026-12-20T09:12:54+00:00,lora,32,123,,,,,,,,,,,5533.9,,,,Completed,,,inference predictions=/workspace/runs/qwen-expanded-full-1/predictions/lora/seed123-test.jsonl
+lora-r32-s123-test,2026-12-20T09:12:55+00:00,lora,,123,,,,,0.736631,0.967914,,,,,,,5239.603,6339.216,Completed,,,predictions=predictions/lora/seed123-test.jsonl
+lora-s2026-test-predict,2026-12-20T09:14:04+00:00,lora,32,2026,,,,,,,,,,,5533.9,,,,Completed,,,inference predictions=/workspace/runs/qwen-expanded-full-1/predictions/lora/seed2026-test.jsonl
+lora-r32-s2026-test,2026-12-20T09:14:05+00:00,lora,,2026,,,,,0.738636,0.970588,,,,,,,5203.551,6381.553,Completed,,,predictions=predictions/lora/seed2026-test.jsonl
+qlora-s42-test-predict,2026-12-20T09:15:56+00:00,qlora,32,42,,,,,,,,,,,3679.8,,,,Completed,,,inference predictions=/workspace/runs/qwen-expanded-full-1/predictions/qlora/seed42-test.jsonl
+qlora-r32-s42-test,2026-12-20T09:15:57+00:00,qlora,,42,,,,,0.737299,0.97861,,,,,,,8331.779,10108.898,Completed,,,predictions=predictions/qlora/seed42-test.jsonl
+qlora-s123-test-predict,2026-12-20T09:17:44+00:00,qlora,32,123,,,,,,,,,,,3679.8,,,,Completed,,,inference predictions=/workspace/runs/qwen-expanded-full-1/predictions/qlora/seed123-test.jsonl
+qlora-r32-s123-test,2026-12-20T09:17:45+00:00,qlora,,123,,,,,0.735963,0.983957,,,,,,,8215.979,10079.541,Completed,,,predictions=predictions/qlora/seed123-test.jsonl
+qlora-s2026-test-predict,2026-12-20T09:19:32+00:00,qlora,32,2026,,,,,,,,,,,3679.8,,,,Completed,,,inference predictions=/workspace/runs/qwen-expanded-full-1/predictions/qlora/seed2026-test.jsonl
+qlora-r32-s2026-test,2026-12-20T09:19:33+00:00,qlora,,2026,,,,,0.731952,0.981283,,,,,,,8194.553,9863.052,Completed,,,predictions=predictions/qlora/seed2026-test.jsonl
+review-lora-r32-s42,2026-12-20T11:22:13+00:00,lora,32,42,,,,,,,,,,,5035.6,,,,Completed,,,inference predictions=/workspace/runs/qwen-expanded-full-1/predictions/review/lora-r32-seed42.jsonl
+review-lora-r32-s42,2026-12-20T11:24:00+00:00,lora,32,42,,,,,,,,,,,5035.6,,,,Completed,,,inference predictions=/workspace/runs/qwen-expanded-full-1/predictions/review/lora-r32-seed42.jsonl

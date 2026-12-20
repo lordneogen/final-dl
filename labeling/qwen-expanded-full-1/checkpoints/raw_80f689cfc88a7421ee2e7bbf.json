@@ -1,0 +1,12 @@
+{
+  "id": "raw_80f689cfc88a7421ee2e7bbf",
+  "text": "Было бы хорошо, если б добавили возможность смотреть не просто адрес заведения, а видеть где оно на карте, как это сделали в Bolt Food.",
+  "decision": "reject",
+  "error": "",
+  "product": "delivery",
+  "problem_type": "other",
+  "customer_request": "information",
+  "language": "ru",
+  "reply": "Спасибо за предложение! Мы передадим вашу идею о добавлении отображения заведения на карте в команду разработки.",
+  "relevant": false
+}

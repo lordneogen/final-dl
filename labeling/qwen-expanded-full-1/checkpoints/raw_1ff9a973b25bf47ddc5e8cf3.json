@@ -1,0 +1,12 @@
+{
+  "id": "raw_1ff9a973b25bf47ddc5e8cf3",
+  "text": "Доброжелательный водитель, аккуратно ехал, помог загрузить и выгрузить вещи",
+  "decision": "reject",
+  "error": "",
+  "product": "transport",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Спасибо за ваш отзыв! Мы рады, что поездка прошла комфортно.",
+  "relevant": false
+}

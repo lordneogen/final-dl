@@ -1,0 +1,12 @@
+{
+  "id": "raw_bd7cdf786b6c93cecaadacb9",
+  "text": "Отличный водитель, довёз вовремя, без проблем.",
+  "decision": "reject",
+  "error": "",
+  "product": "transport",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Спасибо за ваш отзыв! Рады, что поездка прошла хорошо.",
+  "relevant": false
+}

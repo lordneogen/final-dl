@@ -1,0 +1,12 @@
+{
+  "id": "raw_bbc2c09da2a522af255e745a",
+  "text": "Инцидент 050. Не работает приложение",
+  "decision": "pending",
+  "error": "",
+  "product": "software",
+  "problem_type": "technical_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Спасибо за обращение. Мы зафиксировали инцидент 050. Пожалуйста, уточните, какое именно приложение не работает и что происходит при попытке его открыть — это поможет нам быстрее разобраться в проблеме.",
+  "relevant": true
+}

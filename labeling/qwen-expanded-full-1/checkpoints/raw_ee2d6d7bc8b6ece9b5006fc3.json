@@ -1,0 +1,12 @@
+{
+  "id": "raw_ee2d6d7bc8b6ece9b5006fc3",
+  "text": "отличный водитель, терпеливый, спокойный, вежливый!",
+  "decision": "reject",
+  "error": "",
+  "product": "transport",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Спасибо за ваш отзыв! Мы рады, что поездка прошла комфортно.",
+  "relevant": false
+}

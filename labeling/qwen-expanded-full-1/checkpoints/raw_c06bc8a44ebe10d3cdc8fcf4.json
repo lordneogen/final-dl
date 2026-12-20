@@ -1,0 +1,12 @@
+{
+  "id": "raw_c06bc8a44ebe10d3cdc8fcf4",
+  "text": "Когда работает я не могу платить кредит",
+  "decision": "pending",
+  "error": "",
+  "product": "banking",
+  "problem_type": "payment_issue",
+  "customer_request": "information",
+  "language": "ru",
+  "reply": "Здравствуйте! Понимаем вашу ситуацию. Пожалуйста, свяжитесь с нами, чтобы мы могли предложить вам варианты решения по оплате кредита.",
+  "relevant": true
+}

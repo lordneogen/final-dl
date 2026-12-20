@@ -1,0 +1,12 @@
+{
+  "id": "raw_ea5a000e2c3ee2bebba55bf6",
+  "text": "Вечно что-то не работает Индефикацию невозможно пройти",
+  "decision": "pending",
+  "error": "",
+  "product": "banking",
+  "problem_type": "technical_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Сожалеем, что у вас возникли трудности с прохождением идентификации. Пожалуйста, уточните, на каком этапе возникает ошибка и какой сервис вы используете — мы постараемся помочь.",
+  "relevant": true
+}

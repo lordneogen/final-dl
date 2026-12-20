@@ -1,0 +1,12 @@
+{
+  "id": "raw_7739fcb4002854b5f37f3d7f",
+  "text": "В России не работает что ли?",
+  "decision": "pending",
+  "error": "",
+  "product": "other",
+  "problem_type": "technical_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Уточните, пожалуйста, о каком именно сервисе или продукте идёт речь, чтобы мы могли помочь вам разобраться с проблемой.",
+  "relevant": true
+}

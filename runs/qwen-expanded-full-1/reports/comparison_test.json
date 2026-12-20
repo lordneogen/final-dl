@@ -1,0 +1,316 @@
+{
+  "split": "test",
+  "arms": [
+    {
+      "arm": "prompting",
+      "label": "Few-shot prompting (5 examples)",
+      "seeds": [
+        42
+      ],
+      "runs": 1,
+      "counts": [
+        374
+      ],
+      "summary": {
+        "exact_match": {
+          "runs": 1,
+          "mean": 0.5,
+          "min": 0.5,
+          "max": 0.5,
+          "std": 0.0
+        },
+        "latency_mean_ms": {
+          "runs": 1,
+          "mean": 5195.042,
+          "min": 5195.042,
+          "max": 5195.042,
+          "std": 0.0
+        },
+        "latency_p95_ms": {
+          "runs": 1,
+          "mean": 8169.423,
+          "min": 8169.423,
+          "max": 8169.423,
+          "std": 0.0
+        },
+        "schema_valid_rate": {
+          "runs": 1,
+          "mean": 0.823529,
+          "min": 0.823529,
+          "max": 0.823529,
+          "std": 0.0
+        },
+        "valid_json_rate": {
+          "runs": 1,
+          "mean": 0.823529,
+          "min": 0.823529,
+          "max": 0.823529,
+          "std": 0.0
+        }
+      },
+      "by_language": {
+        "kk": {
+          "count": 105,
+          "exact_match_mean": 0.25,
+          "exact_match_min": 0.25,
+          "exact_match_max": 0.25,
+          "valid_json_rate_mean": 0.790476,
+          "seeds": 1
+        },
+        "mixed": {
+          "count": 9,
+          "exact_match_mean": 0.166667,
+          "exact_match_min": 0.166667,
+          "exact_match_max": 0.166667,
+          "valid_json_rate_mean": 1.0,
+          "seeds": 1
+        },
+        "ru": {
+          "count": 260,
+          "exact_match_mean": 0.6125,
+          "exact_match_min": 0.6125,
+          "exact_match_max": 0.6125,
+          "valid_json_rate_mean": 0.830769,
+          "seeds": 1
+        }
+      },
+      "field_accuracy": {
+        "customer_request": 0.243316,
+        "language": 0.794118,
+        "problem_type": 0.473262,
+        "product": 0.489305
+      },
+      "bootstrap_vs_baseline": null,
+      "hallucination": {
+        "seeds": 1,
+        "rate_mean": 0.0625,
+        "annotated": 48
+      },
+      "training": {
+        "training_runs": 0
+      },
+      "run_ids": [
+        "prompting-test-s42"
+      ]
+    },
+    {
+      "arm": "lora-32",
+      "label": "LoRA r=32",
+      "seeds": [
+        42,
+        123,
+        2026
+      ],
+      "runs": 3,
+      "counts": [
+        374,
+        374,
+        374
+      ],
+      "summary": {
+        "exact_match": {
+          "runs": 3,
+          "mean": 0.738191,
+          "min": 0.736631,
+          "max": 0.739305,
+          "std": 0.001136
+        },
+        "latency_mean_ms": {
+          "runs": 3,
+          "mean": 5289.702667,
+          "min": 5203.551,
+          "max": 5425.954,
+          "std": 97.461979
+        },
+        "latency_p95_ms": {
+          "runs": 3,
+          "mean": 6432.342667,
+          "min": 6339.216,
+          "max": 6576.259,
+          "std": 103.22157
+        },
+        "schema_valid_rate": {
+          "runs": 3,
+          "mean": 0.970588,
+          "min": 0.967914,
+          "max": 0.973262,
+          "std": 0.002183
+        },
+        "valid_json_rate": {
+          "runs": 3,
+          "mean": 0.970588,
+          "min": 0.967914,
+          "max": 0.973262,
+          "std": 0.002183
+        }
+      },
+      "by_language": {
+        "kk": {
+          "count": 105,
+          "exact_match_mean": 0.623016,
+          "exact_match_min": 0.619048,
+          "exact_match_max": 0.62619,
+          "valid_json_rate_mean": 0.92381,
+          "seeds": 3
+        },
+        "mixed": {
+          "count": 9,
+          "exact_match_mean": 0.518519,
+          "exact_match_min": 0.5,
+          "exact_match_max": 0.527778,
+          "valid_json_rate_mean": 1.0,
+          "seeds": 3
+        },
+        "ru": {
+          "count": 260,
+          "exact_match_mean": 0.792308,
+          "exact_match_min": 0.791346,
+          "exact_match_max": 0.793269,
+          "valid_json_rate_mean": 0.988462,
+          "seeds": 3
+        }
+      },
+      "field_accuracy": {
+        "customer_request": 0.641711,
+        "language": 0.955437,
+        "problem_type": 0.643494,
+        "product": 0.712121
+      },
+      "bootstrap_vs_baseline": {
+        "seeds": 3,
+        "mean_difference": 0.238191,
+        "ci_low": 0.209225,
+        "ci_high": 0.266711,
+        "includes_zero_any_seed": false
+      },
+      "hallucination": {
+        "seeds": 3,
+        "rate_mean": 0.082058,
+        "annotated": 146
+      },
+      "training": {
+        "training_runs": 3,
+        "training_time_s_mean": 625.466667,
+        "peak_train_memory_mb_max": 16475.9,
+        "peak_inference_memory_mb_max": 5533.9,
+        "trainable_percent": 2.3364,
+        "val_loss_mean": 0.564387
+      },
+      "run_ids": [
+        "lora-r32-s42-test",
+        "lora-r32-s123-test",
+        "lora-r32-s2026-test"
+      ]
+    },
+    {
+      "arm": "qlora",
+      "label": "QLoRA 4-bit NF4",
+      "seeds": [
+        42,
+        123,
+        2026
+      ],
+      "runs": 3,
+      "counts": [
+        374,
+        374,
+        374
+      ],
+      "summary": {
+        "exact_match": {
+          "runs": 3,
+          "mean": 0.735071,
+          "min": 0.731952,
+          "max": 0.737299,
+          "std": 0.002272
+        },
+        "latency_mean_ms": {
+          "runs": 3,
+          "mean": 8247.437,
+          "min": 8194.553,
+          "max": 8331.779,
+          "std": 60.276851
+        },
+        "latency_p95_ms": {
+          "runs": 3,
+          "mean": 10017.163667,
+          "min": 9863.052,
+          "max": 10108.898,
+          "std": 109.630478
+        },
+        "schema_valid_rate": {
+          "runs": 3,
+          "mean": 0.981283,
+          "min": 0.97861,
+          "max": 0.983957,
+          "std": 0.002183
+        },
+        "valid_json_rate": {
+          "runs": 3,
+          "mean": 0.981283,
+          "min": 0.97861,
+          "max": 0.983957,
+          "std": 0.002183
+        }
+      },
+      "by_language": {
+        "kk": {
+          "count": 105,
+          "exact_match_mean": 0.610318,
+          "exact_match_min": 0.602381,
+          "exact_match_max": 0.619048,
+          "valid_json_rate_mean": 0.936508,
+          "seeds": 3
+        },
+        "mixed": {
+          "count": 9,
+          "exact_match_mean": 0.546297,
+          "exact_match_min": 0.527778,
+          "exact_match_max": 0.555556,
+          "valid_json_rate_mean": 1.0,
+          "seeds": 3
+        },
+        "ru": {
+          "count": 260,
+          "exact_match_mean": 0.791987,
+          "exact_match_min": 0.790385,
+          "exact_match_max": 0.793269,
+          "valid_json_rate_mean": 0.998718,
+          "seeds": 3
+        }
+      },
+      "field_accuracy": {
+        "customer_request": 0.639037,
+        "language": 0.95811,
+        "problem_type": 0.635473,
+        "product": 0.707665
+      },
+      "bootstrap_vs_baseline": {
+        "seeds": 3,
+        "mean_difference": 0.235071,
+        "ci_low": 0.204545,
+        "ci_high": 0.264706,
+        "includes_zero_any_seed": false
+      },
+      "hallucination": {
+        "seeds": 3,
+        "rate_mean": 0.095238,
+        "annotated": 147
+      },
+      "training": {
+        "training_runs": 3,
+        "training_time_s_mean": 838.066667,
+        "peak_train_memory_mb_max": 16043.7,
+        "peak_inference_memory_mb_max": 3679.8,
+        "trainable_percent": 3.99,
+        "val_loss_mean": 0.574598
+      },
+      "run_ids": [
+        "qlora-r32-s42-test",
+        "qlora-r32-s123-test",
+        "qlora-r32-s2026-test"
+      ]
+    }
+  ],
+  "mean_of_means_note": "mean over seeds; interval columns are min-max over seeds"
+}

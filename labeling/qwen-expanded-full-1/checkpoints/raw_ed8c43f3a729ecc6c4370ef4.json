@@ -1,0 +1,12 @@
+{
+  "id": "raw_ed8c43f3a729ecc6c4370ef4",
+  "text": "такси бағасы қымбат төмен түспейді",
+  "decision": "pending",
+  "error": "",
+  "product": "transport",
+  "problem_type": "high_price",
+  "customer_request": "complaint",
+  "language": "kk",
+  "reply": "Сіздің шағымыңызды қабылдадық. Такси бағасына қатысты пікіріңізді тиісті бөлімге жеткіземіз. Бағаның өзгеруіне қатысты ақпаратты кейінірек хабарлаймыз.",
+  "relevant": true
+}

@@ -1,0 +1,15 @@
+gold / predicted,electronics,clothing,food,home,beauty,furniture,automotive,banking,telecom,transport,software,marketplace,delivery,other,<invalid_json>,<missing>,<out_of_set>
+electronics,13,0,0,3,0,0,1,0,0,0,1,0,0,0,0,0,0
+clothing,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+food,1,0,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+home,14,0,0,14,0,1,0,0,0,0,0,0,0,2,0,0,1
+beauty,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0
+furniture,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+automotive,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+banking,4,0,0,1,0,0,1,34,9,1,15,0,0,1,1,0,1
+telecom,0,0,0,0,0,0,1,0,3,1,2,0,0,0,0,0,0
+transport,0,0,0,0,0,0,3,0,0,10,3,0,0,0,1,0,2
+software,2,0,0,0,0,0,1,4,1,1,74,0,0,4,1,0,2
+marketplace,8,0,5,0,0,1,0,1,2,2,20,10,1,12,0,0,2
+delivery,2,0,6,0,0,0,0,1,1,10,6,1,4,3,0,0,2
+other,4,0,0,0,0,0,0,2,1,0,6,0,0,10,0,0,1

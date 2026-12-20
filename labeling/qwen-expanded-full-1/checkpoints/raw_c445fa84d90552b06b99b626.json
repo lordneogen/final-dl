@@ -1,0 +1,12 @@
+{
+  "id": "raw_c445fa84d90552b06b99b626",
+  "text": "1 ta safar uchun 2 marta pul yechdi kartamdan.",
+  "decision": "pending",
+  "error": "",
+  "product": "transport",
+  "problem_type": "payment_issue",
+  "customer_request": "refund",
+  "language": "ru",
+  "reply": "Здравствуйте! Сожалеем о двойном списании за одну поездку. Пожалуйста, предоставьте номер поездки и последние 4 цифры карты — мы проверим транзакцию и при подтверждении двойного списания инициируем возврат.",
+  "relevant": true
+}

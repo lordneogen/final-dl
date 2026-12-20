@@ -1,0 +1,12 @@
+{
+  "id": "raw_6b5b3d8040af4f78fd6d3fda",
+  "text": "пайызы төмен кредит берсе күшті ұнайды",
+  "decision": "reject",
+  "error": "",
+  "product": "banking",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "kk",
+  "reply": "Рахмет, пікіріңізді білдіргеніңізге. Төмен пайыздық мөлшерлемелі несиелер туралы ақпарат алу үшін банкке хабарласыңыз.",
+  "relevant": false
+}

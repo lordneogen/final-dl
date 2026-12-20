@@ -1,0 +1,12 @@
+{
+  "id": "raw_6c394f3c34b72f1036fa1d95",
+  "text": "Login is not working. When I enter wrong pin code - it gives “wrong pin” error, when I enter correct pin - nothing happens. Login by face id isn’t working as well(",
+  "decision": "pending",
+  "error": "",
+  "product": "banking",
+  "problem_type": "technical_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Сожалеем, что у вас возникли проблемы со входом. Рекомендуем попробовать следующие шаги: 1) Убедитесь, что приложение обновлено до последней версии. 2) Попробуйте удалить и заново установить приложение. 3) Проверьте, включены ли разрешения для Face ID в настройках телефона. Если проблема сохраняется, обратитесь в службу поддержки для дополнительной диагностики.",
+  "relevant": true
+}

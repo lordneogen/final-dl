@@ -1,0 +1,12 @@
+{
+  "id": "raw_c46894bef302b24c9bc3b726",
+  "text": "Have an access problem. Приложение не работает, невозможно авторизоваться, техподдержка не может решить проблему",
+  "decision": "pending",
+  "error": "",
+  "product": "software",
+  "problem_type": "technical_issue",
+  "customer_request": "technical_support",
+  "language": "mixed",
+  "reply": "Здравствуйте! Сожалеем, что вы столкнулись с проблемой авторизации в приложении. Пожалуйста, уточните номер вашего аккаунта или устройства, чтобы мы могли помочь вам разобраться с ситуацией.",
+  "relevant": true
+}

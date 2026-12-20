@@ -1,0 +1,12 @@
+{
+  "id": "raw_d46147ed5b77510009457c06",
+  "text": "Late deliveries. For some reason, their delivery system is very slow.",
+  "decision": "pending",
+  "error": "",
+  "product": "delivery",
+  "problem_type": "late_delivery",
+  "customer_request": "complaint",
+  "language": "ru",
+  "reply": "Благодарим за обратную связь. Мы понимаем ваше недовольство сроками доставки и передадим информацию в соответствующий отдел для улучшения работы службы доставки.",
+  "relevant": true
+}

@@ -1,0 +1,16 @@
+{
+  "method": "lora",
+  "rank": 8,
+  "seed": 42,
+  "epochs": 3,
+  "train_loss": 0.7524774961265517,
+  "val_loss": 0.5857107639312744,
+  "training_time_s": 629.6,
+  "peak_train_memory_mb": 16106.1,
+  "peak_reserved_memory_mb": 16254.0,
+  "model_dir": "/workspace/runs/qwen-expanded-full-1/models/lora/rank8-seed42",
+  "notes": "",
+  "trainable_parameters": 9232384,
+  "total_parameters": 1552946688,
+  "trainable_percent": 0.5945
+}

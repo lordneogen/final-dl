@@ -1,0 +1,12 @@
+{
+  "id": "raw_929d1af5e685248db57cef30",
+  "text": "Раз в месяц вылетает из аккаунта каспи пэй что за фигня?",
+  "decision": "pending",
+  "error": "",
+  "product": "banking",
+  "problem_type": "account_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Понимаем ваше недовольство. Рекомендуем обновить приложение Caspi Pay до последней версии и проверить настройки авторизации. Если проблема сохраняется, обратитесь в поддержку Caspi для диагностики.",
+  "relevant": true
+}

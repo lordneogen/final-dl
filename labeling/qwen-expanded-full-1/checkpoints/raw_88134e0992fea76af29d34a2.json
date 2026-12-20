@@ -1,0 +1,12 @@
+{
+  "id": "raw_88134e0992fea76af29d34a2",
+  "text": "ужасная предложение я заказал он куда то доставил и ещё долго возил больше заказать не буду",
+  "decision": "pending",
+  "error": "",
+  "product": "other",
+  "problem_type": "late_delivery",
+  "customer_request": "complaint",
+  "language": "ru",
+  "reply": "Сожалеем, что доставка прошла неудачно. Мы передадим вашу жалобу для разбора ситуации. Спасибо за обратную связь.",
+  "relevant": true
+}

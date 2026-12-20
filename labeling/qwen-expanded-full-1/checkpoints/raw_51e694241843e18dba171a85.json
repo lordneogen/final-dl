@@ -1,0 +1,12 @@
+{
+  "id": "raw_51e694241843e18dba171a85",
+  "text": "App doesn’t work properly. I can’t log in",
+  "decision": "pending",
+  "error": "",
+  "product": "software",
+  "problem_type": "account_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Сожалеем, что у вас возникли проблемы со входом в приложение. Пожалуйста, попробуйте сбросить пароль или очистить кэш приложения. Если проблема сохраняется, свяжитесь с нашей службой поддержки для дальнейшей помощи.",
+  "relevant": true
+}

@@ -1,0 +1,12 @@
+{
+  "id": "raw_e8c111600b4f5c3cbe2948ec",
+  "text": "Классная пиццерия. Готовят божественно вкусную пиццу.",
+  "decision": "reject",
+  "error": "",
+  "product": "food",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Спасибо за ваш отзыв! Рады, что вам понравилась наша пицца.",
+  "relevant": false
+}

@@ -1,0 +1,12 @@
+{
+  "id": "raw_ae2c1f7022ad16b7e00866e6",
+  "text": "не дали скидку на первый заказ",
+  "decision": "pending",
+  "error": "",
+  "product": "marketplace",
+  "problem_type": "other",
+  "customer_request": "complaint",
+  "language": "ru",
+  "reply": "Здравствуйте! Сожалеем, что вы не получили скидку на первый заказ. Пожалуйста, уточните номер заказа и название сервиса, чтобы мы могли разобраться в ситуации.",
+  "relevant": true
+}

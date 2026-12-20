@@ -1,0 +1,12 @@
+{
+  "id": "raw_c1553c0ca7e6e86d3f439c67",
+  "text": "Hullas bomedi, buyurtma doim kechikadi, kechikdi desez qollab quvatlash xizmati bot yozadi faqat uzr, otmen qvoring xolasez deb. bir tiyinga qmmat",
+  "decision": "pending",
+  "error": "",
+  "product": "delivery",
+  "problem_type": "late_delivery",
+  "customer_request": "complaint",
+  "language": "ru",
+  "reply": "Kechikish va qo'llab-quvvatlash xizmati ishlashi haqidagi shikoyatingiz uchun uzr so'raymiz. Muammo hal qilinishi uchun buyurtma raqamingizni yuboring.",
+  "relevant": true
+}

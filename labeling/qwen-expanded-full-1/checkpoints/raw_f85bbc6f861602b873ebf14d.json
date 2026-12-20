@@ -1,0 +1,12 @@
+{
+  "id": "raw_f85bbc6f861602b873ebf14d",
+  "text": "Не запускается на tv приставке!",
+  "decision": "pending",
+  "error": "",
+  "product": "electronics",
+  "problem_type": "technical_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Сожалеем, что приставка не запускается. Пожалуйста, уточните модель устройства и опишите, что происходит при попытке запуска (индикаторы, экран, ошибки). Мы поможем разобраться с проблемой.",
+  "relevant": true
+}

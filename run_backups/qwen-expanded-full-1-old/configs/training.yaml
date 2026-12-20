@@ -1,0 +1,34 @@
+train_file: data/processed/train.jsonl
+validation_file: data/processed/validation.jsonl
+
+epochs: 3
+learning_rate: 2.0e-4
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+weight_decay: 0.0
+per_device_train_batch_size: 8
+per_device_eval_batch_size: 8
+dataloader_num_workers: 4
+dataset_num_proc: 4
+gradient_accumulation_steps: 4
+max_grad_norm: 1.0
+optimizer: adamw_torch
+gradient_checkpointing: true
+seed_selection: 42
+seeds:
+  - 42
+  - 123
+  - 2026
+
+early_stopping:
+  metric: eval_loss
+  patience: 2
+
+logging_steps: 10
+save_strategy: epoch
+eval_strategy: epoch
+
+# Fixed, validation-only generation diagnostic at evaluation epochs (0 disables).
+live_validation_samples: 12
+
+checkpoint_every_steps: 25

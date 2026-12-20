@@ -1,0 +1,12 @@
+{
+  "id": "raw_4cf364a33b5e47ce62ab93d1",
+  "text": "водитель прекрасный, обошел все московские пробки и успел вовремя доставить меня к поезду!",
+  "decision": "reject",
+  "error": "",
+  "product": "transport",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Спасибо за ваш отзыв! Мы рады, что поездка прошла успешно и вы успели к поезду. Приятного путешествия!",
+  "relevant": false
+}

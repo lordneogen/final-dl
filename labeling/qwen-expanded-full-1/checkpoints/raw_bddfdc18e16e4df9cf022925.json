@@ -1,0 +1,12 @@
+{
+  "id": "raw_bddfdc18e16e4df9cf022925",
+  "text": "Не работает, пишет постоянно заблокировано",
+  "decision": "pending",
+  "error": "",
+  "product": "other",
+  "problem_type": "account_issue",
+  "customer_request": "account_recovery",
+  "language": "ru",
+  "reply": "Здравствуйте! Уточните, пожалуйста, какой именно сервис или аккаунт заблокирован, чтобы мы могли помочь вам разобраться в ситуации.",
+  "relevant": true
+}

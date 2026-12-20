@@ -1,0 +1,12 @@
+{
+  "id": "raw_884ac9012f42ac68966c01ab",
+  "text": "приложение часто требует обновления,что нехорошо.",
+  "decision": "pending",
+  "error": "",
+  "product": "software",
+  "problem_type": "technical_issue",
+  "customer_request": "complaint",
+  "language": "ru",
+  "reply": "Спасибо за обратную связь. Мы понимаем, что частые обновления приложения могут быть неудобны. Мы передадим ваше замечание команде разработки для рассмотрения.",
+  "relevant": true
+}

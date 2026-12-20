@@ -1,0 +1,12 @@
+{
+  "id": "raw_17d9ab2b3f710add758bc2fa",
+  "text": "очень плахой саит положил деньги наоборот в минус загнали",
+  "decision": "pending",
+  "error": "",
+  "product": "banking",
+  "problem_type": "payment_issue",
+  "customer_request": "complaint",
+  "language": "ru",
+  "reply": "Здравствуйте! Приносим извинения за неудобства. Пожалуйста, уточните номер вашего счёта или транзакции, чтобы мы могли разобраться в ситуации и помочь вам.",
+  "relevant": true
+}

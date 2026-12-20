@@ -1,0 +1,36 @@
+examples:
+  - input: "Мне пришёл повреждённый телефон, хочу вернуть деньги."
+    output:
+      product: electronics
+      problem_type: damaged
+      customer_request: refund
+      language: ru
+      reply: "Приносим извинения за неудобства. Вы можете оформить возврат товара."
+  - input: "Тауарым сынған болып келді, ақшамды қайтарыңыздар."
+    output:
+      product: other
+      problem_type: damaged
+      customer_request: refund
+      language: kk
+      reply: "Кешірім сұраймыз. Тауарды қайтарып, ақшаңызды қайтара аламыз."
+  - input: "Заказ до сих пор не пришёл, курьер обещал доставку вчера, когда уже будет доставка?"
+    output:
+      product: other
+      problem_type: late_delivery
+      customer_request: information
+      language: ru
+      reply: "Приносим извинения за задержку. Уточняем статус доставки."
+  - input: "Көйлек тапсырыс берген едім, басқа өлшем келді, ауыстырып беріңізші."
+    output:
+      product: clothing
+      problem_type: wrong_item
+      customer_request: replacement
+      language: kk
+      reply: "Кешірім сұраймыз. Тауарды дұрыс өлшемге ауыстырып береміз."
+  - input: "Посылка пришла, но внутри не хватает одной позиции, жетіспейтін зат бар, что делать?"
+    output:
+      product: other
+      problem_type: missing_item
+      customer_request: information
+      language: mixed
+      reply: "Приносим извинения. Уточним комплектацию заказа и свяжемся с вами."

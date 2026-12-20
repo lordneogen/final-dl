@@ -1,0 +1,12 @@
+{
+  "id": "raw_96c24b7acea0f9736bda7a8e",
+  "text": "Удобный интернет магазин, 100%заказ соответствует",
+  "decision": "reject",
+  "error": "",
+  "product": "marketplace",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Спасибо за ваш отзыв! Рады, что заказ полностью соответствовал ожиданиям.",
+  "relevant": false
+}

@@ -1,0 +1,12 @@
+{
+  "id": "raw_cb28bfc870f4f5e2e301379f",
+  "text": "Один из лучших ресторанов, в которых я была! Вкусная еда, уютная атмосфера и внимательный персонал.",
+  "decision": "reject",
+  "error": "",
+  "product": "food",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Спасибо за ваш отзыв! Рады, что вам понравилось.",
+  "relevant": false
+}

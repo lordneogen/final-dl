@@ -1,0 +1,12 @@
+{
+  "id": "raw_c3427443731fe07785bcd20a",
+  "text": "Отличное заведение. Большой выбор блюд по приемлемым ценам, на ланч действует скидка 20%",
+  "decision": "reject",
+  "error": "",
+  "product": "food",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Спасибо за ваш отзыв! Рады, что вам понравилось наше заведение.",
+  "relevant": false
+}

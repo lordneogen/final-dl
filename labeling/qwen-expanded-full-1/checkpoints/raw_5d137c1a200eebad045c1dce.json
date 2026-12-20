@@ -1,0 +1,12 @@
+{
+  "id": "raw_5d137c1a200eebad045c1dce",
+  "text": "мои финансы керек емес нәрсе",
+  "decision": "reject",
+  "error": "",
+  "product": "banking",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "mixed",
+  "reply": "Сәлеметсіз бе! Қандай мәселе бойынша көмек керек екенін нақтылап жазсаңыз, біз сізге көмектесуге дайынбыз.",
+  "relevant": false
+}

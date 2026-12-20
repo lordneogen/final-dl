@@ -1,0 +1,12 @@
+{
+  "id": "raw_a1f429f63171baed0c02e70b",
+  "text": "это действительно бесплатно или есть какой-то тариф в месяц?",
+  "decision": "reject",
+  "error": "",
+  "product": "other",
+  "problem_type": "other",
+  "customer_request": "information",
+  "language": "ru",
+  "reply": "Здравствуйте! Уточните, пожалуйста, о каком именно продукте или услуге идёт речь, чтобы я мог предоставить точную информацию о тарификации.",
+  "relevant": false
+}

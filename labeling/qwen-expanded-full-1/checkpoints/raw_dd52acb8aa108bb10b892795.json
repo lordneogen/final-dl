@@ -1,0 +1,12 @@
+{
+  "id": "raw_dd52acb8aa108bb10b892795",
+  "text": "А чё не работает QR оплата?",
+  "decision": "pending",
+  "error": "",
+  "product": "banking",
+  "problem_type": "payment_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Уточните, пожалуйста, где именно не проходит QR-оплата: в каком приложении или терминале? Также подскажите, появляется ли сообщение об ошибке. Это поможет нам быстрее разобраться в ситуации.",
+  "relevant": true
+}

@@ -1,0 +1,12 @@
+{
+  "id": "raw_f1d9a43d2572ffc19e2b21e4",
+  "text": "Ужасный сервис, лучше пользуйтесь другим банком. Столько неприятностей",
+  "decision": "pending",
+  "error": "",
+  "product": "banking",
+  "problem_type": "poor_service",
+  "customer_request": "complaint",
+  "language": "ru",
+  "reply": "Сожалеем, что вы столкнулись с неприятностями. Пожалуйста, опишите подробнее вашу ситуацию, и мы постараемся помочь.",
+  "relevant": true
+}

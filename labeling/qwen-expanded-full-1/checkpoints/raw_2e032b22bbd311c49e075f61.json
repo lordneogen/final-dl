@@ -1,0 +1,12 @@
+{
+  "id": "raw_2e032b22bbd311c49e075f61",
+  "text": "спасибо водителю, всё очень достойно.",
+  "decision": "reject",
+  "error": "",
+  "product": "transport",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Спасибо за ваш отзыв! Рады, что поездка прошла хорошо.",
+  "relevant": false
+}

@@ -1,0 +1,12 @@
+{
+  "id": "raw_4c18134996cb50f8869537b3",
+  "text": "тупое предложение, не смог зарег- тся",
+  "decision": "pending",
+  "error": "",
+  "product": "other",
+  "problem_type": "account_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Приносим извинения за неудобства. Пожалуйста, уточните, на какой платформе или сервисе вы не смогли зарегистрироваться, и мы постараемся помочь.",
+  "relevant": true
+}

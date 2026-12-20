@@ -1,0 +1,12 @@
+{
+  "id": "raw_0ae31048ecf84b3b01f3f646",
+  "text": "Водитель очень аккуратный и вежливый.",
+  "decision": "reject",
+  "error": "",
+  "product": "transport",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Спасибо за ваш отзыв! Мы рады, что поездка прошла комфортно.",
+  "relevant": false
+}

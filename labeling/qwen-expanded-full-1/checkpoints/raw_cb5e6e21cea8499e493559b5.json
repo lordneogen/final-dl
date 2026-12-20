@@ -1,0 +1,12 @@
+{
+  "id": "raw_cb5e6e21cea8499e493559b5",
+  "text": "неге смс код келмейді. соны дұрыстасандар",
+  "decision": "pending",
+  "error": "",
+  "product": "telecom",
+  "problem_type": "connection_issue",
+  "customer_request": "technical_support",
+  "language": "kk",
+  "reply": "Сәлеметсіз бе! SMS код келмеу мәселесіне байланысты сіздің нөміріңізді тексеріп, мәселені шешуге көмектесеміз. Қосымша ақпарат үшін нөміріңізді және мәселенің қашан басталғанын жазыңыз.",
+  "relevant": true
+}

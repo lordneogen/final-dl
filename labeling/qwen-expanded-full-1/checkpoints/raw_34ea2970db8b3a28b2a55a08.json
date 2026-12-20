@@ -1,0 +1,12 @@
+{
+  "id": "raw_34ea2970db8b3a28b2a55a08",
+  "text": "Не работает, постоянно выдает ошибку.",
+  "decision": "pending",
+  "error": "",
+  "product": "software",
+  "problem_type": "technical_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Сожалеем, что у вас возникли проблемы с работой. Пожалуйста, уточните, какое именно приложение или устройство не работает, и опишите ошибку, которую вы видите. Мы постараемся помочь.",
+  "relevant": true
+}

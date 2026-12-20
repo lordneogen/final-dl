@@ -1,0 +1,12 @@
+{
+  "id": "raw_3ab4af22d630dc85830c910e",
+  "text": "не работает приложение. не могу зарегистрироваться, выходит ошибка",
+  "decision": "pending",
+  "error": "",
+  "product": "software",
+  "problem_type": "technical_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Сожалеем, что вы столкнулись с ошибкой при регистрации. Пожалуйста, уточните название приложения и текст ошибки, чтобы мы могли помочь вам решить проблему.",
+  "relevant": true
+}

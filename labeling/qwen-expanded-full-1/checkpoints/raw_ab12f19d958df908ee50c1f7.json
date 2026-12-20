@@ -1,0 +1,12 @@
+{
+  "id": "raw_ab12f19d958df908ee50c1f7",
+  "text": "Загрузка. Не загружается после обновления",
+  "decision": "pending",
+  "error": "",
+  "product": "software",
+  "problem_type": "technical_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Сожалеем, что после обновления возникла проблема с загрузкой. Пожалуйста, уточните, какое именно приложение или устройство не загружается, чтобы мы могли помочь вам с решением.",
+  "relevant": true
+}

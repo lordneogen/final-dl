@@ -1,0 +1,12 @@
+{
+  "id": "raw_c042d6e9ee00f465af44d882",
+  "text": "водитель вежливый. поездка прошла комфортно",
+  "decision": "reject",
+  "error": "",
+  "product": "transport",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Спасибо за ваш отзыв! Рады, что поездка прошла комфортно.",
+  "relevant": false
+}

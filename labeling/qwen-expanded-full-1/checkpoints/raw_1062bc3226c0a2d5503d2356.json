@@ -1,0 +1,12 @@
+{
+  "id": "raw_1062bc3226c0a2d5503d2356",
+  "text": "Хорошее кофе очень вкусно готовят",
+  "decision": "reject",
+  "error": "",
+  "product": "food",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Спасибо за приятный отзыв! Рады, что вам понравилось.",
+  "relevant": false
+}

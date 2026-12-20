@@ -1,0 +1,12 @@
+{
+  "id": "raw_ceeb1f2309a0b45cae4ff2db",
+  "text": "можно поторговаться, начальная цена маленькая.",
+  "decision": "reject",
+  "error": "",
+  "product": "marketplace",
+  "problem_type": "other",
+  "customer_request": "information",
+  "language": "ru",
+  "reply": "Здравствуйте! Уточните, пожалуйста, о каком именно объявлении идёт речь, чтобы мы могли помочь вам с вопросом о торге.",
+  "relevant": false
+}

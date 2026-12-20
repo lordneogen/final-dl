@@ -1,0 +1,12 @@
+{
+  "id": "raw_6cf61d7b49c64b9e17b1b45c",
+  "text": "Discrimination. I am not a bot",
+  "decision": "reject",
+  "error": "",
+  "product": "other",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Ваше сообщение не содержит конкретного обращения по поводу товара или услуги. Если у вас есть вопрос или жалоба, пожалуйста, опишите ситуацию подробнее.",
+  "relevant": false
+}

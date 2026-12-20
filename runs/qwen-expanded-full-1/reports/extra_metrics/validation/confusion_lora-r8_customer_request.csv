@@ -1,0 +1,11 @@
+gold / predicted,refund,replacement,repair,information,cancellation,compensation,technical_support,account_recovery,complaint,other,<invalid_json>,<missing>,<out_of_set>
+refund,3,0,0,0,0,0,0,0,11,0,2,0,0
+replacement,0,0,0,0,0,0,0,0,0,0,0,0,0
+repair,1,0,0,0,0,0,0,0,0,0,0,0,0
+information,2,0,0,4,0,0,2,0,3,0,0,0,0
+cancellation,0,0,0,0,0,0,0,0,3,0,0,0,0
+compensation,0,0,0,0,0,0,0,0,0,0,0,0,0
+technical_support,0,0,0,13,0,0,48,1,34,4,3,0,0
+account_recovery,0,0,0,0,0,0,0,0,2,0,0,0,0
+complaint,1,0,0,11,0,0,5,0,163,5,2,0,0
+other,0,0,0,6,0,0,1,1,32,4,1,0,0

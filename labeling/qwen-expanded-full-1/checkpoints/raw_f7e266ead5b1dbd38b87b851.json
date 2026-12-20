@@ -1,0 +1,12 @@
+{
+  "id": "raw_f7e266ead5b1dbd38b87b851",
+  "text": "просто так выключается интернет,бесит",
+  "decision": "pending",
+  "error": "",
+  "product": "telecom",
+  "problem_type": "connection_issue",
+  "customer_request": "complaint",
+  "language": "ru",
+  "reply": "Здравствуйте! Сожалеем, что у вас возникают проблемы с интернетом. Пожалуйста, свяжитесь с нашей технической поддержкой для диагностики и решения проблемы.",
+  "relevant": true
+}

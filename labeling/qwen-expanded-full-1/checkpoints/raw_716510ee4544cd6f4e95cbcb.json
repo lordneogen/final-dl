@@ -1,0 +1,12 @@
+{
+  "id": "raw_716510ee4544cd6f4e95cbcb",
+  "text": "каспорт не работает теперь!!!за что я плачу?лани",
+  "decision": "pending",
+  "error": "",
+  "product": "banking",
+  "problem_type": "technical_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Сожалеем, что карта не работает. Пожалуйста, уточните номер карты или последние 4 цифры, чтобы мы могли проверить статус и помочь вам разобраться с проблемой.",
+  "relevant": true
+}

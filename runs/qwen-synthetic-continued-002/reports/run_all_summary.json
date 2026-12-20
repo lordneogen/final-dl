@@ -1,0 +1,292 @@
+{
+  "started": "2026-12-20T09:48:44Z",
+  "stages": [
+    {
+      "stage": "preflight",
+      "status": "skipped",
+      "seconds": 0.0
+    },
+    {
+      "stage": "prompting-validation",
+      "status": "skipped",
+      "seconds": 0.0
+    },
+    {
+      "stage": "evaluate-prompting-validation",
+      "status": "skipped",
+      "seconds": 0.0
+    },
+    {
+      "stage": "train-lora-r8-s42",
+      "status": "ok",
+      "seconds": 329.5,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/train-lora-r8-s42.log"
+    },
+    {
+      "stage": "predict-lora-r8-s42-validation",
+      "status": "ok",
+      "seconds": 70.2,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/predict-lora-r8-s42-validation.log"
+    },
+    {
+      "stage": "evaluate-lora-r8-s42-val",
+      "status": "ok",
+      "seconds": 0.1,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/evaluate-lora-r8-s42-val.log"
+    },
+    {
+      "stage": "train-lora-r32-s42",
+      "status": "ok",
+      "seconds": 559.5,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/train-lora-r32-s42.log"
+    },
+    {
+      "stage": "predict-lora-r32-s42-validation",
+      "status": "ok",
+      "seconds": 73.5,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/predict-lora-r32-s42-validation.log"
+    },
+    {
+      "stage": "evaluate-lora-r32-s42-val",
+      "status": "ok",
+      "seconds": 0.1,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/evaluate-lora-r32-s42-val.log"
+    },
+    {
+      "stage": "train-lora-selected-s42",
+      "status": "skipped",
+      "seconds": 0.0
+    },
+    {
+      "stage": "train-qlora-s42",
+      "status": "ok",
+      "seconds": 752.2,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/train-qlora-s42.log"
+    },
+    {
+      "stage": "train-lora-selected-s123",
+      "status": "ok",
+      "seconds": 565.5,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/train-lora-selected-s123.log"
+    },
+    {
+      "stage": "train-qlora-s123",
+      "status": "ok",
+      "seconds": 732.5,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/train-qlora-s123.log"
+    },
+    {
+      "stage": "train-lora-selected-s2026",
+      "status": "ok",
+      "seconds": 558.4,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/train-lora-selected-s2026.log"
+    },
+    {
+      "stage": "train-qlora-s2026",
+      "status": "ok",
+      "seconds": 738.3,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/train-qlora-s2026.log"
+    },
+    {
+      "stage": "predict-lora-r32-s42-val",
+      "status": "skipped",
+      "seconds": 0.0
+    },
+    {
+      "stage": "evaluate-lora-r32-s42-val",
+      "status": "skipped",
+      "seconds": 0.0
+    },
+    {
+      "stage": "predict-lora-r32-s123-val",
+      "status": "ok",
+      "seconds": 69.7,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/predict-lora-r32-s123-val.log"
+    },
+    {
+      "stage": "evaluate-lora-r32-s123-val",
+      "status": "ok",
+      "seconds": 0.6,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/evaluate-lora-r32-s123-val.log"
+    },
+    {
+      "stage": "predict-lora-r32-s2026-val",
+      "status": "ok",
+      "seconds": 71.8,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/predict-lora-r32-s2026-val.log"
+    },
+    {
+      "stage": "evaluate-lora-r32-s2026-val",
+      "status": "ok",
+      "seconds": 0.5,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/evaluate-lora-r32-s2026-val.log"
+    },
+    {
+      "stage": "predict-qlora-r32-s42-val",
+      "status": "ok",
+      "seconds": 115.0,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/predict-qlora-r32-s42-val.log"
+    },
+    {
+      "stage": "evaluate-qlora-r32-s42-val",
+      "status": "ok",
+      "seconds": 0.5,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/evaluate-qlora-r32-s42-val.log"
+    },
+    {
+      "stage": "predict-qlora-r32-s123-val",
+      "status": "ok",
+      "seconds": 107.5,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/predict-qlora-r32-s123-val.log"
+    },
+    {
+      "stage": "evaluate-qlora-r32-s123-val",
+      "status": "ok",
+      "seconds": 0.5,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/evaluate-qlora-r32-s123-val.log"
+    },
+    {
+      "stage": "predict-qlora-r32-s2026-val",
+      "status": "ok",
+      "seconds": 104.9,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/predict-qlora-r32-s2026-val.log"
+    },
+    {
+      "stage": "evaluate-qlora-r32-s2026-val",
+      "status": "ok",
+      "seconds": 0.5,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/evaluate-qlora-r32-s2026-val.log"
+    },
+    {
+      "stage": "prompting-test",
+      "status": "ok",
+      "seconds": 66.7,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/prompting-test.log"
+    },
+    {
+      "stage": "evaluate-prompting-test",
+      "status": "ok",
+      "seconds": 0.1,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/evaluate-prompting-test.log"
+    },
+    {
+      "stage": "predict-lora-s42-test",
+      "status": "ok",
+      "seconds": 67.7,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/predict-lora-s42-test.log"
+    },
+    {
+      "stage": "evaluate-lora-r32-s42-test",
+      "status": "ok",
+      "seconds": 0.5,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/evaluate-lora-r32-s42-test.log"
+    },
+    {
+      "stage": "errors-lora-s42",
+      "status": "ok",
+      "seconds": 0.1,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/errors-lora-s42.log"
+    },
+    {
+      "stage": "predict-lora-s123-test",
+      "status": "ok",
+      "seconds": 68.4,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/predict-lora-s123-test.log"
+    },
+    {
+      "stage": "evaluate-lora-r32-s123-test",
+      "status": "ok",
+      "seconds": 0.5,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/evaluate-lora-r32-s123-test.log"
+    },
+    {
+      "stage": "errors-lora-s123",
+      "status": "ok",
+      "seconds": 0.0,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/errors-lora-s123.log"
+    },
+    {
+      "stage": "predict-lora-s2026-test",
+      "status": "ok",
+      "seconds": 70.3,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/predict-lora-s2026-test.log"
+    },
+    {
+      "stage": "evaluate-lora-r32-s2026-test",
+      "status": "ok",
+      "seconds": 0.5,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/evaluate-lora-r32-s2026-test.log"
+    },
+    {
+      "stage": "errors-lora-s2026",
+      "status": "ok",
+      "seconds": 0.0,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/errors-lora-s2026.log"
+    },
+    {
+      "stage": "predict-qlora-s42-test",
+      "status": "ok",
+      "seconds": 109.2,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/predict-qlora-s42-test.log"
+    },
+    {
+      "stage": "evaluate-qlora-r32-s42-test",
+      "status": "ok",
+      "seconds": 0.5,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/evaluate-qlora-r32-s42-test.log"
+    },
+    {
+      "stage": "errors-qlora-s42",
+      "status": "ok",
+      "seconds": 0.0,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/errors-qlora-s42.log"
+    },
+    {
+      "stage": "predict-qlora-s123-test",
+      "status": "ok",
+      "seconds": 108.4,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/predict-qlora-s123-test.log"
+    },
+    {
+      "stage": "evaluate-qlora-r32-s123-test",
+      "status": "ok",
+      "seconds": 0.5,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/evaluate-qlora-r32-s123-test.log"
+    },
+    {
+      "stage": "errors-qlora-s123",
+      "status": "ok",
+      "seconds": 0.0,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/errors-qlora-s123.log"
+    },
+    {
+      "stage": "predict-qlora-s2026-test",
+      "status": "ok",
+      "seconds": 114.5,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/predict-qlora-s2026-test.log"
+    },
+    {
+      "stage": "evaluate-qlora-r32-s2026-test",
+      "status": "ok",
+      "seconds": 0.5,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/evaluate-qlora-r32-s2026-test.log"
+    },
+    {
+      "stage": "errors-qlora-s2026",
+      "status": "ok",
+      "seconds": 0.0,
+      "log": "/workspace/runs/qwen-synthetic-continued-002/logs/errors-qlora-s2026.log"
+    }
+  ],
+  "report": {
+    "path": "/workspace/runs/qwen-synthetic-continued-002/reports/report.pdf",
+    "pages": 2,
+    "over_budget": false
+  },
+  "slides": {
+    "path": "/workspace/runs/qwen-synthetic-continued-002/reports/slides.pdf",
+    "pages": 5,
+    "over_budget": false
+  },
+  "failed_stages": []
+}

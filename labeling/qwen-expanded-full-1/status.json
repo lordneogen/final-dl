@@ -1,0 +1,10 @@
+{
+  "experiment": "qwen-expanded-full-1",
+  "mode": "llm",
+  "total": 10268,
+  "drafted": 10268,
+  "errors": 0,
+  "reviewed": 0,
+  "accepted": 2482,
+  "status": 2
+}

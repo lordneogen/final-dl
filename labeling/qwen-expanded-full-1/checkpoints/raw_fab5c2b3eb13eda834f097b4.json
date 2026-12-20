@@ -1,0 +1,12 @@
+{
+  "id": "raw_fab5c2b3eb13eda834f097b4",
+  "text": "хороший водитель приехал очень быстро",
+  "decision": "reject",
+  "error": "",
+  "product": "transport",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Спасибо за ваш отзыв! Мы рады, что водитель приехал быстро. Если у вас возникнут вопросы или пожелания, обращайтесь.",
+  "relevant": false
+}

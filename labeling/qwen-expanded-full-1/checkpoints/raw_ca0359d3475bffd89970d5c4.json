@@ -1,0 +1,12 @@
+{
+  "id": "raw_ca0359d3475bffd89970d5c4",
+  "text": "Ешқандай такси қабылдамайды. Атасының басына индайвер керек онда",
+  "decision": "pending",
+  "error": "",
+  "product": "transport",
+  "problem_type": "other",
+  "customer_request": "complaint",
+  "language": "kk",
+  "reply": "Сіздің шағымды қабылдадық. Такси қызметіндегі мәселе бойынша қолдау қызметіне хабарласыңыз, біз жағдайды қарап шығамыз.",
+  "relevant": true
+}

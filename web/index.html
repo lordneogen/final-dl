@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complaint Lab — DSSC5113</title>
+<style>
+:root{color-scheme:dark;--bg:#0e131d;--panel:#171f2c;--line:#2a374b;--text:#e9f0fc;--muted:#9caec7;--accent:#70e0bc}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,sans-serif} header{border-bottom:1px solid var(--line);padding:20px max(24px,calc((100vw - 1180px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px} header strong{font-size:19px} header a{color:var(--accent);text-decoration:none} main{max-width:1180px;margin:auto;padding:34px 24px 60px} h1{font-size:clamp(28px,4vw,42px);margin:0 0 8px;line-height:1.15;letter-spacing:-1px} h2{font-size:18px;margin:0 0 16px} p{color:var(--muted);margin:0 0 22px} .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:18px;align-items:start}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:22px} label{display:block;color:var(--muted);font-size:13px;margin:14px 0 7px} textarea,select,button{font:inherit} textarea,select{width:100%;border:1px solid var(--line);background:#101722;color:var(--text);border-radius:9px;padding:12px} textarea{min-height:190px;resize:vertical} textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:2px} button{cursor:pointer;background:none;color:var(--text);border:1px solid var(--line);padding:8px 12px;border-radius:8px} button:hover{border-color:var(--accent)} button:disabled{opacity:.5;cursor:wait} .primary{background:var(--accent);color:#09241b;font-weight:700;border:0;padding:13px;width:100%;margin-top:18px}.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.hint{font-size:12px;color:var(--muted)} details{margin-top:18px} summary{cursor:pointer;color:var(--accent)} .ref{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}.metric{background:#101722;border:1px solid var(--line);border-radius:9px;padding:11px;min-width:0}.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{font-size:21px;overflow-wrap:anywhere}.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.field{padding:10px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.field span{display:block;color:var(--muted);font-size:12px}.reply{margin-top:18px;background:#102820;border:1px solid #235842;border-radius:10px;padding:15px;white-space:pre-wrap;overflow-wrap:anywhere}.reply b{display:block;color:var(--accent);margin-bottom:6px}pre{background:#101722;border-radius:8px;padding:15px;font:13px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:340px;overflow:auto}.status{min-height:24px;color:var(--muted);font-size:13px;margin-top:9px}.error{color:#ff9b9b}.ok{color:var(--accent)}.empty{border:1px dashed var(--line);border-radius:10px;text-align:center;padding:64px 16px;color:var(--muted)} .warn{color:#ffd18b;overflow-wrap:anywhere}.count{float:right}.foot{font-size:12px;margin:18px 0 0;color:var(--muted)}@media(max-width:800px){.cols{grid-template-columns:1fr}main{padding:24px 14px}.card{padding:16px}.metric strong{font-size:17px}header{padding:16px}}
+</style></head>
+<body>
+<header><strong>Complaint Lab <span class="hint"> / DSSC5113 · <span id="experiment-id">—</span></span></strong><a href="http://localhost:3000" target="_blank" rel="noopener">Grafana ↗</a></header>
+<main><h1>Проверка модели</h1><p>Введите жалобу на русском, казахском или смешанном языке и проверьте результат обученного адаптера.</p>
+<div class="cols">
+<section class="card"><h2>Входные данные</h2><label for="model">Модель <span class="count"><button type="button" id="refresh">Обновить</button></span></label><select id="model" disabled><option>Загрузка списка…</option></select><label for="complaint">Текст жалобы <span class="count" id="count">0 / 2000</span></label><textarea id="complaint" maxlength="2000" placeholder="Например: Мне прислали разбитый телефон, хочу вернуть деньги."></textarea>
+<div class="hint" style="margin-top:12px">Отобранные примеры из validation: ранее совпали все 4 поля. Не являются общей оценкой модели; текущий запрос выполняется заново.</div>
+<div class="chips" id="verified-cases"></div><p class="hint" id="case-note"></p>
+<details><summary>Эталонные метки для ручной проверки (необязательно)</summary><div id="reference" class="ref"></div><p class="foot">Если указать метки, будет показана доля совпадений только для выбранных полей. Это не оценка всего Test.</p></details>
+<button id="submit" class="primary" disabled>Анализировать</button><div id="status" class="status" role="status"></div><p class="foot">Модель загружается на GPU на время запроса. Не запускайте демо одновременно с обучением.</p></section>
+<section class="card"><h2>Результат</h2><div id="empty" class="empty">Здесь появится результат анализа и JSON модели.</div><div id="output" hidden><div class="metrics"><div class="metric"><small>Валидность JSON</small><strong id="valid">—</strong></div><div class="metric"><small>Inference</small><strong id="latency">—</strong></div><div class="metric"><small>Совпадение с эталоном</small><strong id="score">—</strong></div></div><div class="fields" id="fields"></div><div class="reply"><b>Ответ клиенту</b><span id="reply"></span></div><p id="warnings" class="warn"></p><div class="hint" id="extra"></div><details open><summary>Исходный JSON / вывод модели</summary><pre id="raw"></pre><button id="copy">Копировать JSON</button></details></div></section>
+</div></main>
+<script>
+const $=id=>document.getElementById(id), fields=['product','problem_type','customer_request','language'], names={product:'Категория',problem_type:'Проблема',customer_request:'Запрос',language:'Язык'};
+let busy=false, modelList=[], selectedCase=null;
+function clearCase(){
+  selectedCase=null;
+  fields.forEach(f=>{const el=$('ref-'+f);if(el)el.value='';});
+  $('case-note').textContent='';
+}
+function renderCases(){
+  clearCase();
+  const container=$('verified-cases');
+  container.replaceChildren();
+  const model=modelList.find(m=>m.id===$('model').value);
+  const cases=model?.verified_cases||[];
+  if(!cases.length){$('case-note').textContent='Для этой модели нет сохранённых проверенных примеров.';return}
+  const counts={}, lang={ru:'Русский',kk:'Қазақша',mixed:'Смешанный'};
+  cases.forEach(c=>{
+    const l=c.expected.language;
+    counts[l]=(counts[l]||0)+1;
+    const b=document.createElement('button');
+    b.type='button';
+    b.textContent=(lang[l]||l)+' '+counts[l];
+    b.title=c.text;
+    b.onclick=()=>{
+      if(busy)return;
+      selectedCase=c.id;
+      $('complaint').value=c.text;
+      fields.forEach(f=>{$('ref-'+f).value=c.expected[f];});
+      count();
+      $('case-note').textContent='Validation ID: '+c.id+' · ранее 4/4; нажмите «Анализировать» для живой проверки.';
+    };
+    container.append(b);
+  });
+}
+function status(text,error=false){$('status').textContent=text;$('status').className='status '+(error?'error':'')}
+function count(){$('count').textContent=$('complaint').value.length+' / 2000'}
+async function models(){try{const previous=$('model').value;let r=await fetch('/api/models');if(!r.ok)throw Error('Не удалось получить модели');let d=await r.json();$('experiment-id').textContent=d.experiment_id||'legacy';$('model').replaceChildren();modelList=d.models;d.models.forEach(m=>$('model').add(new Option(m.label,m.id)));if(d.models.some(m=>m.id===previous))$('model').value=previous;if(!$('reference').children.length)fields.forEach(f=>{let w=document.createElement('div'),l=document.createElement('label'),s=document.createElement('select');l.textContent=names[f];l.htmlFor='ref-'+f;s.id=l.htmlFor;s.add(new Option('Не оценивать',''));d.taxonomy[f].forEach(v=>s.add(new Option(v,v)));w.append(l,s);$('reference').append(w)});renderCases();$('model').disabled=false;$('submit').disabled=false;status(d.models.length>1?'Адаптеры найдены: '+(d.models.length-1):'Пока доступна только базовая модель.')}catch(e){status(e.message,true)}}
+$('refresh').onclick=models;$('model').onchange=renderCases;$('complaint').oninput=()=>{if(selectedCase!==null)clearCase();count()};
+$('submit').onclick=async()=>{if(busy)return;let text=$('complaint').value.trim();if(text.length<3){status('Введите жалобу.',true);return}busy=true;$('submit').disabled=true;$('model').disabled=true;$('refresh').disabled=true;$('output').hidden=true;$('empty').hidden=false;$('empty').textContent='Модель обрабатывает запрос…';status('Загрузка модели и генерация. Первый запуск может скачивать веса.');
+try{let expected={};fields.forEach(f=>{let v=$('ref-'+f).value;if(v)expected[f]=v});let response=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:$('model').value,text,expected})});let d=await response.json();if(!response.ok)throw Error(d.error||'Ошибка запроса');let r=d.result;$('valid').textContent=r.schema_valid?'Valid':'Invalid';$('valid').className=r.schema_valid?'ok':'error';$('latency').textContent=(r.latency_ms/1000).toFixed(2)+' s';$('score').textContent=d.reference_accuracy==null?'—':Math.round(d.reference_accuracy*100)+'%';$('fields').replaceChildren();fields.forEach(f=>{let box=document.createElement('div'),label=document.createElement('span'),value=document.createElement('strong');box.className='field';label.textContent=names[f];value.textContent=r[f]??'—';if(f in d.field_scores)value.className=d.field_scores[f]?'ok':'error';box.append(label,value);$('fields').append(box)});$('reply').textContent=r.reply||'Ответ не прошёл проверку схемы.';$('warnings').textContent=[r.parse_error,...(r.warnings||[])].filter(Boolean).join(' · ');$('extra').textContent='Модель: '+d.model.label+' · загрузка '+(d.load_ms/1000).toFixed(2)+' s · токены: '+d.prompt_tokens+' → '+d.output_tokens;$('raw').textContent=d.raw;$('empty').hidden=true;$('output').hidden=false;status('Анализ завершён.');}catch(e){$('empty').textContent='Не удалось выполнить анализ.';status(e.message,true)}finally{busy=false;$('submit').disabled=false;$('model').disabled=false;$('refresh').disabled=false}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('raw').textContent);status('JSON скопирован.')}catch(e){status('Выделите и скопируйте JSON вручную.',true)}};
+models();
+</script>
+</body></html>

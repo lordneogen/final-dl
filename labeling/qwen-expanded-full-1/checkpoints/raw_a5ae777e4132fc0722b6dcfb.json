@@ -1,0 +1,12 @@
+{
+  "id": "raw_a5ae777e4132fc0722b6dcfb",
+  "text": "Не вздумайте открывать тут счет фиг закроете потом",
+  "decision": "pending",
+  "error": "",
+  "product": "banking",
+  "problem_type": "account_issue",
+  "customer_request": "complaint",
+  "language": "ru",
+  "reply": "Спасибо за ваш отзыв. Мы понимаем, что закрытие счёта может вызывать затруднения. Пожалуйста, свяжитесь с нашей службой поддержки, и мы поможем вам разобраться с ситуацией.",
+  "relevant": true
+}

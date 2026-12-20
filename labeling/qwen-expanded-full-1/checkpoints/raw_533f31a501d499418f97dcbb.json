@@ -1,0 +1,12 @@
+{
+  "id": "raw_533f31a501d499418f97dcbb",
+  "text": "что то не могу скачать нар банк",
+  "decision": "pending",
+  "error": "",
+  "product": "banking",
+  "problem_type": "technical_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Уточните, пожалуйста, какое именно приложение вы пытаетесь скачать и с какого устройства (Android или iPhone)? Также подскажите, какая ошибка появляется при попытке загрузки. Мы постараемся помочь.",
+  "relevant": true
+}

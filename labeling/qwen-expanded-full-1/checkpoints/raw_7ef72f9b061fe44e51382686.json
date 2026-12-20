@@ -1,0 +1,12 @@
+{
+  "id": "raw_7ef72f9b061fe44e51382686",
+  "text": "Не работает. Почему не могу зайти в приложение?",
+  "decision": "pending",
+  "error": "",
+  "product": "software",
+  "problem_type": "technical_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Уточните, пожалуйста, какое именно приложение вы используете и какую ошибку видите при попытке входа? Это поможет нам быстрее разобраться в проблеме.",
+  "relevant": true
+}

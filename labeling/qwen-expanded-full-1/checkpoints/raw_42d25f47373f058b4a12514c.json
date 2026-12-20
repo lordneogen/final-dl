@@ -1,0 +1,12 @@
+{
+  "id": "raw_42d25f47373f058b4a12514c",
+  "text": "доставка работает, Но поддержка, как будто, вообще не работает.",
+  "decision": "pending",
+  "error": "",
+  "product": "delivery",
+  "problem_type": "poor_service",
+  "customer_request": "complaint",
+  "language": "ru",
+  "reply": "Спасибо за обратную связь. Приносим извинения за неудобства с поддержкой. Мы передадим ваше обращение для улучшения качества обслуживания.",
+  "relevant": true
+}

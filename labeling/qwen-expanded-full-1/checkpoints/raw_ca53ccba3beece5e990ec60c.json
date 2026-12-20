@@ -1,0 +1,12 @@
+{
+  "id": "raw_ca53ccba3beece5e990ec60c",
+  "text": "Там GPS нет заказ где пасматрит",
+  "decision": "pending",
+  "error": "",
+  "product": "delivery",
+  "problem_type": "other",
+  "customer_request": "information",
+  "language": "ru",
+  "reply": "Здравствуйте! Для отслеживания заказа, пожалуйста, укажите номер заказа или свяжитесь с нашей службой поддержки, чтобы мы помогли вам найти информацию о статусе доставки.",
+  "relevant": true
+}

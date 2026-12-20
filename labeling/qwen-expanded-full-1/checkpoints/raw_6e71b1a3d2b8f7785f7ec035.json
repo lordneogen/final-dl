@@ -1,0 +1,12 @@
+{
+  "id": "raw_6e71b1a3d2b8f7785f7ec035",
+  "text": "Отличное заведение! Вкусная кухня 😋 Очень хороший сервис! Особенное спасибо Халиде 😌",
+  "decision": "reject",
+  "error": "",
+  "product": "food",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Спасибо за ваш отзыв! Мы рады, что вам понравилось. Передадим благодарность Халиде.",
+  "relevant": false
+}

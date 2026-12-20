@@ -1,0 +1,12 @@
+{
+  "id": "raw_2cde9b7b247b313bd400f9ed",
+  "text": "халык банкке аударганда процент устамайды екен",
+  "decision": "reject",
+  "error": "",
+  "product": "banking",
+  "problem_type": "other",
+  "customer_request": "information",
+  "language": "kk",
+  "reply": "Халык банкке аударым жасағанда комиссия алынбауы туралы ақпаратыңызды қабылдадық. Қосымша сұрақтарыңыз болса, хабарласыңыз.",
+  "relevant": false
+}

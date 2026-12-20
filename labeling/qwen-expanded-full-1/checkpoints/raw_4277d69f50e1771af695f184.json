@@ -1,0 +1,12 @@
+{
+  "id": "raw_4277d69f50e1771af695f184",
+  "text": "Водитель вежливый, поздравил маму с днём рождения. Спасибо огромное",
+  "decision": "reject",
+  "error": "",
+  "product": "transport",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Спасибо за ваш отзыв! Мы рады, что поездка прошла приятно.",
+  "relevant": false
+}

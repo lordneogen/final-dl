@@ -1,0 +1,12 @@
+{
+  "id": "raw_0f096a26a7f89fa89c993533",
+  "text": "Не работает вывод денег. 2 день не могу вывести деньги",
+  "decision": "pending",
+  "error": "",
+  "product": "banking",
+  "problem_type": "technical_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Сожалеем, что у вас возникли трудности с выводом средств. Пожалуйста, уточните номер вашего аккаунта или транзакции, чтобы мы могли проверить ситуацию и помочь вам.",
+  "relevant": true
+}

@@ -1,0 +1,1107 @@
+{
+  "uid": "final-dl-live",
+  "title": "Final DL | Training & Evaluation",
+  "tags": [
+    "DSSC5113",
+    "LoRA",
+    "QLoRA"
+  ],
+  "schemaVersion": 39,
+  "version": 3,
+  "editable": true,
+  "refresh": "5s",
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Training loss",
+      "description": "Actual Trainer loss at logging steps.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_loss{experiment=~\"$experiment\",kind=\"training\"}",
+          "legendFormat": "{{method}} r{{rank}} s{{seed}} \u00b7 {{run}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Validation loss",
+      "description": "Computed at validation epochs (not test accuracy).",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_eval_loss{experiment=~\"$experiment\",kind=\"training\"}",
+          "legendFormat": "{{method}} r{{rank}} s{{seed}} \u00b7 {{run}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Training progress",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_progress{experiment=~\"$experiment\",kind=\"training\"}",
+          "legendFormat": "{{method}} r{{rank}} s{{seed}} \u00b7 {{run}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Learning rate",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_learning_rate{experiment=~\"$experiment\",kind=\"training\"}",
+          "legendFormat": "{{method}} r{{rank}} s{{seed}} \u00b7 {{run}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "GPU VRAM allocated / peak (MiB)",
+      "description": "PyTorch allocated memory (not total board utilization).",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_gpu_allocated_mb{experiment=~\"$experiment\",kind=\"training\"}",
+          "legendFormat": "Allocated \u00b7 {{method}} r{{rank}} s{{seed}} \u00b7 {{run}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        },
+        {
+          "refId": "B",
+          "expr": "dl_gpu_peak_mb{experiment=~\"$experiment\",kind=\"training\"}",
+          "legendFormat": "Peak \u00b7 {{method}} r{{rank}} s{{seed}} \u00b7 {{run}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "mbytes",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Gradient norm",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_grad_norm{experiment=~\"$experiment\",kind=\"training\"}",
+          "legendFormat": "{{method}} r{{rank}} s{{seed}} \u00b7 {{run}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Prediction progress",
+      "description": "Few-shot and trained model prediction batches.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_progress{experiment=~\"$experiment\",kind=\"prediction\"}",
+          "legendFormat": "{{method}} \u00b7 {{run}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Live valid JSON rate",
+      "description": "Running fraction of schema-valid outputs, not classification accuracy.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_valid_json_rate{experiment=~\"$experiment\",kind=\"prediction\"}",
+          "legendFormat": "{{method}} \u00b7 {{run}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "type": "bargauge",
+      "title": "Evaluation scores \u2014 completed runs",
+      "description": "Actual exact-match field score calculated by the existing evaluation code. Appears after evaluation is saved.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 40,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_eval_exact_match_accuracy{experiment=~\"$experiment\"}",
+          "legendFormat": "{{split}} \u00b7 {{run}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          },
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "showUnfilled": true
+      }
+    },
+    {
+      "id": 10,
+      "type": "bargauge",
+      "title": "Valid JSON \u2014 completed runs",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 40,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_eval_valid_json_rate{experiment=~\"$experiment\"}",
+          "legendFormat": "{{split}} \u00b7 {{run}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          },
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "showUnfilled": true
+      }
+    },
+    {
+      "id": 11,
+      "type": "bargauge",
+      "title": "Field accuracy",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 48,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_eval_field_accuracy{experiment=~\"$experiment\"}",
+          "legendFormat": "{{split}} \u00b7 {{run}} \u00b7 {{field}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          },
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "showUnfilled": true
+      }
+    },
+    {
+      "id": 12,
+      "type": "bargauge",
+      "title": "Accuracy by language",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 48,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_eval_language_accuracy{experiment=~\"$experiment\"}",
+          "legendFormat": "{{split}} \u00b7 {{run}} \u00b7 {{language}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          },
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "showUnfilled": true
+      }
+    },
+    {
+      "id": 13,
+      "type": "timeseries",
+      "title": "Inference latency per request",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 56,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_latency_ms{experiment=~\"$experiment\",kind=\"prediction\"}",
+          "legendFormat": "{{method}} \u00b7 {{run}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 14,
+      "type": "timeseries",
+      "title": "Training elapsed time",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 56,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_elapsed_seconds{experiment=~\"$experiment\",kind=\"training\"}",
+          "legendFormat": "{{method}} r{{rank}} s{{seed}} \u00b7 {{run}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 15,
+      "type": "timeseries",
+      "title": "Stage status (1 running, 2 done, 3 paused, -1 failed)",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 64,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_status{experiment=~\"$experiment\",kind=\"stage\"}",
+          "legendFormat": "{{run}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 16,
+      "type": "timeseries",
+      "title": "Live validation sample accuracy",
+      "description": "Mean of the project field-exact-match score on a fixed 12-item validation sample at eval epochs. Not the full validation or test score.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_validation_sample_accuracy{experiment=~\"$experiment\",kind=\"training\"}",
+          "legendFormat": "{{method}} r{{rank}} s{{seed}} \u00b7 {{run}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 17,
+      "type": "timeseries",
+      "title": "Live validation sample valid JSON",
+      "description": "Schema-valid fraction of the same fixed validation sample.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_validation_sample_valid_json{experiment=~\"$experiment\",kind=\"training\"}",
+          "legendFormat": "{{method}} r{{rank}} s{{seed}} \u00b7 {{run}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 18,
+      "type": "timeseries",
+      "title": "Prediction throughput (requests/sec)",
+      "description": "Live measurement from batched generation",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 72,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_throughput_rps{experiment=~\"$experiment\",kind=\"prediction\"}",
+          "legendFormat": "{{method}} \u00b7 {{run}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 19,
+      "type": "timeseries",
+      "title": "Actual GPU batch size",
+      "description": "Live measurement from batched generation",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 72,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_batch_size{experiment=~\"$experiment\",kind=\"prediction\"}",
+          "legendFormat": "{{method}} \u00b7 {{run}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 20,
+      "type": "timeseries",
+      "title": "GPU utilization",
+      "description": "Board-level sample from nvidia-smi (first visible GPU).",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 80,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_gpu_util_percent{experiment=~\"$experiment\"}",
+          "legendFormat": "{{kind}} {{method}} \u00b7 {{run}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 21,
+      "type": "timeseries",
+      "title": "GPU board memory used",
+      "description": "Board-level sample from nvidia-smi (first visible GPU).",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "final-dl-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 80,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "dl_gpu_board_used_mb{experiment=~\"$experiment\"}",
+          "legendFormat": "{{kind}} {{method}} \u00b7 {{run}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "final-dl-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "mbytes",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "experiment",
+        "label": "Experiment ID",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "final-dl-prometheus"
+        },
+        "query": "label_values(dl_experiment_info, experiment)",
+        "definition": "label_values(dl_experiment_info, experiment)",
+        "refresh": 2,
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".*",
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "options": []
+      }
+    ]
+  }
+}

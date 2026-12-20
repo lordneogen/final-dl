@@ -1,0 +1,16 @@
+{
+  "method": "qlora",
+  "rank": 32,
+  "seed": 2026,
+  "epochs": 2,
+  "train_loss": 0.45447930012430465,
+  "val_loss": 0.5778387188911438,
+  "training_time_s": 712.9,
+  "peak_train_memory_mb": 16043.7,
+  "peak_reserved_memory_mb": 16290.0,
+  "model_dir": "/workspace/runs/qwen-synthetic-continued-002/models/qlora/rank32-seed2026",
+  "notes": "",
+  "trainable_parameters": 36929536,
+  "total_parameters": 925545984,
+  "trainable_percent": 3.99
+}

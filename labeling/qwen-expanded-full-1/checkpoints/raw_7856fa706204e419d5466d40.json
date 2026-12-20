@@ -1,0 +1,12 @@
+{
+  "id": "raw_7856fa706204e419d5466d40",
+  "text": "Здравствуйте почему не работает программа?",
+  "decision": "pending",
+  "error": "",
+  "product": "software",
+  "problem_type": "technical_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Уточните, пожалуйста, какая именно программа не работает и что происходит при её запуске — это поможет нам быстрее разобраться в проблеме.",
+  "relevant": true
+}

@@ -1,0 +1,109 @@
+name: final-dl
+
+x-experiment: &experiment
+  build:
+    context: .
+    dockerfile: Dockerfile
+    args:
+      APP_UID: "${PUID:-1000}"
+      APP_GID: "${PGID:-1000}"
+  image: final-dl-experiments:latest
+  working_dir: /workspace
+  volumes:
+    - .:/workspace
+  environment:
+    HOME: /workspace/.cache
+    XDG_CACHE_HOME: /workspace/.cache
+    HF_HOME: /workspace/.cache/huggingface
+    HUGGINGFACE_HUB_CACHE: /workspace/.cache/huggingface/hub
+    TOKENIZERS_PARALLELISM: "false"
+    DL_EXPERIMENT_ID: "${DL_EXPERIMENT_ID:-legacy}"
+    PYTHONPATH: /workspace
+    DL_BATCH_SIZE: "${DL_BATCH_SIZE:-32}"
+    DL_CPU_WORKERS: "${DL_CPU_WORKERS:-3}"
+    PYTORCH_CUDA_ALLOC_CONF: "${PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:True}"
+    HF_HUB_DOWNLOAD_TIMEOUT: "${HF_HUB_DOWNLOAD_TIMEOUT:-120}"
+    HF_HUB_ETAG_TIMEOUT: "${HF_HUB_ETAG_TIMEOUT:-30}"
+  user: "${PUID:-1000}:${PGID:-1000}"
+  shm_size: "${DL_SHM_SIZE:-12gb}"
+  ipc: host
+  init: true
+  restart: "no"
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            count: all
+            capabilities: [gpu]
+
+services:
+  # docker compose up --build            full experiment chain, writes reports/report.pdf and reports/slides.pdf
+  experiments:
+    <<: *experiment
+    container_name: final-dl-experiments
+    command: ["python", "-m", "scripts.experiment_entry"]
+    stop_grace_period: 120s
+
+  # docker compose --profile smoke up    the same chain on a tiny data subset, minutes instead of hours
+  smoke:
+    <<: *experiment
+    container_name: final-dl-smoke
+    profiles: ["smoke"]
+    command: ["python", "-m", "scripts.experiment_entry", "--smoke"]
+    stop_grace_period: 120s
+
+  # docker compose run --rm shell        interactive shell with the same mounts and GPU, for debugging
+  shell:
+    <<: *experiment
+    container_name: final-dl-shell
+    profiles: ["shell"]
+    entrypoint: ["/bin/bash"]
+    command: ["-i", "-l"]
+    stdin_open: true
+    tty: true
+
+  metrics:
+    image: python:3.11-slim
+    working_dir: /workspace
+    volumes:
+      - ./monitoring:/workspace/monitoring:ro
+      - ./logs:/workspace/logs:ro
+      - ./experiments:/workspace/experiments:ro
+      - ./runs:/workspace/runs:ro
+      - ./models:/workspace/models:ro
+    command: ["python", "-u", "monitoring/exporter.py"]
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    depends_on: [metrics]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    ports: ["127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"]
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    depends_on: [prometheus]
+    ports: ["127.0.0.1:${GRAFANA_PORT:-3000}:3000"]
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_PASSWORD:-admin}"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    restart: unless-stopped
+
+  demo:
+    <<: *experiment
+    profiles: ["demo"]
+    container_name: final-dl-demo
+    command: ["python", "-m", "web.server"]
+    ports: ["127.0.0.1:${DEMO_PORT:-8080}:8080"]
+
+volumes:
+  prometheus_data:
+  grafana_data:

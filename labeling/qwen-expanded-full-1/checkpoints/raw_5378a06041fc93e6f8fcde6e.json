@@ -1,0 +1,12 @@
+{
+  "id": "raw_5378a06041fc93e6f8fcde6e",
+  "text": "не могу зайти в приложение",
+  "decision": "pending",
+  "error": "",
+  "product": "software",
+  "problem_type": "technical_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Уточните, пожалуйста, какое именно приложение вы пытаетесь открыть и какую ошибку видите при попытке входа? Это поможет нам быстрее разобраться в проблеме.",
+  "relevant": true
+}

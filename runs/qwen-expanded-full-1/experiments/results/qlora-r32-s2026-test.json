@@ -1,0 +1,97 @@
+{
+  "run_id": "qlora-r32-s2026-test",
+  "method": "qlora",
+  "rank": 32,
+  "seed": 2026,
+  "split": "test",
+  "predictions": "predictions/qlora/seed2026-test.jsonl",
+  "labels": "data/test/labels.jsonl",
+  "count": 374,
+  "exact_match_accuracy": 0.731952,
+  "valid_json_rate": 0.981283,
+  "schema_valid_rate": 0.981283,
+  "field_accuracy": {
+    "product": 0.713904,
+    "problem_type": 0.622995,
+    "customer_request": 0.631016,
+    "language": 0.959893
+  },
+  "by_language": {
+    "kk": {
+      "count": 105,
+      "exact_match_accuracy": 0.602381,
+      "valid_json_rate": 0.933333,
+      "field_accuracy": {
+        "product": 0.485714,
+        "problem_type": 0.4,
+        "customer_request": 0.561905,
+        "language": 0.961905
+      }
+    },
+    "ru": {
+      "count": 260,
+      "exact_match_accuracy": 0.790385,
+      "valid_json_rate": 1.0,
+      "field_accuracy": {
+        "product": 0.796154,
+        "problem_type": 0.715385,
+        "customer_request": 0.657692,
+        "language": 0.992308
+      }
+    },
+    "mixed": {
+      "count": 9,
+      "exact_match_accuracy": 0.555556,
+      "valid_json_rate": 1.0,
+      "field_accuracy": {
+        "product": 1.0,
+        "problem_type": 0.555556,
+        "customer_request": 0.666667,
+        "language": 0.0
+      }
+    }
+  },
+  "latency": {
+    "samples": 374,
+    "batch_size": 32,
+    "mean_ms": 8194.553,
+    "median_ms": 8115.506,
+    "p95_ms": 9863.052,
+    "min_ms": 6859.436,
+    "max_ms": 9863.052,
+    "actual_batch_sizes": [
+      22,
+      32
+    ],
+    "measurement": "batch response time (each concurrent request)",
+    "amortized_mean_ms": 262.074
+  },
+  "hallucination_signal_rate": 0.02702702702702703,
+  "hallucination_screened_count": 370,
+  "paired_bootstrap_vs_baseline": {
+    "resamples": 10000,
+    "seed": 20261218,
+    "confidence": 0.95,
+    "items": 374,
+    "mean_a": 0.5,
+    "mean_b": 0.731951871657754,
+    "mean_difference": 0.23195187165775402,
+    "ci_low": 0.20454545454545456,
+    "ci_high": 0.2586898395721925,
+    "includes_zero": false,
+    "difference_name": "candidate_minus_baseline"
+  },
+  "hallucination": {
+    "annotated": 49,
+    "with_hallucination": 5,
+    "invalid_or_empty_reply": 1,
+    "reasons": {
+      "Утверждается, что у офлайн-сервисов нет решения, без подтверждающих данных; ответ на казахском также не вполне естественен.": 1,
+      "Утверждается конкретное расположение остатка ГБ и минут в меню приложения; в жалобе такой информации нет.": 1,
+      "Утверждается отмена заказа, хотя в жалобе сказано лишь, что его не доставили.": 1,
+      "В ответ введён сценарий блокировки карты без согласия клиента, о котором в жалобе не сообщалось.": 1,
+      "Предлагается конкретный раздел сайта «Пожелания», наличие которого в исходном сообщении не подтверждено.": 1
+    },
+    "hallucination_rate": 0.102041
+  }
+}

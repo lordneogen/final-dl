@@ -1,0 +1,12 @@
+{
+  "id": "raw_7a92960acc4b51397fb50483",
+  "text": "заказ не был боставлен. Курьер видимо заблудился. Оставил нас голодными",
+  "decision": "pending",
+  "error": "",
+  "product": "delivery",
+  "problem_type": "late_delivery",
+  "customer_request": "complaint",
+  "language": "ru",
+  "reply": "Приносим извинения за неудобства. Ваш заказ не был доставлен вовремя. Мы разберёмся с ситуацией и свяжемся с вами для решения проблемы.",
+  "relevant": true
+}

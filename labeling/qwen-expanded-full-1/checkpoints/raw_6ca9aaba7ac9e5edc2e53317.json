@@ -1,0 +1,12 @@
+{
+  "id": "raw_6ca9aaba7ac9e5edc2e53317",
+  "text": "Уже месяц как не правильно ловит интернет хоть живу в центре города",
+  "decision": "pending",
+  "error": "",
+  "product": "telecom",
+  "problem_type": "connection_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Сожалеем, что вы столкнулись с нестабильным интернетом. Пожалуйста, уточните ваш адрес и номер договора, чтобы мы могли проверить покрытие и направить специалиста для диагностики.",
+  "relevant": true
+}

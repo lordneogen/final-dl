@@ -1,0 +1,12 @@
+{
+  "id": "raw_80a067315abf641571bef7f5",
+  "text": "Не работает нормально постоянно какие-то ошибки",
+  "decision": "pending",
+  "error": "",
+  "product": "software",
+  "problem_type": "technical_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Сожалеем, что вы столкнулись с ошибками. Пожалуйста, уточните, какое именно устройство или приложение не работает, и опишите характер ошибок — мы постараемся помочь.",
+  "relevant": true
+}

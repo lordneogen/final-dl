@@ -1,0 +1,12 @@
+{
+  "id": "raw_4aed45da9c9f5525ae3bdf4d",
+  "text": "Заказы есть в деревню?можно ответ",
+  "decision": "pending",
+  "error": "",
+  "product": "delivery",
+  "problem_type": "other",
+  "customer_request": "information",
+  "language": "ru",
+  "reply": "Здравствуйте! Уточните, пожалуйста, из какого магазина или сервиса вы хотите оформить заказ в деревню? Мы постараемся помочь с информацией о доступных вариантах доставки.",
+  "relevant": true
+}

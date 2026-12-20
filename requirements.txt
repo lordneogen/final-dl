@@ -1,0 +1,14 @@
+# Experiment environment: the container that runs on the RTX 3090.
+# The CPU-only local layer (data, evaluation, tests) needs nothing but PyYAML.
+# torch is already present in the base image; the pin is here so the file describes the
+# whole experiment environment and matches what scripts.preflight reports.
+torch==2.5.1
+transformers==4.47.1
+peft==0.14.0
+trl==0.13.0
+accelerate==1.2.1
+datasets==3.2.0
+bitsandbytes==0.45.1
+fpdf2==2.8.3
+PyYAML==6.0.2
+pytest==8.3.4

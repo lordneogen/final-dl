@@ -1,0 +1,12 @@
+{
+  "id": "raw_c5fb41d2bc9998f95be5d2fe",
+  "text": "Пофиксите приложение, ничего не работает, даже в поддержку написать не могу",
+  "decision": "pending",
+  "error": "",
+  "product": "software",
+  "problem_type": "technical_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Приносим извинения за неудобства. Пожалуйста, уточните название приложения и опишите, что именно не работает — мы постараемся помочь.",
+  "relevant": true
+}

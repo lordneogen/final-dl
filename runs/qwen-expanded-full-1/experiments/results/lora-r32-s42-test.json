@@ -1,0 +1,97 @@
+{
+  "run_id": "lora-r32-s42-test",
+  "method": "lora",
+  "rank": 32,
+  "seed": 42,
+  "split": "test",
+  "predictions": "predictions/lora/seed42-test.jsonl",
+  "labels": "data/test/labels.jsonl",
+  "count": 374,
+  "exact_match_accuracy": 0.739305,
+  "valid_json_rate": 0.973262,
+  "schema_valid_rate": 0.973262,
+  "field_accuracy": {
+    "product": 0.721925,
+    "problem_type": 0.636364,
+    "customer_request": 0.641711,
+    "language": 0.957219
+  },
+  "by_language": {
+    "kk": {
+      "count": 105,
+      "exact_match_accuracy": 0.62381,
+      "valid_json_rate": 0.933333,
+      "field_accuracy": {
+        "product": 0.542857,
+        "problem_type": 0.428571,
+        "customer_request": 0.561905,
+        "language": 0.961905
+      }
+    },
+    "ru": {
+      "count": 260,
+      "exact_match_accuracy": 0.793269,
+      "valid_json_rate": 0.988462,
+      "field_accuracy": {
+        "product": 0.784615,
+        "problem_type": 0.726923,
+        "customer_request": 0.673077,
+        "language": 0.988462
+      }
+    },
+    "mixed": {
+      "count": 9,
+      "exact_match_accuracy": 0.527778,
+      "valid_json_rate": 1.0,
+      "field_accuracy": {
+        "product": 1.0,
+        "problem_type": 0.444444,
+        "customer_request": 0.666667,
+        "language": 0.0
+      }
+    }
+  },
+  "latency": {
+    "samples": 374,
+    "batch_size": 32,
+    "mean_ms": 5425.954,
+    "median_ms": 5495.523,
+    "p95_ms": 6576.259,
+    "min_ms": 3412.464,
+    "max_ms": 6576.259,
+    "actual_batch_sizes": [
+      22,
+      32
+    ],
+    "measurement": "batch response time (each concurrent request)",
+    "amortized_mean_ms": 172.412
+  },
+  "hallucination_signal_rate": 0.024324324324324326,
+  "hallucination_screened_count": 370,
+  "paired_bootstrap_vs_baseline": {
+    "resamples": 10000,
+    "seed": 20261218,
+    "confidence": 0.95,
+    "items": 374,
+    "mean_a": 0.5,
+    "mean_b": 0.7393048128342246,
+    "mean_difference": 0.2393048128342246,
+    "ci_low": 0.21189839572192512,
+    "ci_high": 0.2667112299465241,
+    "includes_zero": false,
+    "difference_name": "candidate_minus_baseline"
+  },
+  "hallucination": {
+    "annotated": 49,
+    "with_hallucination": 5,
+    "invalid_or_empty_reply": 1,
+    "reasons": {
+      "Утверждается конкретное расположение остатка ГБ и минут в меню приложения; в жалобе такой информации нет.": 1,
+      "Перепутана последовательность: в жалобе приложение не работает без обновления, а модель пишет о проблеме после обновления.": 1,
+      "Утверждается, что технический сбой анимации невозможен, хотя это не подтверждено и пользователь сообщает о проблеме.": 1,
+      "Модель утверждает, что заказ повторно подключён/восстановлен; факта выполнения такого действия нет.": 1,
+      "Категорически заявлено право на компенсацию или возврат; детали заказа, условия и основания не установлены.": 1
+    },
+    "hallucination_rate": 0.102041
+  }
+}

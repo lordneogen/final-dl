@@ -1,0 +1,12 @@
+{
+  "id": "raw_956386a22ded263ecde5ec19",
+  "text": "I installed app and ordered food. But my order has not been delivered. AI assist is absolutely crazy, it just forced me to wait on the rain waiting courier about 1 hour. Human support didn't help me to get food or refund. So I lost my money (including tips for courier) and my time. Thank you Glovo for that first experience!",
+  "decision": "pending",
+  "error": "",
+  "product": "delivery",
+  "problem_type": "missing_item",
+  "customer_request": "refund",
+  "language": "ru",
+  "reply": "Здравствуйте! Приносим извинения за неудачный опыт. Сожалеем, что заказ не был доставлен и поддержка не помогла решить вопрос. Мы передадим вашу ситуацию для разбирательства. Пожалуйста, обратитесь в службу поддержки с номером заказа для рассмотрения возможности возврата средств.",
+  "relevant": true
+}

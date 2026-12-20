@@ -1,0 +1,12 @@
+{
+  "id": "raw_39672bf573a5615f06302eee",
+  "text": "With last update - app stop translating info about goods.",
+  "decision": "pending",
+  "error": "",
+  "product": "marketplace",
+  "problem_type": "technical_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Спасибо за обращение. Мы зафиксировали проблему с переводом информации о товарах после обновления приложения. Передадим информацию техническим специалистам для устранения. Приносим извинения за неудобства.",
+  "relevant": true
+}

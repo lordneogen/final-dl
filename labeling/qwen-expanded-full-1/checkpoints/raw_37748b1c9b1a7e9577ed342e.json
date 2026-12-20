@@ -1,0 +1,12 @@
+{
+  "id": "raw_37748b1c9b1a7e9577ed342e",
+  "text": "Все вкусно. Шашлык отличный, салаты ооочень вкусные",
+  "decision": "reject",
+  "error": "",
+  "product": "food",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Спасибо за ваш отзыв! Рады, что вам понравилось.",
+  "relevant": false
+}

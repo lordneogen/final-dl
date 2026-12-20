@@ -1,0 +1,12 @@
+{
+  "id": "raw_a0640e22e376c4c07abc73d6",
+  "text": "Altyn-i App. The current Altyn Bank (Altyn-i) app is poorly developed. It appears to have been initially based on an old HSBC platform and does not meet modern standards. The interface feels outdated, almost like software from the old button-phone era. The app is unreliable, especially when traveling to places where SMS messages cannot be received. It frequently logs the user out and forces re-registration instead of allowing a simple login. In my case, I am currently overseas and struggling to log in at all. Such instability and heavy dependence on SMS verification make the app extremely inconvenient and impractical for customers who travel internationally.",
+  "decision": "pending",
+  "error": "",
+  "product": "banking",
+  "problem_type": "technical_issue",
+  "customer_request": "complaint",
+  "language": "ru",
+  "reply": "Благодарим за подробный отзыв о приложении Altyn-i. Мы понимаем неудобства, связанные с нестабильной работой приложения и зависимостью от SMS-верификации при нахождении за рубежом. Ваш отзыв передан соответствующим специалистам для рассмотрения. Мы работаем над улучшением пользовательского опыта и надеемся, что будущие обновления устранят указанные проблемы.",
+  "relevant": true
+}

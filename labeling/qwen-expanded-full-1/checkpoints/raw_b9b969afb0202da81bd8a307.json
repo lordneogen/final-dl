@@ -1,0 +1,12 @@
+{
+  "id": "raw_b9b969afb0202da81bd8a307",
+  "text": "не доставили товар.не вернули деньги.",
+  "decision": "pending",
+  "error": "",
+  "product": "other",
+  "problem_type": "missing_item",
+  "customer_request": "refund",
+  "language": "ru",
+  "reply": "Здравствуйте! Сожалеем, что товар не был доставлен и средства не возвращены. Пожалуйста, уточните номер заказа, чтобы мы могли разобраться в ситуации и помочь вам.",
+  "relevant": true
+}

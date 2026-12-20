@@ -1,0 +1,12 @@
+{
+  "id": "raw_1a140f9ad2fa8b7c49840a21",
+  "text": "қазақша нұсқасында кейбір сөздер дұрыс емес жазылған",
+  "decision": "pending",
+  "error": "",
+  "product": "software",
+  "problem_type": "technical_issue",
+  "customer_request": "other",
+  "language": "kk",
+  "reply": "Қазақша нұсқадағы қателер туралы хабарлағаныңызға рахмет. Бұл мәселені тиісті мамандарға жеткіземіз.",
+  "relevant": true
+}

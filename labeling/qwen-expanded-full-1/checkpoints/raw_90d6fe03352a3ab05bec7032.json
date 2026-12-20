@@ -1,0 +1,12 @@
+{
+  "id": "raw_90d6fe03352a3ab05bec7032",
+  "text": "Ошибка.. Не возможно принять оплату, выбить чек.",
+  "decision": "pending",
+  "error": "",
+  "product": "banking",
+  "problem_type": "technical_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Сожалеем о возникшей проблеме с приёмом оплаты и печатью чека. Пожалуйста, уточните, какое именно устройство или приложение вы используете, чтобы мы могли помочь вам быстрее.",
+  "relevant": true
+}

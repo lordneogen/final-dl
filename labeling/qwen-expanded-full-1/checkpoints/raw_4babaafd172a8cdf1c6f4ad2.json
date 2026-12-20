@@ -1,0 +1,12 @@
+{
+  "id": "raw_4babaafd172a8cdf1c6f4ad2",
+  "text": "Пж. Подарите мне фларед штаны пожалуйста",
+  "decision": "reject",
+  "error": "",
+  "product": "clothing",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Здравствуйте! К сожалению, мы не предоставляем товары бесплатно. Если у вас есть вопрос о покупке или вам нужна помощь с заказом, будем рады помочь.",
+  "relevant": false
+}

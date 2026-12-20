@@ -1,0 +1,12 @@
+{
+  "id": "raw_82c499e40f7f6983f149e652",
+  "text": "Очень плохо работает. Плохо рабоает с включённым VPN, исправьте.",
+  "decision": "pending",
+  "error": "",
+  "product": "software",
+  "problem_type": "technical_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Спасибо за обратную связь. Мы зафиксировали проблему с работой при включённом VPN и передали информацию специалистам для устранения. Приносим извинения за неудобства.",
+  "relevant": true
+}

@@ -1,0 +1,12 @@
+{
+  "id": "raw_c607ce9888ca2dfc9013b9c8",
+  "text": "Вежливый водитель! Комфортная,чистая машина, приятная музыка! 10 звёзд!!!",
+  "decision": "reject",
+  "error": "",
+  "product": "transport",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Спасибо за ваш отзыв! Рады, что поездка оставила приятные впечатления.",
+  "relevant": false
+}

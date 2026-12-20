@@ -1,0 +1,12 @@
+{
+  "id": "raw_503a290e7cba23b3f1ce57ea",
+  "text": "Управление под Android TV до сих пор не приспособлено, пользоваться пультом невозможно. Не нужно изобретать велосипед, скопируйте интерфейс у Netflix и Кинопоиск",
+  "decision": "pending",
+  "error": "",
+  "product": "software",
+  "problem_type": "technical_issue",
+  "customer_request": "complaint",
+  "language": "ru",
+  "reply": "Спасибо за обратную связь. Мы понимаем, что управление с пульта Android TV неудобно, и передадим ваше замечание команде разработки для улучшения интерфейса.",
+  "relevant": true
+}

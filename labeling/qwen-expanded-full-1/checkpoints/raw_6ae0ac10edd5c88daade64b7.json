@@ -1,0 +1,12 @@
+{
+  "id": "raw_6ae0ac10edd5c88daade64b7",
+  "text": "Пароль забыл, и не войти",
+  "decision": "pending",
+  "error": "",
+  "product": "software",
+  "problem_type": "account_issue",
+  "customer_request": "account_recovery",
+  "language": "ru",
+  "reply": "Здравствуйте! Для восстановления доступа к аккаунту воспользуйтесь функцией «Забыли пароль?» на странице входа. Если проблема сохраняется, напишите нам с указанием вашего email или номера телефона, и мы поможем восстановить доступ.",
+  "relevant": true
+}

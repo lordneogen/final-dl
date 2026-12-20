@@ -1,0 +1,12 @@
+{
+  "id": "raw_c99f8e8f23612ab5799233de",
+  "text": "Я не могу принять междугородные заказы курьера грузовые",
+  "decision": "pending",
+  "error": "",
+  "product": "transport",
+  "problem_type": "technical_issue",
+  "customer_request": "technical_support",
+  "language": "ru",
+  "reply": "Здравствуйте! Уточните, пожалуйста, какая именно ошибка возникает при попытке принять междугородный грузовой заказ? Это поможет нам быстрее разобраться в ситуации.",
+  "relevant": true
+}

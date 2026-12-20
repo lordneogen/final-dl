@@ -1,0 +1,12 @@
+{
+  "id": "raw_2d9ab938490d483f24344b04",
+  "text": "водитель очень хороший человек вежливый ездит аккуратно и общается с уважением",
+  "decision": "reject",
+  "error": "",
+  "product": "transport",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Спасибо за ваш отзыв! Мы рады, что поездка прошла комфортно. Приятного вам дня!",
+  "relevant": false
+}

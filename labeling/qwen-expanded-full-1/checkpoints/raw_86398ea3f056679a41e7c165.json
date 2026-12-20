@@ -1,0 +1,12 @@
+{
+  "id": "raw_86398ea3f056679a41e7c165",
+  "text": "Телефон қосылмай тұр,тариф бітетін уақыт болған жоқ",
+  "decision": "pending",
+  "error": "",
+  "product": "telecom",
+  "problem_type": "technical_issue",
+  "customer_request": "technical_support",
+  "language": "kk",
+  "reply": "Сәлеметсіз бе! Телефонның қосылмау мәселесіне байланысты техникалық қолдау қызметіне хабарласыңыз. Мамандарымыз мәселені анықтап, шешу жолын ұсынады.",
+  "relevant": true
+}

@@ -1,0 +1,12 @@
+{
+  "id": "raw_5c36e6d90bd7e96f757b235a",
+  "text": "почему у мен денеге снимает",
+  "decision": "pending",
+  "error": "",
+  "product": "banking",
+  "problem_type": "payment_issue",
+  "customer_request": "information",
+  "language": "ru",
+  "reply": "Здравствуйте! Уточните, пожалуйста, с какого счёта или карты происходит списание, и какая сумма была снята. Это поможет нам разобраться в ситуации.",
+  "relevant": true
+}

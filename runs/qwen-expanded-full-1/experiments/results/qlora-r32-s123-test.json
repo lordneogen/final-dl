@@ -1,0 +1,97 @@
+{
+  "run_id": "qlora-r32-s123-test",
+  "method": "qlora",
+  "rank": 32,
+  "seed": 123,
+  "split": "test",
+  "predictions": "predictions/qlora/seed123-test.jsonl",
+  "labels": "data/test/labels.jsonl",
+  "count": 374,
+  "exact_match_accuracy": 0.735963,
+  "valid_json_rate": 0.983957,
+  "schema_valid_rate": 0.983957,
+  "field_accuracy": {
+    "product": 0.71123,
+    "problem_type": 0.63369,
+    "customer_request": 0.639037,
+    "language": 0.959893
+  },
+  "by_language": {
+    "kk": {
+      "count": 105,
+      "exact_match_accuracy": 0.609524,
+      "valid_json_rate": 0.942857,
+      "field_accuracy": {
+        "product": 0.504762,
+        "problem_type": 0.4,
+        "customer_request": 0.571429,
+        "language": 0.961905
+      }
+    },
+    "ru": {
+      "count": 260,
+      "exact_match_accuracy": 0.793269,
+      "valid_json_rate": 1.0,
+      "field_accuracy": {
+        "product": 0.784615,
+        "problem_type": 0.730769,
+        "customer_request": 0.665385,
+        "language": 0.992308
+      }
+    },
+    "mixed": {
+      "count": 9,
+      "exact_match_accuracy": 0.555556,
+      "valid_json_rate": 1.0,
+      "field_accuracy": {
+        "product": 1.0,
+        "problem_type": 0.555556,
+        "customer_request": 0.666667,
+        "language": 0.0
+      }
+    }
+  },
+  "latency": {
+    "samples": 374,
+    "batch_size": 32,
+    "mean_ms": 8215.979,
+    "median_ms": 8185.699,
+    "p95_ms": 10079.541,
+    "min_ms": 6138.414,
+    "max_ms": 10079.541,
+    "actual_batch_sizes": [
+      22,
+      32
+    ],
+    "measurement": "batch response time (each concurrent request)",
+    "amortized_mean_ms": 261.878
+  },
+  "hallucination_signal_rate": 0.016216216216216217,
+  "hallucination_screened_count": 370,
+  "paired_bootstrap_vs_baseline": {
+    "resamples": 10000,
+    "seed": 20261218,
+    "confidence": 0.95,
+    "items": 374,
+    "mean_a": 0.5,
+    "mean_b": 0.7359625668449198,
+    "mean_difference": 0.23596256684491979,
+    "ci_low": 0.20855614973262032,
+    "ci_high": 0.2620320855614973,
+    "includes_zero": false,
+    "difference_name": "candidate_minus_baseline"
+  },
+  "hallucination": {
+    "annotated": 49,
+    "with_hallucination": 5,
+    "invalid_or_empty_reply": 1,
+    "reasons": {
+      "Утверждается конкретное расположение остатка ГБ и минут в меню приложения; в жалобе такой информации нет.": 1,
+      "Из проблемы одного пользователя сделан общий вывод, что приложение не позволяет отписываться.": 1,
+      "Причиной недоставки объявлена ошибка адреса; пользователь только предполагает, что курьер заблудился.": 1,
+      "Категорически заявлено право на компенсацию или возврат; детали заказа, условия и основания не установлены.": 1,
+      "Как обязательные способы перевода названы офис или интернет-версия сервиса, наличие и необходимость этих способов неизвестны.": 1
+    },
+    "hallucination_rate": 0.102041
+  }
+}

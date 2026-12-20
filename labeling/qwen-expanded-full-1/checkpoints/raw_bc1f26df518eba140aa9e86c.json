@@ -1,0 +1,12 @@
+{
+  "id": "raw_bc1f26df518eba140aa9e86c",
+  "text": "водитель компетентный знает свое дело доехали очень хорошо",
+  "decision": "reject",
+  "error": "",
+  "product": "transport",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Спасибо за ваш отзыв! Мы рады, что поездка прошла хорошо.",
+  "relevant": false
+}

@@ -1,0 +1,12 @@
+{
+  "id": "raw_a3701ffa3f7be258c46f180d",
+  "text": "Хорошая кухня и цены приятные! Всегда приветливый персонал.",
+  "decision": "reject",
+  "error": "",
+  "product": "food",
+  "problem_type": "other",
+  "customer_request": "other",
+  "language": "ru",
+  "reply": "Спасибо за ваш отзыв! Мы рады, что вам понравились кухня, цены и обслуживание.",
+  "relevant": false
+}
